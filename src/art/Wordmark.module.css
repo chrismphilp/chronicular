@@ -1,7 +1,6 @@
 .wordmark {
   display: block;
-  font-size: 0;
-  aspect-ratio: 211 / 34;
-  background: url("/art/chronicular.svg") center / contain no-repeat;
+  width: 100%;
+  height: auto;
   image-rendering: pixelated;
 }

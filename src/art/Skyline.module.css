@@ -1,0 +1,72 @@
+.skyline {
+  --sky: #89b2cf;
+  --haze: #c2dce1;
+  --horizon: #ffebce;
+  --shallows: #477eb1;
+  --lake: #689ccb;
+  --bay: url("/art/harbour.svg#day");
+  --strait: url("/art/harbour.svg#wide-day");
+  --cove: url("/art/harbour.svg#portrait-day");
+  position: absolute;
+  inset: 0;
+  translate: 0 calc(var(--shore) - 100%);
+  transition: translate .45s ease;
+  background: linear-gradient(
+    var(--sky) calc(100% - 36vh),
+    var(--haze) calc(100% - 12vh),
+    var(--horizon) 100%
+  );
+}
+
+[data-theme="dark"] .skyline {
+  --sky: #24294f;
+  --haze: #515886;
+  --horizon: #b9828d;
+  --shallows: #354675;
+  --lake: #1b3054;
+  --bay: url("/art/harbour.svg#night");
+  --strait: url("/art/harbour.svg#wide-night");
+  --cove: url("/art/harbour.svg#portrait-night");
+  --reflection: url("/art/moonlight.svg") top / 100% var(--reflection-depth) no-repeat;
+}
+
+.water {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 80%;
+  background:
+    var(--reflection, none),
+    linear-gradient(var(--shallows), var(--lake) 23vh);
+}
+
+/* Every view shares the same waterline halfway down the illustration. */
+.harbour {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 720 / 288;
+  translate: 0 50%;
+  background: var(--bay) center / 100% 100% no-repeat;
+}
+
+@media (max-aspect-ratio: 3/5) {
+  [data-screen="landing"] .harbour {
+    aspect-ratio: 480 / 288;
+    background-image: var(--cove);
+  }
+}
+
+@media (min-aspect-ratio: 6/5), (max-width: 650px) and (min-aspect-ratio: 3/5) {
+  [data-screen="playing"] .harbour,
+  [data-screen="complete"] .harbour {
+    aspect-ratio: 960 / 288;
+    background-image: var(--strait);
+  }
+}
+
+@media (min-aspect-ratio: 19/10) {
+  [data-screen="landing"] .harbour {
+    aspect-ratio: 960 / 288;
+    background-image: var(--strait);
+  }
+}

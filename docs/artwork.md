@@ -14,20 +14,19 @@ Open [the gallery](brand/index.html) locally to compare the designs on both back
 
 ## Winter harbour
 
-The skyline uses the cabin, airship and finished sprites as style references. The image generator drew a row of landmarks with stepped shadows, snow and a curved inlet. [Night mode](night.png) pairs a deep indigo sky and navy water with a peach horizon, lilac snow and warm windows. The two compositions leave space for different parts of the game.
+The [harbour](../public/art/harbour.svg) takes its cues from the finished figures, the snowy cabin and the layered sky on [Populous](https://populous.fun/). It uses a small palette, flat areas of shade and stepped snow lines. The buildings progress from the pyramids through the temple, aqueduct, castle and cathedral to the Eiffel Tower and Art Deco skyline.
 
-| View | Day | Night | Pixel grid | Waterline from top |
-| --- | --- | --- | --- | --- |
-| Close view for the title and tall phones | [Harbour](../public/art/harbour-day.png) | [Harbour](../public/art/harbour-night.png) | 376 × 188 | 45% |
-| Wide view for play, results and ultrawide screens | [Strait](../public/art/strait-day.png) | [Strait](../public/art/strait-night.png) | 540 × 180 | 64.5% |
+The [skyline styles](../src/art/Skyline.module.css) select a view from one file. All six views share the same landmarks. Each one centres the waterline halfway down the illustration. Adjust `--shore` in [Scenery.module.css](../src/art/Scenery.module.css) to move it.
 
-Both views use indexed PNGs exported with nearest-neighbour sampling and no dithering. The browser sets the width and preserves the original proportions. The sky and water colours extend beyond each image. To adjust the height of the skyline in the layout, move the waterline with `--shore` in [Scenery.module.css](../src/art/Scenery.module.css).
+| Composition | Grid | Day and night views |
+| --- | --- | --- |
+| Close view for tall phone title screens | 480 × 288 | `#portrait-day` and `#portrait-night` |
+| Harbour for the title and portrait games | 720 × 288 | `#day` and `#night` |
+| Wider view during play and on ultrawide screens | 960 × 288 | `#wide-day` and `#wide-night` |
 
-Both themes use the original [sprite styling](../src/art/Sprite.module.css). The night palette applies only to the scenery. [Moonlight](../public/art/moonlight.svg) brightens the water behind the timeline and extends down to the second row of figures on small screens.
+[Daylight](landing.png) pairs pale skies with lake blue. [Night](night.png) switches to indigo, a crescent moon and gold windows. The illuminated garlands on the temple, castle and Eiffel Tower belong to the landmarks themselves. [Moonlight](../public/art/moonlight.svg) lifts the water behind the timeline. Both themes share the original [sprite styling](../src/art/Sprite.module.css).
 
-[Christmas lights](../public/art/christmas-lights.svg) trace the temple roof, hang between the castle towers and wrap around the Eiffel Tower. Each skyline uses its own SVG view, `#harbour` or `#strait`, with the same pixel grid and CSS position as the underlying artwork. The lights and their reflections appear only at night.
-
-The [shore](../src/art/Shore.tsx) and [ripples](../public/art/ripple.svg) use stepped vector shapes. Separate [daytime](../public/art/winter-bank.png) and [illuminated](../public/art/winter-bank-night.png) banks anchor the column and lamp to opposite corners. A tiled [snow layer](../public/art/snow.svg) falls behind the controls and stays still when the player requests reduced motion.
+The [shore](../src/art/Shore.tsx) and [ripples](../public/art/ripple.svg) use stepped vector shapes. The [foreground artwork](../public/art/winter-banks.svg) places the column and firs on the left and the lantern and railing on the right. Each corner uses an 80 × 80 grid. The day and night views share the same shapes and change the palette and lighting. A tiled [snow layer](../public/art/snow.svg) falls behind the controls and stays still when the player requests reduced motion.
 
 ## Earlier landscapes
 
@@ -110,6 +109,16 @@ No symbols, gestures, insignia, armbands or flags. No lettering, no labels, no f
 For [Christmas Day and Boxing Day](holiday-figures.png), the built-in image generator used the original 16 [standing](#standing-figures) and [seated](#seated-figures) figures as references. Each prompt below ends with the same cast list. Caesar and Armstrong occupy the last column for scale and colour reference. Only the first seven columns are exported.
 
 Both poses use nearest-neighbour sampling, a 16-colour palette and no dithering. Each transparent [sprite](../public/art/figures/) is 46 pixels tall. The [puzzle files](../src/data/puzzles/) set the order of play independently of the sheets.
+
+### Christmas Day additions
+
+Cleopatra uses both original sprites. The built-in image generator made a single transparent sheet for [Herod standing](../public/art/figures/herod-standing.png), [Herod seated](../public/art/figures/herod-seated.png), [Aristotle standing](../public/art/figures/aristotle-standing.png) and [Aristotle seated](../public/art/figures/aristotle-seated.png). The reference was the holiday comparison sheet before the substitutions. Germanicus, Agrippina and Vespasian remain available for future puzzles.
+
+The final prompt was
+
+```text
+Use case: stylized game sprite sheet for Chronicular. Use the supplied reference contact sheet only to match the very small minimalist pixel art style, side profile heads, human anatomy and exact throne design used for Jesus, Pliny and Claudius. Deliver just FOUR sprites on a fully transparent background, in a 2 by 2 grid. Top left Herod the Great standing. Top right Herod the Great seated on the throne. Bottom left Aristotle standing. Bottom right Aristotle seated on the identical throne. Each fits completely in its own quadrant with clear transparent margins. EVERY figure facing directly RIGHT, purely side-on. Herod is a late middle-aged Judean king with short dark hair and short dark beard, a slim plain gold diadem around his forehead, a deep wine-purple mantle with a narrow ochre border over an ivory tunic, gold clasp and leather sandals. Aristotle is an older Greek philosopher with short wavy grey hair and a short grey beard, a muted blue-green draped mantle over a flowing off-white chiton, a little tan rolled scroll in his hands and sandals. In right column their feet rest on ground, hand on knee. Copy the same narrow high-backed throne in both seated poses, dark blue-green angular frame, stepped top, russet cushion, one gold line, as in reference. Match scale of reference, each figure just 46 pixels tall before scaling. Realistic slender adult proportions, head one seventh of full height, NO eyes or facial detail, no outlines, just stepped square pixel clusters of flat muted colour. Maximum 12 solid colours per figure, no gradients, no texture, no shadows on the ground, no antialiasing. Everything pixel aligned. No captions, no labels or type, no panels, dividers or background objects.
+```
 
 ### Standing pose
 

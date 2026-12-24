@@ -9,6 +9,11 @@
   color: var(--ink);
 }
 
+[data-theme="light"] .rail {
+  --ink: #0a1c32;
+  --ink-soft: var(--ink);
+}
+
 .ends {
   position: absolute;
   display: flex;

@@ -4,10 +4,15 @@ import { Person } from "@/game/figures";
 import { Axis } from "@/ui/Axis";
 import styles from "./Parade.module.css";
 
-// The title illustration stays the same without revealing today's order.
-const cast: Person[] = [
-  Person.Cleopatra, Person.Leonardo, Person.Joan, Person.Napoleon,
-  Person.Elizabeth, Person.Einstein, Person.Lincoln,
+// The homepage follows birth order independently of the daily puzzle.
+const cast: readonly Person[] = [
+  Person.Cleopatra,
+  Person.Joan,
+  Person.Leonardo,
+  Person.Elizabeth,
+  Person.Napoleon,
+  Person.Lincoln,
+  Person.Einstein,
 ];
 
 export function Parade() {
@@ -15,7 +20,7 @@ export function Parade() {
     <div className={styles.parade} aria-hidden="true">
       <Axis />
       {cast.map((person) => (
-        <div key={person} className={styles.marker}>
+        <div key={person} data-person={person} className={styles.marker}>
           <div className={styles.figure}>
             <Sprite paths={spritePaths(person)} />
           </div>

@@ -6,13 +6,15 @@ import { drawPuzzle } from "../src/game/draw.ts";
 import { parsePuzzle } from "../src/game/parsePuzzle.ts";
 import { dailyPuzzle, puzzlePath } from "../src/game/schedule.ts";
 
-test("Christmas opens with Jesus and spans at most 40 years", () => {
+test("Christmas opens with Jesus and orders the seven figures across BCE and CE", () => {
   const { lineup } = dailyPuzzle("2026-12-25");
   assert.equal(lineup[0].id, "jesus");
   assert.equal(lineup[0].approximate, true);
-  const years = lineup.map(({ year }) => year);
-  assert.ok(Math.max(...years) - Math.min(...years) <= 40);
-  assert.notDeepEqual(years, years.toSorted((a, b) => a - b));
+  const ordered = lineup.toSorted((a, b) => a.year - b.year);
+  assert.deepEqual(ordered.map(({ id }) => id), [
+    "aristotle", "herod", "cleopatra", "claudius", "jesus", "caligula", "pliny",
+  ]);
+  assert.deepEqual(ordered.map(({ year }) => year), [-384, -73, -69, -10, -4, 12, 23]);
 });
 
 test("Boxing Day opens with Muhammad Ali followed by six figures born from 1881 to 1897", () => {

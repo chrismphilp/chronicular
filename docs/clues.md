@@ -30,16 +30,16 @@ Each figure has three clues covering their work, their influence and a detail fr
 
 ## Christmas Day
 
-An estimate is marked with `c.` in the game. The uncertainty in these three ancient birth dates does not change the order of the seven figures.
+The game marks estimated birth years with `c.` and uses the year shown when checking placements.
 
 | Figure | Birth year used | References |
 | --- | --- | --- |
 | Jesus of Nazareth | c. 4 BCE | [Cambridge University Press](https://assets.cambridge.org/97810092/33026/excerpt/9781009233026_excerpt.pdf#page=10) · [Mustard seed parable](https://ncec.catholic.edu.au/faith/scripture-resources/commentaries/the-gospel-of-mark/the-parable-of-the-mustard-seed-mark-430-34/) |
 | Pliny the Elder | c. 23 CE | [Cambridge University Press](https://assets.cambridge.org/97811084/81809/excerpt/9781108481809_excerpt.pdf#page=1) · [Cambridge School Classics Project](https://www.exams.cambridgescp.com/sites/www.cambridgescp.com/files/2020-2021_pliny_vesuvius_notes_and_commentary_fv1.pdf#page=6) |
-| Germanicus | 15 BCE | [Livius](https://www.livius.org/articles/person/germanicus) · [Astronomical poetry](https://sbc.org.pl/Content/361822/PDF/scripta_classica_06.pdf#page=101) |
-| Agrippina the Younger | c. 15 CE | [British Museum](https://www.britishmuseum.org/sites/default/files/2021-05/Nero_the_man_behind_the_myth_large_print_guide.pdf#page=19) · [Coin portraits](https://www.britishmuseum.org/sites/default/files/2021-05/Nero_the_man_behind_the_myth_large_print_guide.pdf#page=29) · [National Geographic](https://www.nationalgeographic.com/history/history-magazine/article/roman-empress-agrippina-master-strategist-nero) |
+| Herod the Great | c. 73 BCE | [Encyclopedia.com](https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/herod-great-0) · [Building projects](https://byustudies.byu.edu/article/herod-the-greats-building-program) · [Pool at Masada](https://whc.unesco.org/uploads/nominations/1040.pdf#page=180) |
+| Cleopatra | c. 69 BCE | [World History Encyclopedia](https://www.worldhistory.org/Cleopatra_VII/) |
 | Claudius | 10 BCE | [De Imperatoribus Romanis](https://www.roman-emperors.sites.luc.edu/claudius.htm) · [Society for Classical Studies](https://classicalstudies.org/emperor-makes-his-mark-claudius%E2%80%99-new-letters-epigraphic-record) |
-| Vespasian | 9 CE | [World History Encyclopedia](https://www.worldhistory.org/Vespasian/) · [Taxation and construction](https://www.encyclopedia.com/people/history/ancient-history-rome-biographies/vespasian) |
+| Aristotle | 384 BCE | [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/aristotle/) · [University of Idaho](https://www.lib.uidaho.edu/digital/turning/pdf/Aristotle.pdf) |
 | Caligula | 12 CE | [Livius](https://www.livius.org/articles/person/caligula) · [World History Encyclopedia](https://www.worldhistory.org/Caligula/) · [Aqueducts](https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP%2A/Aqua_Claudia.html) |
 
 ## Boxing Day

@@ -32,32 +32,33 @@
       }
     },
     {
-      "id": "germanicus",
-      "name": "Germanicus",
-      "year": -15,
+      "id": "herod",
+      "name": "Herod the Great",
+      "year": -73,
+      "approximate": true,
       "facts": [
-        "Led Roman legions across the Rhine.",
-        "His troops recovered a lost legionary eagle.",
-        "He translated a Greek poem about the stars."
+        "Ruled Judaea with Rome’s backing.",
+        "He expanded Jerusalem’s Second Temple.",
+        "His desert fortress had a swimming pool."
       ],
       "sprites": {
-        "seated": "/art/figures/germanicus-seated.png",
-        "standing": "/art/figures/germanicus-standing.png"
+        "seated": "/art/figures/herod-seated.png",
+        "standing": "/art/figures/herod-standing.png"
       }
     },
     {
-      "id": "agrippina",
-      "name": "Agrippina the Younger",
-      "year": 15,
+      "id": "cleopatra",
+      "name": "Cleopatra",
+      "year": -69,
       "approximate": true,
       "facts": [
-        "Wielded power as a Roman empress.",
-        "She helped her son Nero become emperor.",
-        "They face each other on a Roman coin."
+        "Ruled Egypt and allied with Mark Antony.",
+        "Her defeat brought Egypt under Roman rule.",
+        "She spoke several languages."
       ],
       "sprites": {
-        "seated": "/art/figures/agrippina-seated.png",
-        "standing": "/art/figures/agrippina-standing.png"
+        "seated": "/art/figures/cleopatra-seated.png",
+        "standing": "/art/figures/cleopatra-standing.png"
       }
     },
     {
@@ -75,17 +76,17 @@
       }
     },
     {
-      "id": "vespasian",
-      "name": "Vespasian",
-      "year": 9,
+      "id": "aristotle",
+      "name": "Aristotle",
+      "year": -384,
       "facts": [
-        "Founded Rome’s Flavian dynasty.",
-        "He began building the Colosseum.",
-        "He taxed urine collected for washing clothes."
+        "Founded the Lyceum in Athens.",
+        "His work shaped how we study logic.",
+        "He studied octopuses off the Greek coast."
       ],
       "sprites": {
-        "seated": "/art/figures/vespasian-seated.png",
-        "standing": "/art/figures/vespasian-standing.png"
+        "seated": "/art/figures/aristotle-seated.png",
+        "standing": "/art/figures/aristotle-standing.png"
       }
     },
     {

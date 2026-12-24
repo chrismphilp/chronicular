@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import "@fontsource/jersey-10/latin-400.css";
+import localFont from "next/font/local";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./global.css";
+
+const jersey = localFont({
+  src: "../../node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--pixel",
+});
 
 export const metadata: Metadata = {
   title: "Chronicular — Daily History Game",
@@ -10,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={jersey.variable}>
       <body>{children}</body>
     </html>
   );

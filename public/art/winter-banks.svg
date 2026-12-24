@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" shape-rendering="crispEdges">
+  <title>Snowy harbour banks with an ancient column and a lantern</title>
+  <view id="day" viewBox="0 0 240 80"/>
+  <view id="night" viewBox="0 80 240 80"/>
+  <style>
+    :root {
+      --snow: #fffef1;
+      --ice: #c5ddf0;
+      --drift: #93b6d3;
+      --granite: #617f94;
+      --rock: #385a70;
+      --shade: #253f56;
+      --fir: #163d48;
+      --pine: #1c5756;
+      --needles: #377868;
+      --marble: #fff0cf;
+      --stone: #d6bb92;
+      --flute: #a48e77;
+      --iron: #19344a;
+      --steel: #31596a;
+      --rim: #728d95;
+      --gold: #eda53e;
+      --light: #ffe391;
+      --glow: 0;
+    }
+    .night {
+      --snow: #d7dcff;
+      --ice: #98a7e1;
+      --drift: #647bb3;
+      --granite: #4a5e93;
+      --rock: #304272;
+      --shade: #1a2850;
+      --fir: #14254b;
+      --pine: #204065;
+      --needles: #385e80;
+      --marble: #ffdab2;
+      --stone: #c79589;
+      --flute: #875f70;
+      --iron: #111d3c;
+      --steel: #334979;
+      --rim: #737eb2;
+      --gold: #ffb443;
+      --light: #fffaaf;
+      --glow: 1;
+    }
+  </style>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#ffd879" stop-opacity=".8"/>
+      <stop offset=".45" stop-color="#ffb84a" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ff9933" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Small steps in each shadow follow the snow line on the far shore. -->
+    <g id="ledge">
+      <path fill="var(--shade)" d="M0 55H19V57H36V60H45V64H54V68H63V72H69V77H75V80H0Z"/>
+      <path fill="var(--rock)" d="M0 56H15V69H11V73H4V77H0ZM19 59H36V65H40V72H34V79H28V75H22V67H19ZM47 65H53V70H63V78H59V80H49V74H45V70H47Z"/>
+      <path fill="var(--granite)" d="M0 57H8V64H5V68H0ZM20 60H29V65H33V68H30V71H24V69H20ZM36 70H43V74H49V78H39V75H36ZM52 70H62V76H56V73H52ZM65 73H71V77H77V80H68V78H65Z"/>
+      <path fill="var(--drift)" d="M0 53H12V52H22V55H35V57H47V60H51V63H56V67H66V71H70V74H75V77H80V80H74V78H69V76H64V73H55V71H50V68H40V64H31V66H26V63H14V61H8V63H0Z"/>
+      <path fill="var(--ice)" d="M0 52H8V51H22V54H37V56H46V59H51V62H55V66H65V70H69V73H75V77H78V78H74V76H69V74H65V72H55V70H52V67H44V64H41V62H32V63H27V61H14V59H8V61H0Z"/>
+      <path fill="var(--snow)" d="M0 51H8V50H20V53H38V55H46V58H50V61H54V65H65V69H69V72H73V74H76V77H73V75H68V72H65V70H57V68H52V65H48V63H43V60H37V59H28V60H23V58H12V57H8V59H0Z"/>
+      <path fill="var(--ice)" d="M0 71H7V68H14V70H19V74H25V78H13V75H5V77H0ZM34 78H42V76H48V78H56V80H34Z"/>
+      <path fill="var(--snow)" d="M0 70H5V68H9V66H14V69H19V72H22V74H16V72H12V71H6V73H0ZM35 77H40V75H48V77H52V78H35Z"/>
+    </g>
+
+    <!-- Branches are centred on the trunk, with the lit faces on the left. -->
+    <g id="fir">
+      <path fill="var(--shade)" d="M-2 28H2V37H-2Z"/>
+      <path fill="var(--fir)" d="M-1 0H1V3H3V6H5V9H7V11H8V13H5V15H7V17H9V20H11V23H8V25H10V27H12V30H14V33H4V34H-5V33H-14V30H-12V27H-10V25H-8V23H-11V20H-9V17H-7V15H-5V13H-8V11H-7V9H-5V6H-3V3H-1Z"/>
+      <path fill="var(--pine)" d="M-1 1H1V5H2V8H4V11H-1V13H-7V10H-5V7H-3V4H-1ZM-4 13H2V16H4V19H7V21H-3V23H-10V20H-8V18H-6V15H-4ZM-6 23H2V26H5V28H8V31H-4V33H-13V30H-11V27H-8V25H-6Z"/>
+      <path fill="var(--needles)" d="M-5 7H0V10H-5ZM-6 16H-2V18H1V20H-8V18H-6ZM-8 25H-4V28H-1V30H-11V28H-8Z"/>
+      <path fill="var(--ice)" d="M-1 0H1V3H3V6H4V8H1V6H-1V7H-4V5H-2V2H-1ZM1 14H5V16H7V18H3V17H1ZM-10 26H-6V24H-2V27H-5V29H-10ZM5 25H9V27H12V29H8V28H5Z"/>
+      <path fill="var(--snow)" d="M-1 0H1V3H2V5H-1V6H-4V4H-2V2H-1ZM0 13H4V15H6V16H2V15H0ZM-8 25H-6V23H-2V25H-5V27H-10V26H-8ZM5 24H9V26H11V27H8V26H5Z"/>
+    </g>
+    <g id="spark">
+      <path fill="var(--gold)" d="M-1-1H1V1H-1Z"/>
+      <path fill="var(--light)" d="M-1-1H1V0H-1Z"/>
+    </g>
+    <g id="tree">
+      <use href="#fir"/>
+      <circle cy="-1" r="8" fill="url(#halo)" opacity="var(--glow)"/>
+      <path fill="var(--gold)" d="M-1-5H1V-3H2V-2H5V0H2V1H1V3H-1V1H-2V0H-5V-2H-2V-3H-1Z"/>
+      <path fill="var(--light)" d="M-1-4H0V-2H2V-1H0V1H-1V-1H-3V-2H-1Z"/>
+      <use href="#spark" x="-2" y="9"/>
+      <use href="#spark" x="4" y="19"/>
+      <use href="#spark" x="-6" y="20"/>
+      <use href="#spark" x="-1" y="27"/>
+      <use href="#spark" x="8" y="30"/>
+      <path fill="#b94132" d="M1 10h3v3H1zm-5 4h3v3h-3zm7 9h3v3H3zm-11 6h3v3h-3z"/>
+      <path fill="#ff9350" d="M1 10h1v1H1zm-5 4h1v1h-1zm7 9h1v1H3zm-11 6h1v1h-1z"/>
+    </g>
+
+    <!-- Fluted sandstone, echoing the temple across the water. -->
+    <g id="column">
+      <path fill="var(--granite)" d="M3 6H24V10H22V13H20V41H22V44H25V50H1V44H4V41H6V13H4V10H3Z"/>
+      <path fill="var(--flute)" d="M6 12H17V43H6ZM3 6H21V10H19V13H4V10H3ZM4 41H19V44H22V50H1V44H4Z"/>
+      <path fill="var(--stone)" d="M6 14H9V41H6ZM10 14H13V41H10ZM14 14H17V41H14ZM3 6H20V9H3ZM4 10H18V12H4ZM4 41H18V43H4ZM1 45H20V49H1Z"/>
+      <path fill="var(--marble)" d="M6 14H8V41H6ZM10 14H11V41H10ZM14 14H15V41H14ZM3 6H16V8H3ZM4 10H13V11H4ZM4 41H14V42H4ZM1 45H13V47H1Z"/>
+      <path fill="var(--ice)" d="M2 4H7V2H18V3H22V4H25V7H21V9H19V7H16V6H8V7H2Z"/>
+      <path fill="var(--snow)" d="M2 3H6V1H10V0H16V1H19V2H22V4H24V5H20V6H17V5H8V6H2Z"/>
+      <path fill="var(--snow)" d="M0 44H3V42H8V43H11V45H0ZM17 44H19V42H22V43H25V45H17Z"/>
+    </g>
+
+    <g id="rail">
+      <path fill="var(--iron)" d="M0 3H32V5H0ZM0 13H32V15H0ZM6 1H8V17H6ZM15 1H17V17H15ZM24 1H26V17H24Z"/>
+      <path fill="var(--steel)" d="M0 3H32V4H0ZM6 3H7V13H6ZM15 3H16V13H15ZM24 3H25V13H24Z"/>
+      <path fill="var(--ice)" d="M0 2H32V3H0Z"/>
+      <path fill="var(--snow)" d="M0 1H5V0H9V1H14V0H18V1H23V0H27V1H32V2H0Z"/>
+      <path fill="var(--fir)" d="M0 5H5V7H9V8H20V7H24V5H32V8H26V10H22V11H8V10H4V8H0Z"/>
+      <use href="#spark" x="6" y="8"/>
+      <use href="#spark" x="13" y="10"/>
+      <use href="#spark" x="20" y="9"/>
+      <use href="#spark" x="26" y="7"/>
+    </g>
+    <g id="lantern">
+      <!-- The glow is visible at night, behind the panes and ironwork. -->
+      <circle cy="15" r="16" fill="url(#halo)" opacity="var(--glow)"/>
+      <path fill="var(--iron)" d="M-1 1H1V4H4V6H7V8H9V11H7V16H6V20H4V23H2V47H3V51H5V56H7V60H-7V56H-5V51H-3V47H-2V23H-4V20H-6V16H-7V11H-9V8H-7V6H-4V4H-1Z"/>
+      <path fill="var(--steel)" d="M-7 7H4V9H-7ZM-5 20H3V22H-5ZM-2 23H0V47H-2ZM-3 47H1V51H-3ZM-5 51H2V55H-5ZM-7 56H4V58H-7Z"/>
+      <path fill="var(--rim)" d="M-2 26H-1V46H-2ZM-5 51H-3V55H-5ZM-7 56H-1V57H-7ZM-7 8H-1V9H-7Z"/>
+      <path fill="var(--iron)" d="M-5 47H5V51H7V54H-7V51H-5Z"/>
+      <path fill="var(--steel)" d="M-5 47H1V51H4V53H-7V51H-5Z"/>
+      <path fill="var(--gold)" d="M-6 11H6V15H5V18H4V20H-4V18H-5V15H-6ZM-3 24H3V25H-3ZM-4 46H4V47H-4Z"/>
+      <path fill="var(--light)" d="M-5 11H4V15H3V18H-4V15H-5Z"/>
+      <path fill="#ffffe7" d="M-2 11H1V17H-2Z"/>
+      <path fill="var(--iron)" d="M-4 11H-3V16H-2V20H-3V16H-4ZM3 11H4V16H3V20H2V16H3Z"/>
+      <path fill="var(--ice)" d="M-8 7H-6V5H-3V3H3V5H6V7H8V9H5V10H3V8H-3V9H-8Z"/>
+      <path fill="var(--snow)" d="M-8 6H-6V4H-3V3H-2V2H2V4H4V5H6V7H-4V8H-8ZM-1 0H1V2H-1Z"/>
+      <!-- Scarlet ribbon on the post. -->
+      <path fill="#812f37" d="M-7 28H-4V29H-2V30H2V29H4V28H7V34H4V35H3V37H5V40H2V38H0V35H-1V38H-3V40H-6V37H-4V35H-3V34H-7Z"/>
+      <path fill="#c44b36" d="M-7 28H-4V29H-2V31H2V29H4V28H6V32H3V33H2V36H4V38H2V36H0V34H-2V36H-3V39H-5V37H-4V35H-3V33H-7Z"/>
+      <path fill="#e88148" d="M-7 28H-4V29H-6V31H-7ZM4 28H6V29H4ZM-1 30H1V32H-1Z"/>
+    </g>
+
+    <g id="banks">
+      <use href="#fir" transform="translate(1 26) scale(.8)"/>
+      <use href="#column" x="3" y="2"/>
+      <use href="#tree" x="38" y="19"/>
+      <use href="#fir" transform="translate(56 46) scale(.54)"/>
+      <use href="#ledge"/>
+
+      <use href="#fir" transform="translate(196 34) scale(.76)"/>
+      <use href="#rail" x="211" y="38"/>
+      <use href="#lantern" x="210" y="1"/>
+      <use href="#ledge" transform="translate(240 0) scale(-1 1)"/>
+    </g>
+  </defs>
+  <use href="#banks"/>
+  <use href="#banks" class="night" y="80"/>
+</svg>

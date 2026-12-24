@@ -58,7 +58,7 @@ npx playwright install chromium webkit
 npm run test:e2e
 ```
 
-The browser suite builds the production app and launches it on port 3185. It tests full rounds with mouse drags in Chromium at desktop and phone sizes, taps in mobile WebKit, and a touch drag using Chromium’s touch input protocol.
+The browser suite builds the production app and launches it on port 3185. It tests full rounds with mouse drags in Chromium at desktop and phone sizes, taps in mobile WebKit, and a touch drag using Chromium’s touch input protocol. It also checks the sprite requests and confirms that switching themes and starting a game share a single harbour download. See the [local Lighthouse measurements](docs/performance.md) for the loading checks.
 
 ## Code map
 

@@ -10,7 +10,7 @@
 
 .results p {
   margin-top: .5vh;
-  font-size: clamp(14px, 2vh, 28px);
+  font: 500 clamp(14px, 2vh, 28px)/1.5 var(--mono);
   color: var(--ink-soft);
 }
 

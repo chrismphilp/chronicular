@@ -1,59 +1,27 @@
 .scene {
   --shore: 49.5%;
   --beach-height: 36%;
-  --sky: #a8e3eb;
-  --shallows: #7fd2d6;
-  --bay: url("/art/harbour-day.png");
-  --panorama: url("/art/strait-day.png");
-  --panorama-sky: #9fe9f3;
-  --panorama-water: #72d8de;
-  --bank: url("/art/winter-bank.png");
-  --foam: #f1fffd;
-  --wave: #78cace;
-  --ice: #c1e6f1;
+  --reflection-depth: 26vh;
+  --foam: #ebfaff;
+  --wave: #3f78ae;
+  --ice: #a9cfe9;
   --snow: white;
   --ledge: #bfd7ee;
   --ridge: #deedff;
   --drift: #dbeaf8;
   --rock: #c5dbef;
-  --foreground-height: min(36vw, 40vh);
+  --bank: url("/art/winter-banks.svg#day");
+  --foreground-height: min(23vw, 25vh);
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   image-rendering: pixelated;
-  background: var(--deep-water, var(--shallows));
 }
 
 [data-theme="dark"] .scene {
-  --sky: #767dc9;
-  --shallows: #5171a9;
-  --bay: url("/art/harbour-night.png");
-  --panorama: url("/art/strait-night.png");
-  --bay-lights: url("/art/christmas-lights.svg#harbour");
-  --panorama-lights: url("/art/christmas-lights.svg#strait");
-  --panorama-sky: #6f79c1;
-  --panorama-water: #526ea5;
-  --bank: url("/art/winter-bank-night.png");
-  --deep-water: #1b3054;
-  --reflection-depth: 26vh;
-  /* Colour burn deepens the midtones while leaving moonlight and windows bright. */
-  --nightfall: linear-gradient(
-    #99984e calc(50% - 17vw),
-    #b4afa0 calc(50% - 8vw),
-    #ded9d0 50%,
-    #cbbfa1 calc(50% + 8vh)
-  );
-  --tint: linear-gradient(
-    #12173b35 50%,
-    #14264512 calc(50% + 13vh),
-    var(--deep-water) calc(50% + var(--reflection-depth))
-  );
-  /* The reflection begins at the waterline in either view. */
-  --reflection: url("/art/moonlight.svg") center calc(50% + var(--reflection-depth) / 2)
-    / 100% var(--reflection-depth) no-repeat;
-  --lighting: var(--reflection), var(--tint), var(--nightfall);
+  --bank: url("/art/winter-banks.svg#night");
   --foam: #88b4dd;
   --wave: #7290c4;
   --ice: #506fa5;
@@ -62,31 +30,6 @@
   --ridge: #4b598d;
   --drift: #353f6a;
   --rock: #536599;
-}
-
-[data-theme="dark"] .scene::before,
-[data-theme="dark"] .scene::after {
-  background-blend-mode: normal, normal, normal, color-burn, normal, normal;
-}
-
-/* Anchor both views to the same waterline. Only the width sets image size. */
-.scene::before, .scene::after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  translate: 0 calc(var(--shore) - 50%);
-  transition: translate .45s ease, opacity .35s ease;
-}
-
-.scene::before {
-  content: "";
-  /* The harbour's horizon is 45% down a 2:1 frame. */
-  --frame: center calc(50% + 2.5vw) / 100% auto no-repeat;
-  background:
-    var(--bay-lights, none) var(--frame),
-    var(--lighting, none),
-    var(--bay) var(--frame),
-    linear-gradient(var(--sky) 50%, var(--shallows) 50%);
 }
 
 .scene > svg {
@@ -102,7 +45,7 @@
   inset: 0;
 }
 
-/* Anchor each bank to its edge so the lamp and column keep their proportions. */
+/* Each square shows one end of the 3:1 illustration. */
 .foreground::before, .foreground::after {
   content: "";
   position: absolute;
@@ -115,12 +58,10 @@
 
 .foreground::before {
   left: 0;
-  translate: -8% 0;
 }
 
 .foreground::after {
   right: 0;
-  translate: 8% 0;
   background-position: right bottom;
 }
 
@@ -150,55 +91,31 @@
   --ripple-opacity: .25;
   --shore: 28.5%;
   --beach-height: 59%;
-  --foreground-height: min(28vw, 38vh);
+  --foreground-height: min(18vw, 23vh);
 }
 
 [data-screen="complete"] .scene {
   --beach-height: 35%;
 }
 
-/* The wider 3:1 view leaves room for the controls. Its horizon is at 64.5%. */
-@media (min-aspect-ratio: 6/5), (max-width: 650px) and (min-aspect-ratio: 3/5) {
-  .scene::after {
-    content: "";
-    --frame: center calc(50% - 4.83vw) / 100% auto no-repeat;
-    background:
-      var(--panorama-lights, none) var(--frame),
-      var(--lighting, none),
-      var(--panorama) var(--frame),
-      linear-gradient(var(--panorama-sky) 50%, var(--panorama-water) 50%);
-  }
-
-  [data-screen="landing"] .scene::after { opacity: 0; }
-
-  [data-screen="playing"] .scene, [data-screen="complete"] .scene {
-    background: var(--deep-water, var(--panorama-water));
-  }
-}
-
-/* Keep the moon clear of the calendar in short landscape windows. */
-@media (min-aspect-ratio: 19/10) {
-  [data-screen="landing"] .scene::after { opacity: 1; }
-}
-
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
   .scene {
     --shore: 47%;
-    --foreground-height: 37vw;
+    --foreground-height: 24vw;
   }
 
   [data-screen="playing"] .scene,
   [data-screen="complete"] .scene {
     --drift-opacity: .3;
     --reflection-depth: 37vh;
-    --shore: 20.5%;
+    --shore: 22%;
     --beach-height: 65%;
-    --foreground-height: min(20vw, 17vh);
+    --foreground-height: min(13vw, 11vh);
   }
 
   [data-screen="complete"] .scene {
     --beach-height: 32%;
-    --foreground-height: 34vw;
+    --foreground-height: 22vw;
   }
 }
 

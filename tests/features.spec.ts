@@ -1,6 +1,41 @@
 import { expect, test } from "@playwright/test";
 import { activate } from "./input";
+import { figures } from "../src/game/figures";
+import { Rules } from "../src/game/puzzle";
 import { dailyPuzzle } from "../src/game/schedule";
+
+test("homepage figures run left to right by birth year", async ({ page }) => {
+  await page.goto("/");
+  const sprites = page.locator('img[src$="-standing.png"]');
+  await expect(sprites).toHaveCount(Rules.Figures);
+
+  const paths = await sprites.evaluateAll((images) =>
+    images
+      .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+      .map((image) => image.getAttribute("src")),
+  );
+  const chronological = figures
+    .filter(({ sprites }) => paths.includes(sprites.standing))
+    .sort((a, b) => a.year - b.year)
+    .map(({ sprites }) => sprites.standing);
+
+  expect(paths).toEqual(chronological);
+});
+
+test("the landing page and game share one harbour download in both themes", async ({ page, isMobile }) => {
+  const downloads: string[] = [];
+  page.on("response", (response) => {
+    const path = new URL(response.url()).pathname;
+    if (path.startsWith("/art/harbour") || path.startsWith("/art/strait")) downloads.push(path);
+  });
+
+  await page.goto("/");
+  await activate(page.getByRole("button", { name: "Switch to dark mode" }), isMobile);
+  await activate(page.getByRole("button", { name: "Play daily" }), isMobile);
+  await activate(page.getByRole("button", { name: "Switch to light mode" }), isMobile);
+  await page.waitForLoadState("networkidle");
+  expect(downloads).toEqual(["/art/harbour.svg"]);
+});
 
 test("the theme and rules work on the title screen and during a turn", async ({ page, isMobile }) => {
   await page.goto("/");
