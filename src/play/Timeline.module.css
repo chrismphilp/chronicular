@@ -1,0 +1,51 @@
+.rail {
+  --gap-size: clamp(38px, min(4vw, 6vh), 78px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(79vw, 1680px);
+  height: clamp(120px, 23vh, 300px);
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+}
+
+.ends {
+  position: absolute;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  bottom: calc(50% + 1.5vh);
+  font: 400 clamp(20px, min(2vw, 3.3vh), 34px)/1 var(--pixel);
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.rail[data-crowded="true"] .ends {
+  width: 106%;
+  left: -3%;
+}
+
+@media (max-width: 1000px) {
+  .rail { --gap-size: 34px; }
+  .ends { font-size: 18px; }
+}
+
+@media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
+  .rail {
+    top: 43%;
+    width: 96%;
+    --gap-size: clamp(25px, 7.6vw, 38px);
+  }
+
+  .ends {
+    font-size: 18px;
+    padding-inline: 2vw;
+  }
+
+  .rail[data-crowded="true"] .ends { display: none; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .rail { --gap-size: 26px; top: 46%; height: 24vh; }
+  .ends { font-size: 16px; }
+}

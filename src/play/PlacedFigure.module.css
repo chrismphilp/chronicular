@@ -1,0 +1,91 @@
+.person {
+  position: absolute;
+  top: 50%;
+  width: min(10.8vw, 218px);
+  transform: translateX(-50%);
+  text-align: center;
+  transition: left .3s ease-out;
+  pointer-events: none;
+}
+
+.person::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: clamp(5px, .75vw, 12px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--gold);
+  border: clamp(2px, .23vw, 4px) solid;
+}
+
+.sprite {
+  position: absolute;
+  bottom: 2.2vh;
+  left: 4%;
+  width: 92%;
+  height: min(10.3vw, 13.8vh, 170px);
+}
+
+.caption {
+  position: absolute;
+  inset: calc(var(--gap-size) * .5 + 9px) 0 auto;
+  font: 400 clamp(18px, min(1.9vw, 3.3vh), 34px)/.94 var(--pixel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2em;
+  text-wrap: balance;
+}
+
+.caption strong {
+  font: 500 clamp(12px, 1.08vw, 19px)/1.2 var(--mono);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
+  .person { width: 21vw; }
+  .sprite { height: min(13vh, 22vw); bottom: 2vh; }
+  .caption { font-size: 20px; }
+  .caption strong { font-size: 12px; }
+
+  [data-crowded="true"] .person {
+    width: 24vw;
+    max-width: 150px;
+  }
+
+  [data-crowded="true"] .sprite { height: min(14vw, 7.3vh); bottom: 1.4vh; }
+
+  [data-crowded="true"] .caption {
+    inset: auto 0 calc(min(14vw, 7.3vh) + 2.2vh);
+    font-size: clamp(14px, 4.4vw, 22px);
+    gap: 2px;
+    text-shadow: 0 1px #edf1de, 1px 0 #edf1de, -1px 0 #edf1de;
+  }
+
+  [data-crowded="true"] .person:nth-of-type(even) .sprite {
+    top: 1.4vh;
+  }
+
+  [data-crowded="true"] .person:nth-of-type(even) .caption {
+    top: calc(min(14vw, 7.3vh) + 2.2vh);
+    bottom: auto;
+  }
+
+  [data-complete="true"] .person { width: 21vw; }
+  [data-complete="true"] .caption { font-size: min(4.05vw, 21px); }
+
+  [data-complete="true"] .person:first-of-type .caption {
+    transform: translateX(17%);
+  }
+
+  [data-complete="true"] .person:last-of-type .caption {
+    transform: translateX(-17%);
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .caption { font-size: clamp(13px, 2.25vw, 16px); inset-block-start: 16px; }
+  .caption strong { font-size: 11px; }
+}

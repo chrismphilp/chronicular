@@ -1,0 +1,130 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--horizon);
+  background: linear-gradient(#9bc5d8, var(--sky) 65%, #f6e5cf);
+  transition: height .45s ease;
+}
+
+.landmarks {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--skyline-height);
+  background: url("/art/skyline.svg") center bottom / 100% 100% no-repeat;
+  opacity: .9;
+  transition: height .45s ease;
+}
+
+.sun {
+  position: absolute;
+  top: 28%;
+  right: 10%;
+  width: clamp(70px, 8vw, 156px);
+  aspect-ratio: 1;
+  background: url("/art/sun.svg") center / contain no-repeat;
+}
+
+.clouds {
+  --cloud: url("/art/cloud.svg");
+  position: absolute;
+  inset: 0 -3%;
+  background:
+    var(--cloud) -5% 44% / 19% auto,
+    var(--cloud) 12% 21% / 9% auto,
+    var(--cloud) 25% 60% / 11% auto,
+    var(--cloud) 94% 46% / 15% auto,
+    var(--cloud) 81% 16% / 8% auto,
+    var(--cloud) 105% 26% / 11% auto,
+    var(--cloud) 74% 64% / 8% auto;
+  background-repeat: no-repeat;
+  opacity: .83;
+  animation: drift 47s ease-in-out alternate infinite;
+}
+
+.birds {
+  position: absolute;
+  left: 12%;
+  top: 53%;
+  width: clamp(74px, 9vw, 190px);
+  aspect-ratio: 68 / 26;
+  background: url("/art/flock.svg") center / contain no-repeat;
+}
+
+.ground {
+  position: absolute;
+  inset: var(--horizon) 0 0;
+  background:
+    linear-gradient(#b6d2bf 0 4px, #d5e6d6 4px 10px, transparent 10px),
+    linear-gradient(#e3edde, var(--grass) 40%);
+  transition: top .45s ease;
+}
+
+.garden {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(22vw, 25.5vh);
+  background: url("/art/garden.svg") center bottom / 100% 100% no-repeat;
+  transition: height .45s ease;
+}
+
+[data-screen="playing"] .garden,
+[data-screen="complete"] .garden {
+  height: min(23vw, 34vh);
+}
+
+@keyframes drift {
+  to { transform: translate3d(3%, -2%, 0); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .sun {
+    top: 64%;
+    right: 6%;
+  }
+
+  .birds {
+    top: 66%;
+    left: 6%;
+    width: 14vw;
+  }
+
+  .clouds {
+    background-size: 28%, 14%, 15%, 22%, 12%, 15%, 13%;
+    background-position: -10% 57%, 9% 24%, 37% 73%, 96% 70%, 82% 19%, 108% 43%, 66% 55%;
+  }
+
+  .scene .garden {
+    height: min(36vw, 26vh);
+  }
+}
+
+@media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
+  .sun {
+    top: 72%;
+    width: 14vw;
+  }
+
+  .clouds {
+    background-position: -14% 68%, 9% 21%, 37% 78%, 97% 71%, 88% 26%, 110% 57%, 66% 59%;
+  }
+
+  [data-screen="playing"] .sun,
+  [data-screen="complete"] .sun {
+    width: 11vw;
+    top: 47%;
+    right: 8%;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .sun { width: 9vw; }
+}

@@ -1,0 +1,6 @@
+import Image from "next/image";
+import hourglass from "@/app/icon.svg";
+
+export function Hourglass() {
+  return <Image src={hourglass} width={18} height={21} alt="" unoptimized />;
+}

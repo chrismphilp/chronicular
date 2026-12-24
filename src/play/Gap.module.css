@@ -1,0 +1,66 @@
+.gap {
+  --border: clamp(2px, .24vw, 4px);
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: max(44px, var(--gap-size) * 1.45);
+  height: max(52px, var(--gap-size) * 1.45);
+  transform: translate(-50%, -50%);
+  transition: left .3s ease-out;
+  color: var(--ink);
+  outline-offset: 0;
+}
+
+.plus {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--gap-size);
+  height: var(--gap-size);
+  border: var(--border) solid;
+  background: var(--cream);
+  box-shadow: 0 var(--border) #87a997;
+  transition: transform .14s ease, background-color .14s ease;
+}
+
+.plus::before, .plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  width: 50%;
+  height: 12%;
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.gap[data-active="true"] .plus,
+.gap:focus-visible .plus {
+  background: var(--gold);
+  transform: scale(1.16);
+}
+
+@media (hover: hover) {
+  .gap:hover .plus {
+    background: var(--gold);
+    transform: scale(1.1);
+  }
+}
+
+.gap[data-missed="true"] .plus {
+  color: #923922;
+  background: #ffd7a9;
+}
+
+.gap[data-missed="true"] .plus::after { transform: rotate(45deg); }
+.gap[data-missed="true"] .plus::before { transform: rotate(-45deg); }
+
+@media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
+  .gap { width: min(13.6vw, 50px); }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .gap { --border: 2px; }
+}

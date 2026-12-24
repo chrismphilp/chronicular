@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 26" shape-rendering="crispEdges">
+  <defs>
+    <path id="gull" fill="#41737d" d="M0 0h4v1h2v1h1v1h1V2h1V1h2V0h4v1h-3v1h-2v2H9v1H6V4H5V2H3V1H0z"/>
+  </defs>
+  <use href="#gull" x="20"/>
+  <use href="#gull" y="11" transform="scale(.8)"/>
+  <use href="#gull" x="43" y="28" transform="scale(.7)"/>
+  <use href="#gull" x="84" y="15" transform="scale(.65)"/>
+</svg>

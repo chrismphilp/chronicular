@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 108" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <defs>
+    <!-- Shared details use one logical pixel as their smallest unit. -->
+    <g id="grove">
+      <path fill="#78a696" d="M0 12V8h2V5h3V3h4V1h5V0h4v2h3v1h2v3h4v2h2v4z"/>
+      <path fill="#99b99a" d="M2 8V5h3V3h4V1h5V0h4v2h-5v1h-2v2H9v1H6v2z"/>
+      <path fill="#548d86" d="M5 12v-2h4v-2h3V7h3V5h4V3h4v3h4v2h2v4z"/>
+    </g>
+    <g id="cypress">
+      <path fill="#659b8e" d="M1 25V12h1V5h1V1h1V0h1v6h1v5h1v14z"/>
+      <path fill="#497f78" d="M3 25v-8h1V9h1V6h1v5h1v14z"/>
+    </g>
+    <g id="palm">
+      <path fill="#a38369" d="M10 33V18h1V7h2v12h-1v14z"/>
+      <path fill="#468580" d="M11 7V4H8V3H5V1h5v1h2v2h2V2h2V1h6v2h-4v1h-2v2h4v1h3v2h2v5h-2v-3h-2V9h-5v1h2v2h1v4h-2v-3h-2v-2h-3v-1h-2v2H8v3H6v-4h1V9H4v2H2v3H0V9h2V7h4V6H2V4h5v1h2v2z"/>
+      <path fill="#73a68d" d="M1 8V7h5V6h3v2H5v1H2v2H1zm6-7h3v1h2v2h-2V3H7zm6 6V4h2V2h4v1h-2v2h-2v2z"/>
+    </g>
+    <g id="pyramid">
+      <path fill="#e1b77f" id="slope" d="M0 0h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3H0z"/>
+      <use href="#slope" transform="scale(-1 1)"/>
+      <path fill="#f8d39c" d="M0 0v4h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v1h72V47H9V31H6V17H3V4z"/>
+      <path fill="#ba9b89" d="M0 0h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3h3v3H12V47H9V31H6V17H3V4H0z"/>
+      <path fill="#ffe5ae" d="M-4 5h7v3H-7V7h3zm-12 13h9v1h-9zm-3 18h13v1h-13zm-16 7h9v1h-9zm18 10h18v1h-18z"/>
+      <path fill="#d3a87b" d="M-8 28h11v1H-8zm-19 2h4v1h-4zm4 16h12v1h-12zm-17 5h11v1h-11z"/>
+    </g>
+    <g id="column">
+      <path fill="#f8e3be" d="M1 0h7v27H1zM0 0h9v2H0zm0 25h9v2H0z"/>
+      <path fill="#b4a59b" d="M6 2h2v23H6zM1 2h6v2H1z"/>
+      <path fill="#e4cba6" d="M4 4h1v21H4zM0 25h9v1H0z"/>
+    </g>
+    <g id="arch">
+      <path fill="#8c92a1" d="M0 2h17v16h-2V9h-1V7h-2V6H7v1H5v2H4v9H0z"/>
+      <path fill="#c1bcc1" d="M0 0h17v16h-2V8h-1V6h-2V4h-2V3H7v1H5v2H3v2H2v8H0z"/>
+      <path fill="#dad0bf" d="M0 0h17v1H0zm0 8h3v1H0zm14 0h3v1h-3z"/>
+    </g>
+    <g id="archRow">
+      <use href="#arch"/>
+      <use href="#arch" x="17"/>
+      <use href="#arch" x="34"/>
+      <use href="#arch" x="51"/>
+      <use href="#arch" x="68"/>
+      <use href="#arch" x="85"/>
+    </g>
+    <g id="spire">
+      <path fill="#719ba6" d="M0 20v-3h2v-4h2V9h2V5h1V0h2v5h1v4h2v4h2v4h2v3z"/>
+      <path fill="#4e7589" d="M9 5h1v4h2v4h2v4h2v3H9z"/>
+      <path fill="#f5dfb9" d="M2 21h12v30H2zM0 20h16v3H0z"/>
+      <path fill="#aa9e95" d="M10 23h4v28h-4zm-8 0h12v2H2z"/>
+      <path fill="#586e80" d="M5 27h2v4H5zm6 0h1v4h-1zm-6 9h2v4H5z"/>
+    </g>
+    <g id="flag">
+      <path fill="#637d86" d="M0 10V0h1v10z"/>
+      <path fill="#d8953f" d="M1 0h5v1h5v1H8v1H4v1H1z"/>
+    </g>
+    <g id="house">
+      <path fill="#fae0b9" d="M1 5h20v20H1z"/>
+      <path fill="#b2a094" d="M16 5h5v20h-5zM1 6h20v1H1z"/>
+      <path fill="#c77855" d="M0 6V4h2V2h2V0h14v2h2v2h2v2z"/>
+      <path fill="#ecab75" d="M1 5V4h2V2h2V1h11v2h1v2z"/>
+      <path fill="#75838b" d="M4 10h2v3H4zm5 0h2v3H9zm4 0h1v3h-1zm-9 7h2v3H4zm5 0h2v3H9zm4 0h1v3h-1z"/>
+    </g>
+    <g id="mansard">
+      <path fill="#f3dfbc" d="M0 8h23v22H0z"/>
+      <path fill="#b6aaa1" d="M20 8h3v22h-3zM0 11h23v1H0z"/>
+      <path fill="#598194" d="M-1 10V8h2V5h1V2h2V0h15v2h2v3h1v3h2v2z"/>
+      <path fill="#466879" d="M18 2h3v3h1v3h2v2h-5V7h-1zM6-3h2v5H6z"/>
+      <path fill="#859eaa" d="M3 3h14v1H3z"/>
+      <path fill="#ffe8be" d="M4 6h3v4H4zm6 0h3v4h-3zm6 0h3v4h-3zM0 19h23v2H0z"/>
+      <path fill="#52778a" id="windows" d="M3 14h2v4H3zm5 0h2v4H8zm5 0h2v4h-2zm5 0h2v4h-2z"/>
+      <use href="#windows" y="8"/>
+    </g>
+    <g id="highRise">
+      <path fill="#89b2bd" d="M0 0h19v64H0z"/>
+      <path fill="#759caa" d="M13 0h6v64h-6z"/>
+      <path fill="#bad8d3" d="M2 3h2v54H2zm4 0h2v54H6zm4 0h1v54h-1z"/>
+      <path fill="#8eb9c1" d="M0 10h12v2H0zm0 15h12v2H0zm0 18h12v2H0z"/>
+    </g>
+  </defs>
+
+  <!-- Distant ridge and roofline -->
+  <path fill="#b3d2c7" d="M0 96V78h36v-5h55v4h44v8h46v-8h20v-4h23v4h10v3h22v-5h14v-3h10v3h22v4h29v-4h15v-9h17v5h23v5h17v-7h20v-2h18v3h24v4h37v5h15v-4h21v-8h17v4h17v-3h14v-3h34v-3h23v-6h10v3h30v6h59v38H0z"/>
+  <path fill="#92b9b4" d="M168 105V90h22v-6h17v3h13v8h12v-3h4v-3h11v5h20v-3h6v-5h10v3h22v-8h12v1h64v-9h9v8h7v-6h4v-5h4v10h10v5h66v-7h8v-6h4v4h12v10h10v-5h35v-9h6v5h18v-8h19v-4h27v40z"/>
+
+  <!-- Egypt -->
+  <use href="#pyramid" transform="translate(116 72) scale(.56)"/>
+  <use href="#pyramid" transform="translate(81 56) scale(.8)"/>
+  <use href="#pyramid" x="39" y="42"/>
+  <use href="#palm" x="6" y="73"/>
+  <use href="#palm" transform="translate(23 84) scale(.72)"/>
+  <use href="#palm" transform="translate(94 82) scale(.76)"/>
+  <use href="#grove" x="47" y="95"/>
+  <use href="#grove" x="111" y="92"/>
+  <use href="#grove" x="92" y="95"/>
+
+  <!-- Classical temple and aqueduct -->
+  <use href="#archRow" x="205" y="73"/>
+  <use href="#archRow" x="205" y="89"/>
+  <path fill="#a69d96" d="M206 71h101v2H206zm0 17h101v1H206z"/>
+  <path fill="#6b8a8d" d="M134 73h69v29h-69z"/>
+  <path fill="#f9e0b9" d="M129 69h6v-2h6v-2h7v-2h7v-2h7v-2h12v2h7v2h7v2h7v2h6v2h6v4h-78z"/>
+  <path fill="#b4a79d" d="M135 69h6v-2h7v-2h7v-2h7v-2h12v2h7v2h7v2h7v2h6v1h-66z"/>
+  <path fill="#f4ce9e" d="M146 69v-1h6v-2h9v-2h14v2h8v2h7v1z"/>
+  <use href="#column" x="134" y="74"/>
+  <use href="#column" x="146" y="74"/>
+  <use href="#column" x="158" y="74"/>
+  <use href="#column" x="170" y="74"/>
+  <use href="#column" x="182" y="74"/>
+  <use href="#column" x="194" y="74"/>
+  <path fill="#bda793" d="M130 72h76v2h-76zm1 28h75v5h-75z"/>
+  <path fill="#ffe8bc" d="M129 71h78v1h-78zm2 29h75v2h-75zm-4 3h83v2h-83z"/>
+  <use href="#cypress" x="214" y="78"/>
+  <use href="#grove" x="200" y="94"/>
+  <use href="#grove" x="274" y="92"/>
+
+  <!-- Castle -->
+  <use href="#spire" x="312" y="50"/>
+  <use href="#flag" x="320" y="41"/>
+  <use href="#spire" x="362" y="54"/>
+  <use href="#flag" x="370" y="45"/>
+  <use href="#spire" transform="translate(330 40) scale(1.3)"/>
+  <use href="#flag" x="340" y="31"/>
+  <path fill="#ebceaa" d="M305 105V79h9v-7h6v3h5v-3h5v3h5v-3h6v3h6v-3h6v3h5v-3h5v3h6v-3h5v10h9v23z"/>
+  <path fill="#a89690" d="M310 78h63v3h-63zm33 15h16v12h-16z"/>
+  <path fill="#607e80" d="M326 106V94h2v-3h3v-2h6v2h3v3h2v12zm-6-22h2v4h-2zm34-1h2v5h-2z"/>
+  <use href="#spire" x="296" y="61"/>
+  <use href="#spire" x="372" y="63"/>
+  <use href="#grove" x="281" y="90"/>
+  <use href="#grove" x="294" y="95"/>
+  <use href="#grove" x="349" y="94"/>
+  <use href="#cypress" x="392" y="74"/>
+
+  <!-- Renaissance dome and old town -->
+  <path fill="#ead4b7" d="M430 78h54v27h-54zM451 58V48h3v-2h5v2h3v10zM407 103V65h13v38z"/>
+  <path fill="#b48c7b" d="M468 78h16v27h-16zM415 65h5v36h-5z"/>
+  <path fill="#c37850" d="M428 77v-7h2v-5h3v-4h4v-4h6v-3h8v-2h11v2h8v3h6v4h4v4h3v5h2v7zM451 48v-2h3v-3h5v3h3v2zM405 65v-3h3v-2h11v2h3v3z"/>
+  <path fill="#e5a274" d="M431 75v-6h2v-4h3v-4h4v-3h7v-3h9v20z"/>
+  <path fill="#ffe8bf" d="M427 76h59v3h-59zM455 53h3v23h-3zm-7 2h2v3h-2v4h-2v5h-2v9h-2v-9h2v-6h2v-4h2zm18 0h2v3h2v4h2v5h2v9h-2v-9h-2v-5h-2v-4h-2zM405 67h17v2h-17z"/>
+  <path fill="#698392" d="M434 82h4v4h-4zm10 0h4v4h-4zm11 0h4v4h-4zm11 0h4v4h-4zm10 0h4v4h-4zm-66-10h2v5h-2zm0 8h2v5h-2z"/>
+  <use href="#house" x="397" y="86"/>
+  <use href="#house" x="419" y="82"/>
+  <use href="#house" x="437" y="91"/>
+  <use href="#house" x="456" y="88"/>
+  <use href="#house" x="477" y="82"/>
+  <use href="#grove" x="377" y="94"/>
+
+  <!-- Eiffel Tower -->
+  <g transform="translate(527 104)">
+    <g id="leg" fill="#53778d">
+      <path d="M0-81H1V-72H2V-59H3V-50H4V-42H5V-37H6V-31H8V-26H10V-22H12V-17H14V-14H16V-10H18V-7H20V-4H23V0H15V-4H13V-7H10V-10H7V-11H4V-12H0V-15H8V-19H6V-23H4V-28H3V-34H2V-41H0Z"/>
+      <path fill="#97adb1" d="M1-56h1v12H1zm2 16h1v7H3zm2 11h1v4H5zm2 5h1v3H7zm2 4h1v2H9zm2 7h2v2h-2zm3 4h2v2h-2zm3 4h2v2h-2z"/>
+    </g>
+    <use href="#leg" transform="scale(-1 1)"/>
+    <path fill="#43657c" d="M-4-71h8v3h-8zm-4 38H8v3H-8zm-7 15h30v4h-30z"/>
+    <path fill="#a2b6ba" d="M-4-71h8v1h-8zm-4 38H8v1H-8zm-7 15h30v1h-30z"/>
+    <path fill="#718f9d" d="M-3-30h6v2h-6zm1 2h4v2h-4zm-2 2h2v2h-2zm6 0h2v2H2zm-4 2h4v2h-4zm-2 2h2v2h-2zm6 0h2v2H2zm-8 2H6v2H-6z"/>
+  </g>
+  <use href="#grove" x="483" y="94"/>
+  <use href="#mansard" x="557" y="70"/>
+  <use href="#mansard" x="581" y="78"/>
+  <use href="#mansard" x="606" y="72"/>
+
+  <!-- Modern city -->
+  <use href="#highRise" x="619" y="55"/>
+  <use href="#highRise" x="640" y="39"/>
+  <use href="#highRise" x="701" y="45"/>
+  <path fill="#65899e" d="M652 105V49h4V37h4V25h4v-6h7v-7h3V2h2v10h3v7h6v6h4v12h4v12h4v56z"/>
+  <path fill="#f5e6c4" d="M653 103V51h4V38h4V26h14v77zM665 21h10v4h-10z"/>
+  <path fill="#87a7ac" d="M660 39h2v63h-2zm4-10h2v69h-2zm4 0h2v69h-2zm4 0h2v69h-2z"/>
+  <path fill="#acc6c6" d="M677 28h2v72h-2zm4 0h2v72h-2zm4 0h2v72h-2zm5 13h1v59h-1z"/>
+  <use href="#highRise" x="693" y="72"/>
+  <use href="#mansard" x="632" y="80"/>
+  <use href="#grove" x="539" y="90"/>
+  <use href="#grove" x="560" y="96"/>
+  <use href="#grove" x="597" y="91"/>
+  <use href="#cypress" x="620" y="81"/>
+  <use href="#grove" x="615" y="96"/>
+  <use href="#grove" x="664" y="91"/>
+  <use href="#grove" x="696" y="94"/>
+  <path fill="#719d81" d="M0 104h720v4H0z"/>
+  <path fill="#547f76" d="M0 106h720v2H0z"/>
+</svg>

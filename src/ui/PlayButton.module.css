@@ -1,0 +1,59 @@
+.button {
+  --unit: clamp(3px, .31vw, 5px);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .46em;
+  padding: .24em 1.1em .36em;
+  font: 400 clamp(36px, min(3.5vw, 6vh), 56px)/1 var(--pixel);
+  color: var(--ink);
+  background: var(--ink);
+  box-shadow:
+    0 calc(2 * var(--unit)) 0 calc(-1 * var(--unit)) var(--ink),
+    0 calc(3 * var(--unit)) 0 calc(-1 * var(--unit)) #a7bca7;
+  isolation: isolate;
+  transition: transform .12s ease;
+}
+
+.button::before, .button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+.button::before {
+  inset: var(--unit) calc(-1 * var(--unit));
+  background: var(--ink);
+  box-shadow: 0 var(--unit) var(--ink);
+}
+
+.button::after {
+  inset: var(--unit) 0;
+  background: var(--gold);
+  box-shadow:
+    inset 0 var(--unit) #ffeb91,
+    inset var(--unit) 0 #ffdf73,
+    inset calc(-1 * var(--unit)) 0 #e99635,
+    inset 0 calc(-2 * var(--unit)) #e99a35;
+}
+
+.button svg {
+  width: .4em;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-3px);
+    --gold: #ffd86a;
+  }
+}
+
+.button:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+@media (max-height: 560px) {
+  .button { font-size: 26px; }
+}

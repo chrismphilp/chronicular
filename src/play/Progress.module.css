@@ -1,0 +1,49 @@
+.progress {
+  position: absolute;
+  top: 7%;
+  width: 100%;
+  text-align: center;
+}
+
+.progress h1 {
+  font-size: clamp(36px, 5.4vh, 72px);
+  text-shadow: 0 3px #f5ffe480;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.6vh;
+  gap: 1.7vh;
+}
+
+.track span {
+  width: clamp(12px, 1.8vh, 24px);
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  border: 3px solid var(--ink);
+  background: #ffffff59;
+}
+
+.track [data-filled="true"] {
+  background: #27766d;
+}
+
+.track [data-current="true"] {
+  background: var(--gold);
+  scale: 1.24;
+}
+
+@media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
+  .progress { top: 10%; }
+  .progress h1 { font-size: clamp(26px, 4.5vh, 34px); }
+  .track span { width: 11px; border-width: 2px; }
+  .track { margin-top: 1vh; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .progress { top: 3%; }
+  .progress h1 { font-size: 28px; }
+  .track span { width: 9px; border-width: 2px; }
+}

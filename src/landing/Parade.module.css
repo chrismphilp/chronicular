@@ -1,0 +1,68 @@
+.parade {
+  position: absolute;
+  bottom: 27.5%;
+  left: 50%;
+  width: min(78vw, 135vh, 1480px);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-around;
+  padding: 0 2%;
+  color: #315962;
+}
+
+.marker {
+  position: relative;
+  width: calc(100% / 7);
+  height: 0;
+}
+
+.marker::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: clamp(6px, .75vw, 13px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--gold);
+  border: clamp(2px, .22vw, 4px) solid var(--ink);
+}
+
+.figure {
+  position: absolute;
+  inset: auto 0 2.8vh;
+  height: min(9vw, 13.5vh, 174px);
+  isolation: isolate;
+}
+
+.figure::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 41%;
+  left: 31%;
+  bottom: -2%;
+  height: 5%;
+  background: #91ac9b66;
+  clip-path: polygon(0 30%,16% 30%,16% 0,84% 0,84% 30%,100% 30%,100% 70%,84% 70%,84% 100%,16% 100%,16% 70%,0 70%);
+}
+
+.marker:nth-child(4) .figure { height: min(8.6vw, 13vh, 166px); }
+.marker:nth-child(6) .figure { height: min(9.4vw, 14vh, 180px); }
+.marker:nth-child(7) .figure { height: min(8.8vw, 13.2vh, 170px); }
+.marker:nth-child(8) .figure { height: min(10.3vw, 15.5vh, 196px); }
+
+@media (max-aspect-ratio: 6/5) {
+  .parade { width: 94%; padding: 0 3%; bottom: 29%; }
+  .parade .marker .figure { height: min(13.5vw, 13vh); bottom: 2vh; }
+}
+
+@media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
+  .parade { width: 98%; padding: 0 1%; bottom: 32%; }
+  .parade .marker .figure { height: min(17vw, 12vh); }
+  .marker::after { width: 5px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .parade { bottom: 28%; }
+  .parade .marker .figure { height: 14.5vh; }
+}
