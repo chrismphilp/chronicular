@@ -1,130 +1,178 @@
 .scene {
+  --shore: 49.5%;
+  --beach-height: 36%;
+  --sky: #a8e3eb;
+  --shallows: #7fd2d6;
+  --bay: url("/art/harbour-day.png");
+  --panorama: url("/art/strait-day.png");
+  --panorama-sky: #9fe9f3;
+  --panorama-water: #72d8de;
+  --bank: url("/art/winter-bank.png");
+  --foam: #f1fffd;
+  --wave: #78cace;
+  --ice: #c1e6f1;
+  --snow: white;
+  --ledge: #bfd7ee;
+  --ridge: #deedff;
+  --drift: #dbeaf8;
+  --rock: #c5dbef;
+  --foreground-height: min(36vw, 40vh);
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   image-rendering: pixelated;
+  background: var(--shallows);
 }
 
-.sky {
+[data-theme="dark"] .scene {
+  --sky: #767dc9;
+  --shallows: #5171a9;
+  --bay: url("/art/harbour-night.png");
+  --panorama: url("/art/strait-night.png");
+  --panorama-sky: #6f79c1;
+  --panorama-water: #526ea5;
+  --bank: url("/art/winter-bank-night.png");
+  --foam: #b4ccf0;
+  --wave: #9eaedf;
+  --ice: #889bd7;
+  --snow: #d7d4ff;
+  --ledge: #a5ade4;
+  --ridge: #7b85bd;
+  --drift: #636ea3;
+  --rock: #8089bd;
+}
+
+/* Anchor both views to the same waterline. Only the width sets image size. */
+.scene::before, .scene::after {
   position: absolute;
-  inset: 0 0 auto;
-  height: var(--horizon);
-  background: linear-gradient(#9bc5d8, var(--sky) 65%, #f6e5cf);
+  inset: 0;
+  z-index: -1;
+  translate: 0 calc(var(--shore) - 50%);
+  transition: translate .45s ease, opacity .35s ease;
+}
+
+.scene::before {
+  content: "";
+  /* The harbour's horizon is 45% down a 2:1 frame. */
+  background:
+    var(--bay) center calc(50% + 2.5vw) / 100% auto no-repeat,
+    linear-gradient(var(--sky) 50%, var(--shallows) 50%);
+}
+
+.scene > svg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--beach-height);
   transition: height .45s ease;
 }
 
-.landmarks {
+.foreground {
   position: absolute;
-  inset: auto 0 0;
-  height: var(--skyline-height);
-  background: url("/art/skyline.svg") center bottom / 100% 100% no-repeat;
-  opacity: .9;
-  transition: height .45s ease;
+  inset: 0;
 }
 
-.sun {
+/* Anchor each bank to its edge so the lamp and column keep their proportions. */
+.foreground::before, .foreground::after {
+  content: "";
   position: absolute;
-  top: 28%;
-  right: 10%;
-  width: clamp(70px, 8vw, 156px);
+  bottom: 0;
+  height: var(--foreground-height);
   aspect-ratio: 1;
-  background: url("/art/sun.svg") center / contain no-repeat;
-}
-
-.clouds {
-  --cloud: url("/art/cloud.svg");
-  position: absolute;
-  inset: 0 -3%;
-  background:
-    var(--cloud) -5% 44% / 19% auto,
-    var(--cloud) 12% 21% / 9% auto,
-    var(--cloud) 25% 60% / 11% auto,
-    var(--cloud) 94% 46% / 15% auto,
-    var(--cloud) 81% 16% / 8% auto,
-    var(--cloud) 105% 26% / 11% auto,
-    var(--cloud) 74% 64% / 8% auto;
-  background-repeat: no-repeat;
-  opacity: .83;
-  animation: drift 47s ease-in-out alternate infinite;
-}
-
-.birds {
-  position: absolute;
-  left: 12%;
-  top: 53%;
-  width: clamp(74px, 9vw, 190px);
-  aspect-ratio: 68 / 26;
-  background: url("/art/flock.svg") center / contain no-repeat;
-}
-
-.ground {
-  position: absolute;
-  inset: var(--horizon) 0 0;
-  background:
-    linear-gradient(#b6d2bf 0 4px, #d5e6d6 4px 10px, transparent 10px),
-    linear-gradient(#e3edde, var(--grass) 40%);
-  transition: top .45s ease;
-}
-
-.garden {
-  position: absolute;
-  inset: auto 0 0;
-  height: min(22vw, 25.5vh);
-  background: url("/art/garden.svg") center bottom / 100% 100% no-repeat;
+  background: var(--bank) left bottom / auto 100% no-repeat;
   transition: height .45s ease;
 }
 
-[data-screen="playing"] .garden,
-[data-screen="complete"] .garden {
-  height: min(23vw, 34vh);
+.foreground::before {
+  left: 0;
+  translate: -8% 0;
 }
 
-@keyframes drift {
-  to { transform: translate3d(3%, -2%, 0); }
+.foreground::after {
+  right: 0;
+  translate: 8% 0;
+  background-position: right bottom;
 }
 
-@media (max-aspect-ratio: 1/1) {
-  .sun {
-    top: 64%;
-    right: 6%;
+.flurries {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.flurries::before {
+  content: "";
+  position: absolute;
+  inset: -300px 0 0;
+  opacity: .76;
+  background: url("/art/snow.svg") repeat 0 0 / 400px 300px;
+  animation: fall 14s linear infinite;
+}
+
+[data-screen="playing"] .flurries { bottom: 33%; }
+
+@keyframes fall {
+  to { transform: translateY(300px); }
+}
+
+[data-screen="playing"] .scene,
+[data-screen="complete"] .scene {
+  --ripple-opacity: .25;
+  --shore: 28.5%;
+  --beach-height: 59%;
+  --foreground-height: min(28vw, 38vh);
+}
+
+[data-screen="complete"] .scene {
+  --beach-height: 35%;
+}
+
+/* The wider 3:1 view leaves room for the controls. Its horizon is at 64.5%. */
+@media (min-aspect-ratio: 6/5), (max-width: 650px) and (min-aspect-ratio: 3/5) {
+  .scene::after {
+    content: "";
+    background:
+      var(--panorama) center calc(50% - 4.83vw) / 100% auto no-repeat,
+      linear-gradient(var(--panorama-sky) 50%, var(--panorama-water) 50%);
   }
 
-  .birds {
-    top: 66%;
-    left: 6%;
-    width: 14vw;
-  }
+  [data-screen="landing"] .scene::after { opacity: 0; }
 
-  .clouds {
-    background-size: 28%, 14%, 15%, 22%, 12%, 15%, 13%;
-    background-position: -10% 57%, 9% 24%, 37% 73%, 96% 70%, 82% 19%, 108% 43%, 66% 55%;
+  [data-screen="playing"] .scene, [data-screen="complete"] .scene {
+    background: var(--panorama-water);
   }
+}
 
-  .scene .garden {
-    height: min(36vw, 26vh);
-  }
+/* Keep the moon clear of the calendar in short landscape windows. */
+@media (min-aspect-ratio: 19/10) {
+  [data-screen="landing"] .scene::after { opacity: 1; }
 }
 
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
-  .sun {
-    top: 72%;
-    width: 14vw;
+  .scene {
+    --shore: 47%;
+    --foreground-height: 37vw;
   }
 
-  .clouds {
-    background-position: -14% 68%, 9% 21%, 37% 78%, 97% 71%, 88% 26%, 110% 57%, 66% 59%;
+  [data-screen="playing"] .scene,
+  [data-screen="complete"] .scene {
+    --drift-opacity: .3;
+    --shore: 20.5%;
+    --beach-height: 65%;
+    --foreground-height: min(20vw, 17vh);
   }
 
-  [data-screen="playing"] .sun,
-  [data-screen="complete"] .sun {
-    width: 11vw;
-    top: 47%;
-    right: 8%;
+  [data-screen="complete"] .scene {
+    --beach-height: 32%;
+    --foreground-height: 34vw;
   }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
-  .sun { width: 9vw; }
+  [data-screen="playing"] .scene,
+  [data-screen="complete"] .scene {
+    --shore: 26%;
+  }
 }

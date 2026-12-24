@@ -1,5 +1,6 @@
 import { Sprite } from "@/art/Sprite";
-import { birthYear, type Figure } from "@/game/figures";
+import { birthYear } from "@/game/dates";
+import type { Figure } from "@/game/figures";
 import styles from "./PlacedFigure.module.css";
 
 type Props = {

@@ -5,24 +5,29 @@
   overflow: auto;
   color: var(--ink);
   border: 4px solid;
-  background: var(--cream);
-  box-shadow: 0 7px var(--ink);
+  background: var(--panel);
+  box-shadow: 0 7px var(--button-ink);
 }
 
 .dialog::backdrop {
   background: #12354180;
 }
 
+[data-theme="dark"] .dialog::backdrop {
+  background: #39376282;
+}
+
 .inside {
   text-align: center;
   padding: 32px;
   font: 500 clamp(14px, 2vw, 16px)/1.5 var(--mono);
-  box-shadow: inset 0 -6px #ecd2a1, inset 0 0 0 5px #fffdf2;
+  box-shadow: inset 0 -6px var(--button-shadow), inset 0 0 0 5px var(--shine);
 }
 
 .inside img {
-  width: 35px;
+  width: 58px;
   height: auto;
+  image-rendering: pixelated;
 }
 
 .inside h2 {

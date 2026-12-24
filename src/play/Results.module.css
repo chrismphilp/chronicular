@@ -1,6 +1,6 @@
 .results {
   position: absolute;
-  inset: 65% 0 auto;
+  inset: 65% 0 0;
   text-align: center;
 }
 
@@ -10,7 +10,6 @@
 
 .results p {
   margin-top: .5vh;
-  margin-bottom: 3.6vh;
   font-size: clamp(14px, 2vh, 28px);
   color: var(--ink-soft);
 }
@@ -18,10 +17,9 @@
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
   .results h2 { font-size: 9vw; }
   .results { top: 69%; }
-  .results button { font-size: 30px; }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
   .results h2 { font-size: 26px; }
-  .results p { font-size: 12px; margin-bottom: 2vh; }
+  .results p { font-size: 12px; }
 }

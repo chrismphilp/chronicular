@@ -30,6 +30,7 @@ export function Timeline({ game, drag, onPlace }: Props) {
       role="group"
       aria-label="Timeline, earliest to latest birth"
       data-crowded={timeline.length >= 4}
+      data-dragging={dragging}
       data-complete={finished}
     >
       <Axis />

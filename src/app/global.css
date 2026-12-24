@@ -3,8 +3,17 @@
   --ink-soft: #365e61;
   --cream: #fff8e0;
   --gold: #ffca50;
-  --grass: #eef2e4;
-  --sky: #c9e3de;
+  --ground: #f1f8ff;
+  --button-ink: #173c48;
+  --button-shadow: #91b0c6;
+  --divider: #538c9c;
+  --accent: #226780;
+  --alert: #9f361f;
+  --focus: #146d82;
+  --panel: #fff9e6;
+  --shine: #ffffff99;
+  --track: #27766d;
+  --ripple: url("/art/ripple.svg") center bottom / auto 7% no-repeat;
   --pixel: "Jersey 10", monospace;
   --mono: "IBM Plex Mono", monospace;
   --edge: clamp(22px, 3.5vw, 74px);
@@ -18,12 +27,12 @@ body {
   margin: 0;
   color: var(--ink);
   font: 500 16px/1.5 var(--mono);
-  background: var(--grass);
+  background: var(--ground);
 }
 
 main {
-  --horizon: 54%;
-  --skyline-height: min(23vw, 24vh);
+  color-scheme: light;
+  color: var(--ink);
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -35,10 +44,25 @@ main {
   -webkit-user-select: none;
 }
 
-main[data-screen="playing"],
-main[data-screen="complete"] {
-  --horizon: 32.5%;
-  --skyline-height: min(23vw, 21vh);
+main[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #fffbec;
+  --ink-soft: #fbfaff;
+  --cream: #fff1df;
+  --gold: #ffd18a;
+  --ground: #565e91;
+  --button-ink: #383558;
+  --button-shadow: #414673;
+  --divider: #d1cbfa;
+  --accent: #ffe3a9;
+  --alert: #ffddbf;
+  --focus: #fff3ad;
+  --panel: #565986;
+  --shine: #43396780;
+  --text-edge: #454570;
+  --text-outline: -1px 0 var(--text-edge), 1px 0 var(--text-edge),
+    0 -1px var(--text-edge), 0 2px var(--text-edge);
+  --track: #8de4cf;
 }
 
 h1, h2, h3, p, ol, figure {
@@ -61,7 +85,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid #146d82;
+  outline: 3px solid var(--focus);
   outline-offset: 6px;
 }
 
@@ -77,26 +101,13 @@ svg {
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
   main {
     min-height: 560px;
-    --skyline-height: min(17vh, 34vw);
     --edge: 5vw;
-  }
-
-  main[data-screen="playing"],
-  main[data-screen="complete"] {
-    --horizon: 25%;
-    --skyline-height: 9.5vh;
   }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
   main {
     min-height: 320px;
-  }
-
-  main[data-screen="playing"],
-  main[data-screen="complete"] {
-    --horizon: 27%;
-    --skyline-height: 17vh;
   }
 }
 

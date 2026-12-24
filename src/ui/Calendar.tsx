@@ -1,4 +1,4 @@
-import { displayDate } from "@/game/puzzle";
+import { displayDate } from "@/game/dates";
 import styles from "./Header.module.css";
 
 export function Calendar({ date }: { date: string }) {

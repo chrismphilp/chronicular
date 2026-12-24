@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { birthYear, figures, Person } from "../src/game/figures.ts";
-import { dailyPuzzle, Rules, type Puzzle } from "../src/game/puzzle.ts";
+import { birthYear } from "../src/game/dates.ts";
+import { figures, Person } from "../src/game/figures.ts";
+import { dailyPuzzle } from "../src/game/draw.ts";
+import { Rules, type Puzzle } from "../src/game/puzzle.ts";
 import {
   Action,
   gameReducer,
@@ -10,24 +12,34 @@ import {
   initialState,
   score,
   Screen,
+  type GameAction,
   type GameState,
 } from "../src/game/state.ts";
 import { Pose, spritePath } from "../src/art/sprites.ts";
 
 const daily = dailyPuzzle("2026-12-24");
 
+function reduce(game: GameState, action: GameAction, at = 0) {
+  return gameReducer(game, { ...action, at });
+}
+
 function start(puzzle: Puzzle = daily) {
-  return gameReducer(initialState(puzzle), { type: Action.Play });
+  return reduce(initialState(puzzle), { type: Action.Play });
 }
 
 function place(state: GameState, gap: number) {
-  return gameReducer(state, { type: Action.Place, gap });
+  return reduce(state, { type: Action.Place, gap });
 }
 
-test("each person has two sprites and a unique birth year", () => {
+test("each person has two sprites, three short clues and a unique birth year", () => {
   assert.equal(new Set(figures.map((f) => f.year)).size, figures.length);
   assert.deepEqual(new Set(figures.map((f) => f.id)), new Set(Object.values(Person)));
   for (const person of figures) {
+    assert.equal(new Set(person.facts).size, 3);
+    for (const fact of person.facts) {
+      assert.ok(fact.trim());
+      assert.ok(!fact.includes(String(person.year)));
+    }
     for (const pose of Object.values(Pose)) {
       const path = "public" + spritePath(person.id, pose);
       assert.ok(existsSync(path), path);
@@ -35,7 +47,7 @@ test("each person has two sprites and a unique birth year", () => {
   }
 });
 
-test("one deterministic draw of seven distinct people per UTC day", () => {
+test("one deterministic draw of seven distinct people per London day", () => {
   assert.deepEqual(daily, dailyPuzzle(daily.date));
   assert.notDeepEqual(daily.lineup, dailyPuzzle("2026-12-25").lineup);
   assert.equal(daily.lineup.length, 7);
@@ -59,8 +71,8 @@ test("inserts at both ends and in the middle, retaining sorted order", () => {
   assert.equal(score(game), Rules.MaxScore);
   assert.equal(game.screen, Screen.Complete);
   assert.equal(place(game, 0), game);
-  assert.deepEqual(gameReducer(game, { type: Action.Replay }), start(game.puzzle));
-  assert.deepEqual(gameReducer(game, { type: Action.Home }), initialState(game.puzzle));
+  const home = reduce(game, { type: Action.Home });
+  assert.deepEqual(reduce(home, { type: Action.Play }), game);
 });
 
 test("misses give directional hints, count guesses and keep the same person", () => {
@@ -90,13 +102,28 @@ test("invalid gaps do not count and the score never goes negative", () => {
   assert.equal(place(game, 1).screen, Screen.Complete);
 });
 
-test("home and midnight preserve active games but idle pages get the new day", () => {
+test("home preserves an active game until London midnight resets every screen", () => {
   const puzzle = dailyPuzzle("2026-12-25");
   const nextDay: { type: Action.NewDay; puzzle: Puzzle } = { type: Action.NewDay, puzzle };
   const playing = place(start(), 0);
-  const home = gameReducer(playing, { type: Action.Home });
-  assert.equal(gameReducer(playing, nextDay), playing);
-  assert.equal(gameReducer(home, nextDay), home);
-  assert.deepEqual(gameReducer(home, { type: Action.Play }), playing);
-  assert.equal(gameReducer(initialState(daily), nextDay).puzzle, puzzle);
+  const home = reduce(playing, { type: Action.Home });
+  assert.deepEqual(reduce(home, { type: Action.Play }), playing);
+  const complete = reduce(playing, {
+    type: Action.Restore, result: { date: daily.date, guesses: 8, timeouts: 1 },
+  });
+  assert.equal(score(complete), 85);
+  assert.equal(complete.screen, Screen.Complete);
+  assert.equal(complete.clock.deadline, undefined);
+  assert.deepEqual(complete.timeline, daily.lineup.toSorted((a, b) => a.year - b.year));
+  for (const current of [initialState(daily), home, playing, complete]) {
+    assert.deepEqual(reduce(current, nextDay), initialState(puzzle));
+  }
+});
+
+test("stale completions and duplicate puzzle responses cannot undo a new round", () => {
+  const game = start();
+  assert.equal(reduce(game, { type: Action.NewDay, puzzle: daily }), game);
+  assert.equal(reduce(game, { type: Action.NewDay, puzzle: dailyPuzzle("2026-12-23") }), game);
+  const result = { date: "2026-12-23", guesses: 7, timeouts: 0 };
+  assert.equal(reduce(game, { type: Action.Restore, result }), game);
 });

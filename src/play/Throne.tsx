@@ -2,6 +2,7 @@ import { Sprite } from "@/art/Sprite";
 import { Pose } from "@/art/sprites";
 import type { DragControls } from "@/drag/useDrag";
 import type { GameState } from "@/game/state";
+import { Facts } from "./Facts";
 import { turnPrompt } from "./prompts";
 import styles from "./Throne.module.css";
 
@@ -21,12 +22,13 @@ export function Throne({ game, drag }: Props) {
       >
         <Sprite person={person.id} pose={Pose.Seated} />
       </button>
-      <div aria-live="polite" aria-atomic="true">
+      <div className={styles.profile} aria-live="polite" aria-atomic="true">
         <h2>{person.name}</h2>
-        <p key={game.guesses} data-miss={Boolean(game.miss) && highlight === null}>
-          {turnPrompt(game, highlight)}
-        </p>
+        <Facts facts={person.facts} />
       </div>
+      <p key={game.guesses} role="status" data-miss={Boolean(game.miss) && highlight === null}>
+        {turnPrompt(game, highlight)}
+      </p>
       <div
         ref={preview}
         className={styles.preview}

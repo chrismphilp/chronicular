@@ -1,3 +1,5 @@
+import { freshClock, pause, resume, timeLeft, type TurnClock } from "./clock.ts";
+import type { Completion } from "./completion.ts";
 import type { Figure } from "./figures.ts";
 import { Rules, type Puzzle } from "./puzzle.ts";
 
@@ -7,78 +9,147 @@ export enum Screen {
   Complete = "complete",
 }
 
+// Going home changes the screen, but keeps the day's progress.
+export enum RoundStatus {
+  Ready = "ready",
+  Started = "started",
+  Finished = "finished",
+  Waiting = "waiting",
+}
+
 export enum Action {
   Play = "play",
   Place = "place",
   Home = "home",
+  Midnight = "midnight",
   NewDay = "newDay",
-  Replay = "replay",
+  Restore = "restore",
+  Pause = "pause",
+  Resume = "resume",
+  Expire = "expire",
 }
 
 export enum Hint {
   Earlier = "Try earlier",
   Later = "Try later",
+  Timeout = "Time’s up",
 }
 
 export type GameAction =
-  | { type: Action.Play }
+  | { type: Action.Play | Action.Home | Action.Midnight }
+  | { type: Action.Pause | Action.Resume | Action.Expire }
   | { type: Action.Place; gap: number }
-  | { type: Action.Home }
-  | { type: Action.NewDay; puzzle: Puzzle }
-  | { type: Action.Replay };
+  | { type: Action.Restore; result: Completion }
+  | { type: Action.NewDay; puzzle: Puzzle };
 
 export type GameState = {
   screen: Screen;
+  status: RoundStatus;
   puzzle: Puzzle;
   timeline: Figure[];
   guesses: number;
-  miss?: { gap: number; hint: Hint };
+  timeouts: number;
+  clock: TurnClock;
+  miss?: { gap?: number; hint: Hint };
 };
 
 export function initialState(puzzle: Puzzle): GameState {
-  return { puzzle, screen: Screen.Landing, timeline: [], guesses: 0 };
+  return {
+    puzzle,
+    screen: Screen.Landing,
+    status: RoundStatus.Ready,
+    timeline: [],
+    guesses: 0,
+    timeouts: 0,
+    clock: freshClock(),
+  };
 }
 
-export function score({ guesses, timeline }: GameState): number {
-  const mistakes = guesses - timeline.length;
-  return Math.max(0, Rules.MaxScore - mistakes * Rules.MissCost);
+export function score({ guesses, timeline, timeouts }: GameState): number {
+  const correctGuesses = timeline.length - timeouts;
+  const misses = guesses - correctGuesses + timeouts;
+  return Math.max(0, Rules.MaxScore - misses * Rules.MissCost);
 }
 
-function place(game: GameState, gap: number): GameState {
-  const { timeline, puzzle, screen } = game;
+function play(game: GameState, now: number): GameState {
+  return { ...game, screen: Screen.Playing, status: RoundStatus.Started, clock: resume(game.clock, now) };
+}
+
+// Only a timeout supplies the correct position without a player guess.
+function place(game: GameState, now: number, gap?: number): GameState {
+  const { timeline, puzzle } = game;
   const figure = puzzle.lineup[timeline.length];
-  if (screen !== Screen.Playing || !figure || gap < 0 || gap > timeline.length) {
-    return game;
+  if (!figure || game.clock.deadline === undefined) return game;
+  const position = timeline.filter((other) => other.year < figure.year).length;
+  const next = { ...game };
+
+  if (gap === undefined) {
+    next.timeouts++;
+    next.miss = { hint: Hint.Timeout };
+  } else {
+    if (!Number.isInteger(gap) || gap < 0 || gap > timeline.length) return game;
+    next.guesses++;
+    if (gap !== position) {
+      let hint = Hint.Earlier;
+      if (gap < position) hint = Hint.Later;
+      return { ...next, miss: { gap, hint } };
+    }
+    next.miss = undefined;
   }
 
-  const correctGap = timeline.filter((other) => other.year < figure.year).length;
-  const guesses = game.guesses + 1;
-  if (gap !== correctGap) {
-    let hint = Hint.Earlier;
-    if (gap < correctGap) hint = Hint.Later;
-    return { ...game, guesses, miss: { gap, hint } };
+  next.timeline = timeline.toSpliced(position, 0, figure);
+  next.clock = freshClock();
+  if (next.timeline.length === puzzle.lineup.length) {
+    next.screen = Screen.Complete;
+    next.status = RoundStatus.Finished;
+    return next;
   }
-
-  const ordered = timeline.toSpliced(gap, 0, figure);
-  let nextScreen = Screen.Playing;
-  if (ordered.length === puzzle.lineup.length) nextScreen = Screen.Complete;
-  return { ...game, screen: nextScreen, timeline: ordered, guesses, miss: undefined };
+  return play(next, now);
 }
 
-export function gameReducer(game: GameState, action: GameAction): GameState {
+export function gameReducer(game: GameState, action: GameAction & { at: number }): GameState {
+  if (action.type === Action.NewDay) {
+    if (action.puzzle.date <= game.puzzle.date) return game;
+    return initialState(action.puzzle);
+  }
+  if (game.status === RoundStatus.Waiting) return game;
+  if (action.type === Action.Midnight) {
+    return { ...initialState(game.puzzle), status: RoundStatus.Waiting };
+  }
+
+  const now = action.at;
+  // A delayed browser timer must not allow a late drop to count for either turn.
+  if (timeLeft(game.clock, now) === 0) {
+    game = place(game, now);
+    if (action.type === Action.Place) return game;
+  }
   switch (action.type) {
     case Action.Play:
       if (game.screen !== Screen.Landing) return game;
-      return { ...game, screen: Screen.Playing };
+      if (game.status === RoundStatus.Finished) return { ...game, screen: Screen.Complete };
+      return play(game, now);
+    case Action.Pause:
+      return { ...game, clock: pause(game.clock, now) };
+    case Action.Resume:
+      if (game.screen !== Screen.Playing) return game;
+      return play(game, now);
+    case Action.Expire:
+      return game;
     case Action.Home:
-      if (game.screen === Screen.Complete) return initialState(game.puzzle);
-      return { ...game, screen: Screen.Landing };
-    case Action.NewDay:
-      if (game.screen !== Screen.Landing || game.guesses > 0) return game;
-      return initialState(action.puzzle);
-    case Action.Replay:
-      return { ...initialState(game.puzzle), screen: Screen.Playing };
+      return { ...game, screen: Screen.Landing, clock: pause(game.clock, now) };
+    case Action.Restore: {
+      const { date, guesses, timeouts } = action.result;
+      if (date !== game.puzzle.date || game.status === RoundStatus.Finished) return game;
+      return {
+        ...initialState(game.puzzle),
+        screen: Screen.Complete,
+        status: RoundStatus.Finished,
+        timeline: game.puzzle.lineup.toSorted((a, b) => a.year - b.year),
+        guesses,
+        timeouts,
+      };
+    }
     case Action.Place:
-      return place(game, action.gap);
+      return place(game, now, action.gap);
   }
 }

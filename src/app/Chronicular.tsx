@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Scenery } from "@/art/Scenery";
 import { preloadSprites } from "@/art/sprites";
 import { useGame } from "@/game/useGame";
@@ -8,27 +8,36 @@ import type { Puzzle } from "@/game/puzzle";
 import { Action, Screen } from "@/game/state";
 import { Landing } from "@/landing/Landing";
 import { Header } from "@/ui/Header";
+import { Theme } from "@/ui/theme";
 import { Game } from "@/play/Game";
 
-export function Chronicular({ puzzle }: { puzzle: Puzzle }) {
+type Props = { puzzle: Puzzle; parade: ReactNode };
+
+export function Chronicular({ puzzle, parade }: Props) {
   const { game, dispatch } = useGame(puzzle);
+  const [theme, setTheme] = useState(Theme.Light);
   useEffect(() => preloadSprites(game.puzzle.lineup), [game.puzzle.lineup]);
 
   return (
-    <main data-screen={game.screen}>
+    <main data-screen={game.screen} data-theme={theme}>
       <Scenery />
       <Header
         date={game.puzzle.date}
         screen={game.screen}
-        onHome={() => dispatch({ type: Action.Home })}
+        dispatch={dispatch}
+        theme={theme}
+        onTheme={setTheme}
       />
       {game.screen === Screen.Landing && (
         <Landing
-          inProgress={game.guesses > 0}
+          parade={parade}
+          status={game.status}
           onPlay={() => dispatch({ type: Action.Play })}
         />
       )}
-      {game.screen !== Screen.Landing && <Game game={game} dispatch={dispatch} />}
+      {game.screen !== Screen.Landing && (
+        <Game key={`${game.screen}-${game.timeouts}`} game={game} dispatch={dispatch} />
+      )}
     </main>
   );
 }

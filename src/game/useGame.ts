@@ -1,22 +1,33 @@
-import { useEffect, useReducer } from "react";
-import { dailyPuzzle, utcDay, type Puzzle } from "./puzzle";
-import { Action, gameReducer, initialState, Screen } from "./state";
+import { useCallback, useEffect, useReducer } from "react";
+import { saveCompletion, watchCompletion } from "./completion";
+import type { Puzzle } from "./puzzle";
+import { scheduleRollover } from "./rollover";
+import { Action, gameReducer, initialState, RoundStatus, type GameAction } from "./state";
 
 export function useGame(puzzle: Puzzle) {
-  const [game, dispatch] = useReducer(gameReducer, puzzle, initialState);
+  const [game, send] = useReducer(gameReducer, puzzle, initialState);
+  const dispatch = useCallback((action: GameAction) => {
+    send({ ...action, at: performance.now() });
+  }, []);
   const date = game.puzzle.date;
+  const { status, guesses, timeouts } = game;
+  const canRestore = status === RoundStatus.Ready || status === RoundStatus.Started;
 
-  // Roll over an idle title screen at midnight UTC. Finish an open round
-  // with its original lineup even if the date changes during play.
   useEffect(() => {
-    if (game.screen !== Screen.Landing || game.guesses > 0) return;
-    const midnight = new Date(date);
-    midnight.setUTCHours(24);
-    const timer = setTimeout(() => {
-      dispatch({ type: Action.NewDay, puzzle: dailyPuzzle(utcDay()) });
-    }, midnight.getTime() - Date.now());
-    return () => clearTimeout(timer);
-  }, [date, game.guesses, game.screen]);
+    return scheduleRollover(date, {
+      onMidnight: () => dispatch({ type: Action.Midnight }),
+      onNewDay: (next) => dispatch({ type: Action.NewDay, puzzle: next }),
+    });
+  }, [date, dispatch]);
+
+  useEffect(() => {
+    if (!canRestore) return;
+    return watchCompletion((result) => dispatch({ type: Action.Restore, result }));
+  }, [date, dispatch, canRestore]);
+
+  useEffect(() => {
+    if (status === RoundStatus.Finished) saveCompletion({ date, guesses, timeouts });
+  }, [date, status, guesses, timeouts]);
 
   return { game, dispatch };
 }

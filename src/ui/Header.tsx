@@ -1,36 +1,47 @@
-import { useRef } from "react";
-import { Hourglass } from "@/art/Hourglass";
-import { Screen } from "@/game/state";
+import { useRef, type Dispatch } from "react";
+import { Book } from "@/art/Book";
+import { Wordmark } from "@/art/Wordmark";
+import { Action, Screen, type GameAction } from "@/game/state";
 import { Calendar } from "./Calendar";
 import { Instructions } from "./Instructions";
+import { ThemeButton } from "./ThemeButton";
+import type { Theme } from "./theme";
 import styles from "./Header.module.css";
 
 type Props = {
   date: string;
   screen: Screen;
-  onHome: () => void;
+  dispatch: Dispatch<GameAction>;
+  theme: Theme;
+  onTheme: (theme: Theme) => void;
 };
 
-export function Header({ date, screen, onHome }: Props) {
+export function Header({ date, screen, dispatch, theme, onTheme }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+
+  function showRules() {
+    dispatch({ type: Action.Pause });
+    dialog.current?.showModal();
+  }
 
   return (
     <header className={styles.header}>
       {screen === Screen.Landing && <Calendar date={date} />}
       {screen !== Screen.Landing && (
-        <button onClick={onHome} className={styles.brand} aria-label="Chronicular home">
-          <Hourglass />
-          Chronicular
+        <button onClick={() => dispatch({ type: Action.Home })} className={styles.brand} aria-label="Chronicular home">
+          <Book />
+          <Wordmark />
         </button>
       )}
-      <button className={styles.help} onClick={() => dialog.current?.showModal()}>
-        <svg viewBox="0 0 17 17" aria-hidden="true">
-          <path fill="currentColor" d="M5 0h7v1h2v1h1v1h1v2h1v7h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2z" />
-          <path fill="#fff8dc" d="M6 3h5v1h1v4h-1v1H9v2H7V8h1V7h2V5H7v2H5V4h1zm1 9h2v2H7z" />
-        </svg>
-        How to play
-      </button>
-      <Instructions ref={dialog} />
+      <div className={styles.controls}>
+        <ThemeButton theme={theme} onTheme={onTheme} />
+        <button className={styles.control} onClick={showRules} aria-label="How to play" title="How to play" aria-haspopup="dialog">
+          <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path d="M5 1h8v1h2v6h-2v1h-2v1h-1v2H7V8h2V7h2V6h1V4H6v2H3V2h2zm2 13h3v3H7z" />
+          </svg>
+        </button>
+      </div>
+      <Instructions ref={dialog} onClose={() => dispatch({ type: Action.Resume })} />
     </header>
   );
 }

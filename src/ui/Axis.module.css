@@ -14,7 +14,8 @@
   width: calc(var(--stroke) * 4);
   height: calc(var(--stroke) * 7);
   transform: translateY(-50%);
-  background: url("/art/arrow.svg") center / contain no-repeat;
+  background: currentColor;
+  mask: url("/art/arrow.svg") center / contain no-repeat;
 }
 
 .axis::after {

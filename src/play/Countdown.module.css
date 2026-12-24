@@ -1,0 +1,12 @@
+.timer {
+  display: flex;
+  align-items: center;
+  gap: .24em;
+  padding-left: .52em;
+  margin-left: .55em;
+  border-left: .06em solid var(--divider);
+}
+
+.timer svg { width: .64em; }
+.timer span { text-align: left; min-width: 1.12em; }
+.timer[data-urgent="true"] { color: var(--alert); }

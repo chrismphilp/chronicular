@@ -13,8 +13,13 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { browserName: "chromium" } },
     {
+      name: "compact",
+      testMatch: ["**/round.spec.ts", "**/mouse.spec.ts"],
+      use: { browserName: "chromium", viewport: { width: 375, height: 667 } },
+    },
+    {
       name: "phone",
-      testIgnore: "**/touch.spec.ts",
+      testIgnore: ["**/touch.spec.ts", "**/mouse.spec.ts"],
       use: {
         browserName: "webkit",
         viewport: { width: 375, height: 667 },

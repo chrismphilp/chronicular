@@ -1,19 +1,14 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
-import { dailyPuzzle } from "../src/game/puzzle";
-import { birthYear, type Figure } from "../src/game/figures";
+import { expect, test, type Page } from "@playwright/test";
+import { dailyPuzzle } from "../src/game/draw";
+import { birthYear } from "../src/game/dates";
+import { activate, center } from "./input";
+import type { Figure } from "../src/game/figures";
 
-async function center(element: Locator) {
-  await element.hover({ trial: true });
-  const bounds = await element.boundingBox();
-  if (!bounds) throw new Error("Element has no bounds");
-  return { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
-}
-
-async function play(page: Page) {
+async function play(page: Page, touch: boolean) {
   await page.goto("/");
   const date = await page.locator("time").getAttribute("datetime");
   if (!date) throw new Error("Missing daily date");
-  await page.getByRole("button", { name: "Play daily" }).click();
+  await activate(page.getByRole("button", { name: "Play daily" }), touch);
   await expect(page.getByRole("heading", { name: "Figure 1 of 7" })).toBeVisible();
   return dailyPuzzle(date).lineup;
 }
@@ -32,21 +27,26 @@ async function dragTo(page: Page, gap: number) {
   await page.mouse.up();
 }
 
-test("plays a full daily round by dragging, including one retry, then replays", async ({ page }) => {
-  const lineup = await play(page);
+test("a retry counts and the final score survives going home and reloading", async ({ page, isMobile }) => {
+  const lineup = await play(page, isMobile);
   const sorted: Figure[] = [];
+  function choose(gap: number) {
+    if (isMobile) return page.locator("[data-gap]").nth(gap).tap();
+    return dragTo(page, gap);
+  }
   await expect(page.getByRole("meter")).toHaveCount(0);
 
   for (const figure of lineup) {
     await expect(page.getByRole("heading", { name: figure.name })).toBeVisible();
+    await expect(page.getByRole("listitem")).toHaveText([...figure.facts]);
     const gap = sorted.filter((placed) => placed.year < figure.year).length;
     if (sorted.length === 1) {
-      await dragTo(page, 1 - gap);
+      await choose(1 - gap);
       await expect(page.getByText(/Try (earlier|later)/)).toBeVisible();
       await expect(page.getByText(/−5 points/)).toBeVisible();
       await expect(page.locator("figure")).toHaveCount(1);
     }
-    await dragTo(page, gap);
+    await choose(gap);
     sorted.splice(gap, 0, figure);
     await expect(page.locator("figure")).toHaveCount(sorted.length);
   }
@@ -55,15 +55,22 @@ test("plays a full daily round by dragging, including one retry, then replays", 
   await expect(page.getByText("95 / 100 points")).toBeVisible();
   await expect(page.locator("figcaption strong")).toHaveText(sorted.map(birthYear));
   await expect(page.locator("[data-gap]")).toHaveCount(0);
-  await page.getByRole("button", { name: "Play again" }).click();
-  await expect(page.locator("figure")).toHaveCount(0);
-  await expect(page.getByText(/points$/)).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: lineup[0].name })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Play again" })).toHaveCount(0);
+  await activate(page.getByRole("button", { name: "Chronicular home" }), isMobile);
+  await expect(page.getByRole("button", { name: "Play daily" })).toHaveCount(0);
+  await activate(page.getByRole("button", { name: "View results" }), isMobile);
+  await expect(page.getByText("95 / 100 points")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("7 figures in 8 guesses")).toBeVisible();
+  await expect(page.getByText("95 / 100 points")).toBeVisible();
+  await expect(page.locator("figcaption strong")).toHaveText(sorted.map(birthYear));
+  await expect(page.getByRole("timer", { name: "Next puzzle in" })).toBeVisible();
+  await expect(page.locator("[data-gap]")).toHaveCount(0);
 });
 
-test("help, keyboard, in-memory resume and refresh", async ({ page }) => {
-  const lineup = await play(page);
-  await page.getByRole("button", { name: "How to play" }).click();
+test("help, keyboard, in-memory resume and refresh", async ({ page, isMobile }) => {
+  const lineup = await play(page, isMobile);
+  await activate(page.getByRole("button", { name: "How to play" }), isMobile);
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
@@ -71,28 +78,9 @@ test("help, keyboard, in-memory resume and refresh", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Start the timeline" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("figure")).toHaveCount(1);
-  await page.getByRole("button", { name: "Chronicular home" }).click();
-  await page.getByRole("button", { name: "Resume game" }).click();
+  await activate(page.getByRole("button", { name: "Chronicular home" }), isMobile);
+  await activate(page.getByRole("button", { name: "Resume game" }), isMobile);
   await expect(page.locator("figure")).toHaveCount(1);
   await page.reload();
   await expect(page.getByRole("button", { name: "Play daily" })).toBeVisible();
-});
-
-test("dropping outside and Escape cancel the drag", async ({ page }) => {
-  await play(page);
-  const from = await center(page.getByRole("region").getByRole("button"));
-  const to = await center(page.locator("[data-gap]"));
-  await page.mouse.move(from.x, from.y);
-  await page.mouse.down();
-  await page.mouse.move(to.x, 10, { steps: 5 });
-  await page.mouse.up();
-  await page.mouse.move(from.x, from.y);
-  await page.mouse.down();
-  await page.mouse.move(to.x, to.y, { steps: 5 });
-  await page.keyboard.press("Escape");
-  await page.mouse.up();
-  await expect(page.locator("figure")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Start the timeline" })).toBeVisible();
-  await page.locator("[data-gap]").click();
-  await expect(page.locator("figure")).toHaveCount(1);
 });

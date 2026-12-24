@@ -8,7 +8,7 @@
   height: max(52px, var(--gap-size) * 1.45);
   transform: translate(-50%, -50%);
   transition: left .3s ease-out;
-  color: var(--ink);
+  color: var(--button-ink);
   outline-offset: 0;
 }
 
@@ -20,7 +20,7 @@
   height: var(--gap-size);
   border: var(--border) solid;
   background: var(--cream);
-  box-shadow: 0 var(--border) #87a997;
+  box-shadow: 0 var(--border) var(--button-shadow);
   transition: transform .14s ease, background-color .14s ease;
 }
 
@@ -34,6 +34,11 @@
 
 .plus::after {
   transform: rotate(90deg);
+}
+
+/* Hit testing uses the final gap positions, even during a quick second drag. */
+[data-dragging="true"] .gap {
+  transition: none;
 }
 
 .gap[data-active="true"] .plus,

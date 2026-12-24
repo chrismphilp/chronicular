@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { dailyPuzzle } from "../src/game/draw.ts";
+import { figures, Person } from "../src/game/figures.ts";
+import { Rules } from "../src/game/puzzle.ts";
+
+test("the featured round shuffles the seven new figures with their verified years", () => {
+  const { lineup } = dailyPuzzle("2026-12-24");
+  const ordered = lineup.toSorted((a, b) => a.year - b.year);
+  assert.notDeepEqual(lineup, ordered);
+  assert.deepEqual(ordered.map(({ id, year }) => [id, year]), [
+    [Person.Nightingale, 1820],
+    [Person.Pasteur, 1822],
+    [Person.Tesla, 1856],
+    [Person.Ford, 1863],
+    [Person.Gandhi, 1869],
+    [Person.Churchill, 1874],
+    [Person.Hitler, 1889],
+  ]);
+});
+
+test("consecutive dates share no people across a full year, including the featured day", () => {
+  const seen = new Set<Person>();
+  let previous = new Set<Person>();
+  const day = new Date("2026-12-23");
+  for (let i = 0; i < 366; i++) {
+    const date = day.toISOString().slice(0, 10);
+    const { lineup } = dailyPuzzle(date);
+    const people = new Set(lineup.map(({ id }) => id));
+    assert.equal(people.size, Rules.Figures);
+    for (const id of people) {
+      assert.ok(!previous.has(id), `${id} repeated on ${date}`);
+      seen.add(id);
+    }
+    previous = people;
+    day.setUTCDate(day.getUTCDate() + 1);
+  }
+  assert.equal(seen.size, figures.length);
+});
+
+test("every other round keeps the harder nineteenth-century theme", () => {
+  for (const date of ["2026-12-26", "2026-12-28", "2027-01-01"]) {
+    assert.ok(dailyPuzzle(date).lineup.every(({ year }) => year >= 1800 && year < 1900));
+  }
+});
+
+test("the daily draw reads only the selected rows of a large catalogue", () => {
+  const reads: number[] = [];
+  const rows = Array.from({ length: 100_000 }, (_, year) => ({ ...figures[0], year }));
+  const catalogue = new Proxy(rows, {
+    get(target, key) {
+      if (typeof key === "string" && /^\d+$/.test(key)) reads.push(Number(key));
+      return Reflect.get(target, key);
+    },
+  });
+
+  const { lineup } = dailyPuzzle("2026-12-24", catalogue);
+  assert.equal(new Set(reads).size, Rules.Figures);
+  assert.deepEqual(reads, lineup.map((person) => person.year));
+});
+
+test("drawing the entire catalogue once never repeats or changes the source", () => {
+  const pool = Object.freeze(figures.slice(0, Rules.Figures));
+  const { lineup } = dailyPuzzle("2026-12-24", pool);
+  assert.deepEqual(new Set(lineup), new Set(pool));
+  assert.throws(() => dailyPuzzle("2026-12-24", pool.slice(1)), /Not enough figures/);
+});

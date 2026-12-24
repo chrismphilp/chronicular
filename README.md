@@ -1,12 +1,22 @@
 # Chronicular
 
-[Title screen](docs/landing.png) · [A round in progress](docs/game.png) · [All 16 figures](docs/figures.png)
+[Light mode](docs/landing.png) · [Dark mode](docs/night.png) · [A round in progress](docs/game.png) · [Daily result](docs/result.png) · [All 23 figures](docs/figures.png)
 
 A daily pixel art game built with Next.js, TypeScript and CSS modules. Put seven people in order of birth, from earliest to latest. The first drop starts the timeline. Each subsequent person belongs before, between or after the people already standing on it.
 
 Use a mouse or touch to drag from the throne. Tap a plus sign to place the current figure directly, or use Tab and Enter. Press Escape or drop away from the timeline to cancel a drag.
 
-Every round starts at 100 points. Each incorrect placement costs 5 points, down to zero. The final score appears after all seven figures are placed. A perfect game takes seven guesses. The same seven people appear in the same sequence for everyone that day. The title screen's illustration stays the same every day.
+You have 30 seconds per person. The three clues beside the throne describe their work, their impact and something about their life. Wrong guesses leave the clock running. At zero the game places that person and starts the next turn. Both a wrong guess and a timeout cost 5 points. A perfect game takes seven guesses and scores 100 points.
+
+The top-right buttons switch between daylight and night and open the rules. The timer pauses while you read the rules or return to the title screen. The theme stays in effect until you change it or refresh. The same seven people appear in the same sequence for everyone that day.
+
+## One game a day
+
+Seven new people arrive at midnight in London. The game uses the `Europe/London` calendar, so the two clock-change days last 23 and 25 hours. Open tabs close the old puzzle at midnight, even during a turn. If the next draw cannot load, the game retries on reconnection and every minute.
+
+Going home keeps an unfinished round in memory. Refreshing clears it. Finishing saves the London date, guess count and timeout count in one local storage entry called `chronicular:completion:v1`. Reopening the game shows the completed timeline, score and time to the next puzzle. Other tabs on the same origin pick up the result too.
+
+This limit applies to one browser profile. Clearing site data or using another browser allows another play. When storage is blocked, the lock lasts until the tab reloads.
 
 ## Run locally
 
@@ -18,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). There are no environment variables, database setup or runtime image generation. A page refresh clears the round. Returning home via the hourglass keeps the current round in memory. The daily puzzle changes at midnight UTC and an active round can be finished across midnight.
+Open [localhost:3000](http://localhost:3000). There are no environment variables, database setup or runtime image generation.
 
 ## Verify
 
@@ -30,20 +40,50 @@ npx playwright install chromium webkit
 npm run test:e2e
 ```
 
-The browser suite builds the production app and launches it on port 3185. It uses Chromium and WebKit for full rounds and Chromium's touch input protocol for touch dragging.
+The browser suite builds the production app and launches it on port 3185. It tests full rounds with mouse drags in Chromium at desktop and phone sizes, taps in mobile WebKit, and a touch drag using Chromium’s touch input protocol.
 
 ## Code map
 
 | Location | Responsibility |
 | --- | --- |
-| `src/game/figures.ts` | People, birth years and date formatting |
-| `src/game/puzzle.ts` | Daily selection and scoring parameters |
+| `src/game/figures.ts` | Server catalogue of people, birth years and [clues](docs/clues.md) |
+| `src/game/rounds.ts` | Featured rounds and alternating pools |
+| `src/game/draw.ts` | Selection and shuffle of seven people per London date |
+| `src/game/london.ts`, `src/game/useMidnightCountdown.ts` | London dates, midnight and time until the next draw |
+| `src/game/completion.ts` | Result validation, local storage and cross-tab updates |
+| `src/game/dates.ts` | Calendar and birth year formatting |
+| `src/game/puzzle.ts` | Puzzle type and scoring parameters |
 | `src/game/state.ts` | Pure reducer, scoring and hints |
-| `src/game/useGame.ts` | Round lifecycle and midnight rollover |
+| `src/game/useGame.ts` | Round lifecycle |
+| `src/game/clock.ts`, `src/game/useCountdown.ts` | Turn deadlines, pause and resume, countdown display |
+| `src/game/rollover.ts`, `src/app/api/puzzle/route.ts` | Replacing the puzzle at midnight and after a tab wakes |
 | `src/drag/` | Pointer capture, hit testing and frame updates |
 | `src/landing/`, `src/play/` | Title screen, timeline, turns and results |
 | `src/ui/`, `src/art/` | Shared controls, background and sprites |
 
-To add a figure, add a `Person` enum member and corresponding catalogue entry. Use a negative year for BCE, set `approximate` for estimates and avoid duplicate birth years. Add `{id}-seated.png` and `{id}-standing.png` to `public/art/figures/`. Changing the roster changes the daily shuffle.
+## Growing the catalogue
+
+The server alternates between the 11 people born in the 1800s and the 12 from other eras. This keeps the harder rounds in rotation and changes all seven people on consecutive dates. People can return on later days. The featured 24 December 2026 lineup spans just 69 birth years. To schedule a special round, choose seven `Person` IDs from the pool for that London date in [rounds.ts](src/game/rounds.ts).
+
+The server builds the pools once and reads seven entries per draw. It sends those records with the page and renders the fixed title illustration. The browser loads at most 21 distinct sprite files per fresh page load, covering seven title poses and both poses for each person in the round. An open tab requests another draw only after the London date changes.
+
+To add a figure, add a `Person` enum member and corresponding catalogue entry. Write three short clues in the order of work, impact and trivia. Use a negative year for BCE, set `approximate` for estimates and avoid duplicate birth years. Add `{id}-seated.png` and `{id}-standing.png` to `public/art/figures/`. Publish roster changes at London midnight so that the same lineup is available when a player reopens a completed puzzle.
 
 The [artwork notes](docs/artwork.md) describe the landscape layers and include the prompts for the character sheets. Historical references for approximate dates include [Cleopatra](https://www.worldhistory.org/Cleopatra_VII/), [Genghis Khan](https://artsandculture.google.com/story/mQUxDh8p8iesaw) and [Joan of Arc](https://forteressechinon.fr/en/discover-fortress/its-great-characters/joan-of-arc).
+
+## Birth years for the featured round
+
+<details>
+<summary>Show dates and sources</summary>
+
+| Figure | Birth year | Reference |
+| --- | ---: | --- |
+| Florence Nightingale | 1820 | [Florence Nightingale Museum](https://www.florence-nightingale.co.uk/florence-nightingale-timeline/) |
+| Louis Pasteur | 1822 | [Institut Pasteur](https://www.pasteur.fr/en/whats-new/latest-news/news/2022-bicentenary-louis-pasteurs-birth) |
+| Nikola Tesla | 1856 | [Nikola Tesla Museum](https://tesla-museum.org/en/extraordinary-world/birthplace/) |
+| Henry Ford | 1863 | [Ford Motor Company](https://corporate.ford.com/corporate/corporate/articles/history/henry-ford-biography/) |
+| Mahatma Gandhi | 1869 | [Sabarmati Ashram](https://dr.gandhiashramsabarmati.org/en/the-mahatma/life-chronology) |
+| Winston Churchill | 1874 | [UK Government](https://www.gov.uk/government/history/past-prime-ministers/winston-churchill) |
+| Adolf Hitler | 1889 | [United States Holocaust Memorial Museum](https://encyclopedia.ushmm.org/content/en/article/adolf-hitler) |
+
+</details>

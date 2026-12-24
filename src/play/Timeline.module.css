@@ -32,7 +32,7 @@
 
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
   .rail {
-    top: 43%;
+    top: 44%;
     width: 96%;
     --gap-size: clamp(25px, 7.6vw, 38px);
   }

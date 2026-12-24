@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Chronicular</title>
+  <path fill="#102a3c" d="M7 0h6v1h-6zM7 1h1v1h-1zM12 1h1v1h-1zM6 2h1v1h-1zM8 2h5v1h-5zM5 3h1v1h-1zM10 3h1v1h-1z
+    M4 4h1v1h-1zM11 4h1v1h-1zM3 5h2v1h-2zM11 5h2v1h-2zM2 6h1v1h-1zM13 6h1v1h-1zM3 7h3v1h-3z
+    M10 7h3v1h-3zM3 8h2v1h-2zM7 8h1v2h-1zM11 8h2v1h-2zM3 9h1v2h-1zM12 9h1v2h-1zM7 10h3v1h-3z
+    M3 11h2v1h-2zM11 11h2v1h-2zM3 12h1v2h-1zM5 12h2v1h-2zM9 12h2v1h-2zM12 12h1v2h-1zM5 13h1v1h-1z
+    M7 13h1v1h-1zM9 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM2 15h12v1h-12z"/>
+  <path fill="#ffdb63" d="M8 1h1v1h-1zM4 6h6v1h-6z"/>
+  <path fill="#d44132" d="M9 1h3v1h-3z"/>
+  <path fill="#308695" d="M7 2h1v1h-1zM8 3h1v1h-1zM7 4h2v2h-2z"/>
+  <path fill="#67bfc2" d="M6 3h2v1h-2zM5 4h2v2h-2z"/>
+  <path fill="#286070" d="M9 3h1v3h-1z"/>
+  <path fill="#1c4253" d="M10 4h1v2h-1z"/>
+  <path fill="#fff2a0" d="M3 6h1v1h-1z"/>
+  <path fill="#ffbd4d" d="M10 6h3v1h-3z"/>
+  <path fill="#fff7d8" d="M6 7h4v1h-4zM5 8h2v1h-2zM8 8h2v1h-2zM4 9h3v2h-3zM8 9h3v1h-3zM10 10h1v1h-1zM5 11h3v1h-3z
+    M9 11h1v1h-1zM3 14h2v1h-2z"/>
+  <path fill="#ffdfa1" d="M10 8h1v1h-1zM11 9h1v2h-1zM8 11h1v1h-1zM10 11h1v1h-1zM4 12h1v2h-1zM7 12h2v1h-2zM6 13h1v1h-1z
+    M8 13h1v1h-1zM10 13h1v1h-1zM5 14h3v1h-3z"/>
+  <path fill="#c9874c" d="M11 12h1v2h-1zM12 14h1v1h-1z"/>
+  <path fill="#e1c28b" d="M8 14h4v1h-4z"/>
+</svg>

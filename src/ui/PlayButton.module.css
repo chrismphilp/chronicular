@@ -1,4 +1,5 @@
 .button {
+  --ink: var(--button-ink);
   --unit: clamp(3px, .31vw, 5px);
   position: relative;
   display: inline-flex;
@@ -11,7 +12,7 @@
   background: var(--ink);
   box-shadow:
     0 calc(2 * var(--unit)) 0 calc(-1 * var(--unit)) var(--ink),
-    0 calc(3 * var(--unit)) 0 calc(-1 * var(--unit)) #a7bca7;
+    0 calc(3 * var(--unit)) 0 calc(-1 * var(--unit)) var(--button-shadow);
   isolation: isolate;
   transition: transform .12s ease;
 }
@@ -42,8 +43,10 @@
   width: .4em;
 }
 
+.button:disabled { cursor: wait; }
+
 @media (hover: hover) {
-  .button:hover {
+  .button:enabled:hover {
     transform: translateY(-3px);
     --gold: #ffd86a;
   }

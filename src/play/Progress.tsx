@@ -1,15 +1,24 @@
+import type { Dispatch } from "react";
 import { Rules } from "@/game/puzzle";
-import { Screen, type GameState } from "@/game/state";
+import { Screen, type GameAction, type GameState } from "@/game/state";
+import { Countdown } from "./Countdown";
 import styles from "./Progress.module.css";
 
-export function Progress({ game }: { game: GameState }) {
+type Props = { game: GameState; dispatch: Dispatch<GameAction> };
+
+export function Progress({ game, dispatch }: Props) {
   const placed = game.timeline.length;
   let label = `Figure ${placed + 1} of ${Rules.Figures}`;
   if (game.screen === Screen.Complete) label = "Timeline complete!";
 
   return (
     <div className={styles.progress}>
-      <h1>{label}</h1>
+      <div className={styles.status}>
+        <h1>{label}</h1>
+        {game.screen === Screen.Playing && (
+          <Countdown key={placed} clock={game.clock} dispatch={dispatch} />
+        )}
+      </div>
       <div className={styles.track} aria-hidden="true">
         {game.puzzle.lineup.map(({ id }, index) => (
           <span key={id} data-filled={index < placed} data-current={index === placed} />

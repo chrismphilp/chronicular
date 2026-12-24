@@ -1,0 +1,27 @@
+.facts {
+  list-style: square;
+  margin: .55em 0 0;
+  padding: 0 0 0 1.4em;
+  font: 500 clamp(13px, min(1.14vw, 1.96vh), 21px)/1.36 var(--mono);
+}
+
+.facts li { padding-left: .14em; }
+.facts li + li { margin-top: .27em; }
+.facts li::marker { color: var(--accent); }
+
+@media (max-width: 950px) {
+  .facts { font-size: clamp(12px, min(1.75vw, 1.9vh), 15px); }
+}
+
+@media (max-width: 650px) {
+  .facts { line-height: 1.28; padding-left: 1.18em; }
+}
+
+@media (max-height: 610px) {
+  .facts { font-size: 11px; margin-top: .3em; line-height: 1.2; }
+}
+
+@media (max-height: 430px) and (orientation: landscape) {
+  .facts { margin-top: .1em; }
+  .facts li + li { margin-top: .1em; }
+}

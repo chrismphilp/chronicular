@@ -1,13 +1,14 @@
-import { Hourglass } from "@/art/Hourglass";
+import { Book } from "@/art/Book";
+import { Wordmark } from "@/art/Wordmark";
 import styles from "./Title.module.css";
 
 export function Title() {
   return (
     <div className={styles.title}>
       <div className={styles.ornament}>
-        <Hourglass />
+        <Book />
       </div>
-      <h1>Chronicular</h1>
+      <h1><Wordmark /></h1>
       <p>Seven figures. One timeline.</p>
     </div>
   );

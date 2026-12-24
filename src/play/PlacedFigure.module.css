@@ -26,6 +26,7 @@
   left: 4%;
   width: 92%;
   height: min(10.3vw, 13.8vh, 170px);
+  background: var(--ripple);
 }
 
 .caption {
@@ -37,6 +38,7 @@
   align-items: center;
   gap: .2em;
   text-wrap: balance;
+  text-shadow: var(--text-outline, none);
 }
 
 .caption strong {
@@ -61,7 +63,7 @@
     inset: auto 0 calc(min(14vw, 7.3vh) + 2.2vh);
     font-size: clamp(14px, 4.4vw, 22px);
     gap: 2px;
-    text-shadow: 0 1px #edf1de, 1px 0 #edf1de, -1px 0 #edf1de;
+    text-shadow: var(--text-outline, 0 1px var(--shine), 1px 0 var(--shine), -1px 0 var(--shine));
   }
 
   [data-crowded="true"] .person:nth-of-type(even) .sprite {

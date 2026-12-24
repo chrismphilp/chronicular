@@ -2,12 +2,12 @@
   position: absolute;
   bottom: 27.5%;
   left: 50%;
-  width: min(78vw, 135vh, 1480px);
+  width: min(74vw, 135vh, 1480px);
   transform: translateX(-50%);
   display: flex;
   justify-content: space-around;
   padding: 0 2%;
-  color: #315962;
+  color: var(--ink);
 }
 
 .marker {
@@ -31,19 +31,7 @@
   position: absolute;
   inset: auto 0 2.8vh;
   height: min(9vw, 13.5vh, 174px);
-  isolation: isolate;
-}
-
-.figure::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 41%;
-  left: 31%;
-  bottom: -2%;
-  height: 5%;
-  background: #91ac9b66;
-  clip-path: polygon(0 30%,16% 30%,16% 0,84% 0,84% 30%,100% 30%,100% 70%,84% 70%,84% 100%,16% 100%,16% 70%,0 70%);
+  background: var(--ripple);
 }
 
 .marker:nth-child(4) .figure { height: min(8.6vw, 13vh, 166px); }

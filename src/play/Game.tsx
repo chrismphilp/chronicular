@@ -17,12 +17,10 @@ export function Game({ game, dispatch }: Props) {
 
   return (
     <>
-      <Progress game={game} />
+      <Progress game={game} dispatch={dispatch} />
       <Timeline game={game} drag={drag} onPlace={place} />
       {game.screen === Screen.Playing && <Throne game={game} drag={drag} />}
-      {game.screen === Screen.Complete && (
-        <Results game={game} onReplay={() => dispatch({ type: Action.Replay })} />
-      )}
+      {game.screen === Screen.Complete && <Results game={game} />}
     </>
   );
 }

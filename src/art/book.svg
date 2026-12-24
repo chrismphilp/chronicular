@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="26" viewBox="0 0 34 26" shape-rendering="crispEdges">
+  <title>Chronicle</title>
+  <!-- Leather binding and brass corners -->
+  <path fill="#28383b" d="M0 5h2V3h30v2h2v16h-9v1h-5v1h-6v-1H9v-1H0z"/>
+  <path fill="#783f3e" d="M1 5h32v15h-9v1h-5v1h-4v-1h-5v-1H1z"/>
+  <path fill="#c2944b" d="M0 5h3v3H0zm31 0h3v3h-3zM0 17h3v3H0zm31 0h3v3h-3zM15 20h4v2h-4z"/>
+  <!-- Stacked edges of the pages -->
+  <path fill="#86583c" d="M2 2h10v1h10V2h10v17H21v1h-8v-1H2z"/>
+  <path fill="#c69860" d="M2 3h30v15H21v1h-3v1h-2v-1h-3v-1H2z"/>
+  <path fill="#f0ce94" d="M2 4h30v13H21v1h-3v1h-2v-1h-3v-1H2z"/>
+  <!-- Parchment with a deep crease at the spine -->
+  <path fill="#fff6d8" d="M2 2h3V1h7v1h2v1h2v1h2V3h2V2h2V1h7v1h3v13h-3v-1h-7v1h-2v1h-2v1h-2v-1h-2v-1h-2v-1H5v1H2z"/>
+  <path fill="#f5deb4" d="M12 2h2v1h2v13h-2v-1h-2zM20 3h2V2h7v1h3v12h-3v-1h-7v1h-2z"/>
+  <path fill="#ffebc9" d="M21 3h8v1h2v9H21z"/>
+  <path fill="#d5ac75" d="M15 4h1v12h-1zm3-1h2v13h-2z"/>
+  <path fill="#af7955" d="M16 4h2v13h-2z"/>
+  <path fill="#fffdf0" d="M3 2h2V1h7v1H6v1H3zm19-1h7v1h-7z"/>
+  <!-- Illuminated initial, ink and silk bookmark -->
+  <path fill="#a74939" d="M6 4h5v2H7v3h4v2H6v-1H5V5h1z"/>
+  <path fill="#bf915e" d="M5 12h7v1H5zm17-7h7v1h-7zm0 3h7v1h-7zm0 3h5v1h-5z"/>
+  <path fill="#783f3e" d="M22 13h5v13h-1v-1h-1v-1h-1v1h-2z"/>
+  <path fill="#bf503c" d="M22 13h4v11h-1v-1h-1v1h-1v1h-1z"/>
+  <path fill="#eb8957" d="M22 13h1v10h-1z"/>
+</svg>
