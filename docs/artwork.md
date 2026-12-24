@@ -12,6 +12,18 @@ The game uses C from the [four logo designs](brand/comparison.png). The [open bo
 
 Open [the gallery](brand/index.html) locally to compare the designs on both backgrounds or download the [complete Chronicle logo](brand/chronicle/logo.svg). The gallery is separate from the game.
 
+### Landing page lettering
+
+The [lettering preview](brand/lettering/index.html) keeps the Chronicle book, flourishes and scene in place. Switch between desktop and phone or [compare all five in both themes](brand/lettering/comparison.png). Each option fits the current 211 × 34 frame and draws the letters with SVG paths, so it needs no font download.
+
+| Option | Lettering |
+| --- | --- |
+| [A · Arcade](brand/lettering/arcade.svg) | Bold square capitals with stepped amber shadows |
+| [B · Storybook](brand/lettering/storybook.svg) | Rounded navy letters with a parchment border and a star over the i |
+| [C · Forum](brand/lettering/forum.svg) | Gold Roman capitals with flared serifs |
+| [D · Pennant](brand/lettering/pennant.svg) | Slanted script with a red underline |
+| [E · Abbey](brand/lettering/abbey.svg) | Angular manuscript lettering with a gilded C |
+
 ## Winter harbour
 
 The [harbour](../public/art/harbour.svg) takes its cues from the finished figures, the snowy cabin and the layered sky on [Populous](https://populous.fun/). It uses a small palette, flat areas of shade and stepped snow lines. The buildings progress from the pyramids through the temple, aqueduct, castle and cathedral to the Eiffel Tower and Art Deco skyline.

@@ -1,0 +1,59 @@
+#directions b {
+  font: 700 13px/1 monospace;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 5px 7px;
+}
+
+.title {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  translate: -50% 0;
+  width: 54.375%;
+  image-rendering: pixelated;
+}
+
+/* The top 21 rows of the Chronicle logo hold the book and its flourishes. */
+.title::before {
+  content: "";
+  display: block;
+  aspect-ratio: 211 / 21;
+  background: url("../chronicle/logo.svg") center top / 100% auto no-repeat;
+  margin: 0 auto .6%;
+  filter: drop-shadow(0 3px #3035574d);
+}
+
+#wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px #30355740);
+}
+
+body[data-device="mobile"] .title {
+  top: 15.5%;
+  width: 92%;
+}
+
+body[data-device="mobile"] .title::before {
+  margin: 0 -11.5% 2%;
+}
+
+@media (max-width: 690px) {
+  header #directions {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+
+  header #directions label {
+    flex-direction: column;
+    flex: 1;
+    max-width: 86px;
+    padding: 5px 0;
+    font-size: clamp(10px, 3vw, 13px);
+  }
+
+  footer { gap: 10px; }
+}

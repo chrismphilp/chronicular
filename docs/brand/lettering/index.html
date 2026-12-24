@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chronicular · Lettering preview</title>
+  <link rel="icon" type="image/svg+xml" href="../chronicle/favicon.svg">
+  <link rel="stylesheet" href="../preview.css">
+  <link rel="stylesheet" href="lettering.css">
+  <script defer src="lettering.js"></script>
+</head>
+<body>
+  <header>
+    <fieldset id="directions">
+      <legend>Choose lettering</legend>
+      <label><input type="radio" name="design" value="arcade" checked><b>A</b> Arcade</label>
+      <label><input type="radio" name="design" value="storybook"><b>B</b> Storybook</label>
+      <label><input type="radio" name="design" value="forum"><b>C</b> Forum</label>
+      <label><input type="radio" name="design" value="pennant"><b>D</b> Pennant</label>
+      <label><input type="radio" name="design" value="abbey"><b>E</b> Abbey</label>
+    </fieldset>
+    <nav aria-label="Preview settings">
+      <fieldset>
+        <legend>Time of day</legend>
+        <label><input type="radio" name="theme" value="day" checked>Day</label>
+        <label><input type="radio" name="theme" value="night">Night</label>
+      </fieldset>
+      <fieldset>
+        <legend>Screen size</legend>
+        <label><input type="radio" name="device" value="desktop" checked>Desktop</label>
+        <label><input type="radio" name="device" value="mobile">Phone</label>
+      </fieldset>
+    </nav>
+  </header>
+  <main>
+    <figure aria-label="Landing page preview">
+      <figcaption>
+        <img src="../chronicle/favicon.svg" width="16" height="16" alt="">Chronicular
+      </figcaption>
+      <div class="screen">
+        <img id="scenery" src="../desktop-day.png" alt="">
+        <div class="title">
+          <img id="wordmark" src="arcade.svg" alt="Chronicular">
+        </div>
+      </div>
+    </figure>
+  </main>
+  <footer>
+    <a href="comparison.png">Compare all five</a>
+    <div>
+      <a href="../index.html">Logo gallery</a>
+      <a id="download" href="arcade.svg" target="_blank" rel="noopener">Open SVG</a>
+    </div>
+  </footer>
+</body>
+</html>
