@@ -5,16 +5,21 @@ export enum Pose {
   Seated = "seated",
 }
 
-export function spritePath(person: Person, pose: Pose) {
-  return `/art/figures/${person}-${pose}.png`;
+export type SpritePaths = Record<Pose, string>;
+
+export function spritePaths(person: Person): SpritePaths {
+  return {
+    seated: `/art/figures/${person}-seated.png`,
+    standing: `/art/figures/${person}-standing.png`,
+  };
 }
 
 export function preloadSprites(lineup: Figure[]) {
-  for (const { id } of lineup) {
+  for (const { sprites } of lineup) {
     for (const pose of Object.values(Pose)) {
       const image = new Image();
       image.fetchPriority = "low";
-      image.src = spritePath(id, pose);
+      image.src = sprites[pose];
     }
   }
 }

@@ -1,18 +1,20 @@
 # Chronicular artwork
 
-[View all 23 figures in both poses](figures.png)
+[Regular figures in both poses](figures.png) · [Original and holiday figures side by side](holiday-figures.png) · [Christmas Day in dark mode](holiday-night.png)
+
+Use the original 16 figures as the style reference for every new cast. Match their proportions, plain faces, flat shading and throne in both poses. Check the new figures alongside the originals at game size. Adjust the scenery for contrast and keep the same sprite colours in both themes.
 
 The built-in image generator made the original standing sheet using the person beside the cabin in the supplied reference. The seated sheet uses the standing one as its source. Each original sheet has two rows of eight. Both served as references for [seven more figures](#nineteenth-century-figures) with standing poses in the top row and seated poses in the bottom row. The game ships individual low-resolution indexed PNG files in [public/art/figures/](../public/art/figures/) named `{id}-standing.png` and `{id}-seated.png`. The browser scales them with nearest-neighbour rendering.
 
 ## Chronicle
 
-The game uses C from the [four logo designs](brand/comparison.png). The [open book](../src/art/book.svg) borrows the leather, brass and deep shadows of the throne sprites. The [serif lettering](../public/art/chronicular.svg) uses a 211 × 34 grid with a gilded initial. The [16 × 16 favicon](../src/app/icon.svg) keeps the red bookmark and the initial while simplifying the pages.
+The game uses C from the [four logo designs](brand/comparison.png). The [open book](../src/art/book.svg) borrows the leather, brass and deep shadows of the throne sprites. It serves as the home button during play and on the results screen. The landing page pairs it with [serif lettering](../public/art/chronicular.svg) on a 211 × 34 grid with a gilded initial. The [16 × 16 favicon](../src/app/icon.svg) keeps the red bookmark and the initial while simplifying the pages.
 
 Open [the gallery](brand/index.html) locally to compare the designs on both backgrounds or download the [complete Chronicle logo](brand/chronicle/logo.svg). The gallery is separate from the game.
 
 ## Winter harbour
 
-The skyline uses the cabin, airship and finished sprites as style references. The image generator drew a row of landmarks with stepped shadows, snow and a curved inlet. [Twilight](night.png) brings a periwinkle sky, peach light on the horizon, lilac snow and warm windows. The two compositions leave space for different parts of the game.
+The skyline uses the cabin, airship and finished sprites as style references. The image generator drew a row of landmarks with stepped shadows, snow and a curved inlet. [Night mode](night.png) pairs a deep indigo sky and navy water with a peach horizon, lilac snow and warm windows. The two compositions leave space for different parts of the game.
 
 | View | Day | Night | Pixel grid | Waterline from top |
 | --- | --- | --- | --- | --- |
@@ -20,6 +22,10 @@ The skyline uses the cabin, airship and finished sprites as style references. Th
 | Wide view for play, results and ultrawide screens | [Strait](../public/art/strait-day.png) | [Strait](../public/art/strait-night.png) | 540 × 180 | 64.5% |
 
 Both views use indexed PNGs exported with nearest-neighbour sampling and no dithering. The browser sets the width and preserves the original proportions. The sky and water colours extend beyond each image. To adjust the height of the skyline in the layout, move the waterline with `--shore` in [Scenery.module.css](../src/art/Scenery.module.css).
+
+Both themes use the original [sprite styling](../src/art/Sprite.module.css). The night palette applies only to the scenery. [Moonlight](../public/art/moonlight.svg) brightens the water behind the timeline and extends down to the second row of figures on small screens.
+
+[Christmas lights](../public/art/christmas-lights.svg) trace the temple roof, hang between the castle towers and wrap around the Eiffel Tower. Each skyline uses its own SVG view, `#harbour` or `#strait`, with the same pixel grid and CSS position as the underlying artwork. The lights and their reflections appear only at night.
 
 The [shore](../src/art/Shore.tsx) and [ripples](../public/art/ripple.svg) use stepped vector shapes. Separate [daytime](../public/art/winter-bank.png) and [illuminated](../public/art/winter-bank-night.png) banks anchor the column and lamp to opposite corners. A tiled [snow layer](../public/art/snow.svg) falls behind the controls and stays still when the player requests reduced motion.
 
@@ -97,6 +103,60 @@ Match the existing tall, narrow, low-resolution, minimalist pixel people exactly
 6. Winston Churchill, short heavyset older man, black brimmed homburg hat, protruding belly, round face, dark navy suit with waistcoat, white shirt and bow tie, walking cane when standing.
 7. Adolf Hitler, small dark rectangular moustache, side-swept black fringe, ordinary plain brown civilian business suit with white shirt, dark necktie and brown trousers. Neutral museum portrayal, arms resting naturally at sides.
 No symbols, gestures, insignia, armbands or flags. No lettering, no labels, no floor, no shadows, no extra props, no decoration or scene. Full bodies, heads to toes, everything completely in frame. True transparent background.
+```
+
+## Holiday figures
+
+For [Christmas Day and Boxing Day](holiday-figures.png), the built-in image generator used the original 16 [standing](#standing-figures) and [seated](#seated-figures) figures as references. Each prompt below ends with the same cast list. Caesar and Armstrong occupy the last column for scale and colour reference. Only the first seven columns are exported.
+
+Both poses use nearest-neighbour sampling, a 16-colour palette and no dithering. Each transparent [sprite](../public/art/figures/) is 46 pixels tall. The [puzzle files](../src/data/puzzles/) set the order of play independently of the sheets.
+
+### Standing pose
+
+```text
+Use case: strictly style-matched edit of this transparent STANDING history-game sprite atlas. The reference is the actual original approved atlas. Keep EXACTLY the same grid, silhouette proportions, tiny blank rectangular faces and large chunky square pixel clusters. Keep the top right Roman and bottom right astronaut exactly as they are. Redress the other fourteen people in place as described below. Render a single 2.5:1 wide PNG atlas on a completely transparent background. Two rows of EIGHT separate full-length standing adult figures, equal spacing, equal heights and the same generous gaps. No chairs. All face towards the RIGHT, in the same nearly side-on poses with arms, hands and toes like the reference. Full bodies, same two foot baselines, nothing touching or cropped.
+CRITICAL: this is extremely minimal old-school pixel art. Small narrow heads, long bodies, very slender arms and legs. The skin of each face is just a 3-pixel-wide vertical flat rectangle without any eyes, nose, ears or mouth. Copy the long slim body shape and scale of Cleopatra, Lincoln, Caesar and Shakespeare exactly. Use the same palette from the reference. Make each figure as if drawn on a very coarse 12 by 42 pixel grid. Each garment only 1 or 2 flat colours. No outlines, no shading gradients, no rounded cheeks, no chunky bodies, no new decorative detail, no noise, no anti-aliasing, no shadows, no words or letters, no scenery, no floor. Every pixel of the background is transparent.
+```
+
+### Seated pose
+
+```text
+Use case: precise sprite-sheet edit of the FIRST attached reference. Keep its original thrones, background transparency and pixel style completely fixed. The first attached sheet is the master. Keep EXACTLY the same 2.5:1 wide proportions, exact grid and poses, same original flat colours, original throne shapes, heights and little armrests. Edit ONLY the people sitting on the chairs. The SECOND attached reference shows their new outfits and hair. Redress each of the seated figures in the first image as the adult standing person in exactly the same grid cell in the second image. Keep Caesar at top right and astronaut bottom right unchanged for reference. Every single person is seated on the tall teal original throne. NO standing. Identical TWO rows of EIGHT chairs evenly spaced. Heads and feet facing RIGHT. Full bodies and all the chairs completely visible, separated. Each person sits upright, with bent knees, relaxed and simple hands resting on the small chair armrests or on the lap. No props except for the boxing gloves, books and writing tablets where appropriate. No walking cane when seated. No legs or objects behind chairs. Pay close attention to the original tiny square heads, lanky arms, blank small rectangular faces, NO features, eyes, noses or mouths. Match the extreme simplicity and sparse pixel clusters as if each throne was 25 x 44 pixels, just one or two flat tones per garment, no outlines, no gradients or textures, crisp chunky square steps. Transparent PNG with no lettering, no labels, no floor, no background noise and no shadows.
+```
+
+### Original holiday cast list for both poses
+
+```text
+Top row, from LEFT to RIGHT:
+1. Jesus of Nazareth. A very slender adult Levantine man with warm medium olive skin, block of dark brown shoulder-length hair and a short full beard, plain ankle-length ivory robe with a brick-red mantle draped across one shoulder, simple sandals. As spare and slim as Caesar at top right, a plain rectangular face, no halo.
+2. Germanicus. A Roman general with the body and pose of Alexander in the reference, slate steel cuirass, short leather skirt, brick-red cloak, simple bronze helmet with a tiny red crest above it and leather boots.
+3. Claudius. Light grey cropped hair and a gold laurel, white toga with a single diagonal deep purple stripe, sandals, a little rolled parchment held against the chest.
+4. Vespasian. Only slightly stockier, bald head with short grey fringe at the back, warm deep russet toga with narrow mustard border, cream under-tunic and sandals.
+5. Caligula. Slender young adult with short black curls under a small gold laurel, ochre cuirass over a short white military tunic, purple cape at the back, high brown boots.
+6. Agrippina the Younger. As slim as Cleopatra with dark hair in a tall coiled bun, gold hairband, ankle-length deep teal blue Roman stola and simple golden drape from one shoulder.
+7. Pliny the Elder. Older man, greying dark hair, simple desaturated sage cloak over an ankle-length sand-coloured tunic, holding a small brown writing tablet.
+8. Keep the original Julius Caesar in his white toga unchanged as a style reference.
+Bottom row, from LEFT to RIGHT:
+1. Jack Dempsey. A lean athletic 1920s adult boxer in old-fashioned dark blue singlet with white trim, dark blue shorts with a white waistband, brown boots and muted red boxing gloves at waist level. Dark hair, tanned skin.
+2. Pablo Picasso. Older balding man with grey hair at the back, horizontal cream and dark navy stripes on a long-sleeved sailor jersey, charcoal trousers. Small wooden artist's palette in one hand when standing.
+3. Coco Chanel. Slender dark bobbed woman with a small black boater hat with a cream band, fitted black jacket and calf-length skirt, simple cream piping and a single string of white pearls.
+4. Charlie Chaplin. Very slim man with black bowler, small black moustache, fitted black jacket, white shirt, loose grey trousers, shoes and a thin brown walking cane when standing. Slender proportions like Lincoln.
+5. Agatha Christie. Older woman with wavy grey hair in a bun, plum skirt and lilac jacket with white brooch, holding a little red book, slightly fuller build.
+6. J.R.R. Tolkien. Slender elderly professor with silver combed hair, brown tweed suit with mustard waistcoat, red tie, dark shoes. Tiny unlit pipe in hand when standing.
+7. Amelia Earhart. Lean woman pilot, short tousled honey brown hair with a pair of goggles on top, brown leather jacket with a cream scarf, tan jodhpurs and knee-high dark boots.
+8. Keep the original astronaut unchanged as a style reference.
+```
+
+### Muhammad Ali
+
+Ali opens [Boxing Day](../src/data/puzzles/2026-12-26.json). The built-in image generator used both original 16-person sheets to make his [standing](../public/art/figures/ali-standing.png) and [seated](../public/art/figures/ali-seated.png) portraits together. Jack Dempsey’s original sprites remain available for future puzzles.
+
+```text
+Use case: a precise style match for two static pixel art cutouts for an educational history quiz. Use the BOTTOM LEFT figure of both supplied sprite sheets as the exact pose, proportions and pixel style reference. Replace just that one figure with the adult heavyweight boxer Muhammad Ali in his prime. Output ONLY his two full body portraits, side by side on one square TRANSPARENT PNG. LEFT HALF: standing alone. RIGHT HALF: seated on the identical throne as the bottom left of the second reference. No other figures. Equal generous transparent margins all around, wide transparent gutter, no clipping. Both the standing figure and the high back of the throne must reach the same height. Both sets of feet level, pointing to the RIGHT.
+
+The original 16 figures define the style exactly. Both people face RIGHT in the same almost-side-profile as the original standing and seated Alexander. Muhammad Ali in classic boxing attire, tall upright athletic and lean, plain warm medium-deep brown skin, short neat near-black hair in one small block with a stepped top. Tiny plain rectangular blank face with absolutely NO facial features. Bare athletic upper body, white boxing trunks with a bold black waistband and a single black vertical stripe down the side, white high boxing boots with dark soles and muted scarlet-red boxing gloves with white cuffs. In the standing portrait keep his arms relaxed, red gloves down at his hips. In the seated portrait keep him seated upright, feet down and bent knees, red gloves resting on the armrests of the very same original high-backed stepped dark petrol-teal throne with muted mustard trim and rust upholstery. Copy the original throne exactly including its blocky feet.
+
+Match the extremely sparse, low-resolution, chunky artwork precisely. Render as if the standing man is made of only 14 x 44 large square pixels with a head about 6 pixels wide, the seated man including chair only 25 x 44 pixels. Small head, long limbs, near-flat colours in simple large angular planes, almost no shading. NO anatomical or muscle detail. No eyes, nose, ears, mouth, beard, lettering, text, logos, outlines, gradient, lighting effects, shadows, floor, scene, panel or border. Transparent negative space.
 ```
 
 ## Panorama

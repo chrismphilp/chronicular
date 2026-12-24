@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { Pose, spritePath } from "../src/art/sprites";
-import { dailyPuzzle } from "../src/game/draw";
+import { dailyPuzzle } from "../src/game/schedule";
 import { londonDay, nextMidnight } from "../src/game/london";
 import type { Puzzle } from "../src/game/puzzle";
 import { activate } from "./input";
@@ -18,9 +17,7 @@ test("a fresh page loads only the title sprites and today's two poses", async ({
   );
   const date = await page.locator("time").getAttribute("datetime");
   if (!date) throw new Error("Missing daily date");
-  const poses = dailyPuzzle(date).lineup.flatMap(({ id }) =>
-    Object.values(Pose).map((pose) => spritePath(id, pose)),
-  );
+  const poses = dailyPuzzle(date).lineup.flatMap(({ sprites }) => Object.values(sprites));
 
   expect(title).toHaveLength(7);
   expect(requested).toEqual(new Set([...title, ...poses]));
@@ -33,7 +30,10 @@ test("an idle tab requests a new draw only at midnight in London", async ({ page
   expect(today).toEqual(dailyPuzzle(today.date));
 
   const midnight = nextMidnight(today.date);
-  const tomorrow = dailyPuzzle(londonDay(new Date(midnight)));
+  const tomorrow = structuredClone(dailyPuzzle(londonDay(new Date(midnight))));
+  // A scheduled ID need not match either sprite filename.
+  const first = tomorrow.lineup[0];
+  first.id = "opening-figure";
   await page.clock.install({ time: new Date(midnight - 60_000) });
 
   let requests = 0;
@@ -52,7 +52,12 @@ test("an idle tab requests a new draw only at midnight in London", async ({ page
   expect(requests).toBe(1);
 
   await activate(page.getByRole("button", { name: "Play daily" }), isMobile);
-  await expect(page.getByRole("heading", { name: tomorrow.lineup[0].name })).toBeVisible();
+  await expect(page.getByRole("heading", { name: first.name })).toBeVisible();
+  const turn = page.getByRole("region", { name: "Current figure" });
+  await expect(turn.locator("button img")).toHaveAttribute("src", first.sprites.seated);
+  await expect(turn.locator("[hidden] img")).toHaveAttribute("src", first.sprites.standing);
+  await activate(page.getByRole("button", { name: "Start the timeline" }), isMobile);
+  await expect(page.locator("figure img")).toHaveAttribute("src", first.sprites.standing);
 });
 
 test("midnight closes a live round even when the next download is interrupted", async ({ page, request }) => {

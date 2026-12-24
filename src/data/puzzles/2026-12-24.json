@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-24",
+  "lineup": [
+    {
+      "id": "churchill",
+      "name": "Winston Churchill",
+      "year": 1874,
+      "facts": [
+        "Led Britain during the Second World War.",
+        "His speeches rallied resistance to Nazi Germany.",
+        "He painted hundreds of pictures."
+      ],
+      "sprites": {
+        "seated": "/art/figures/churchill-seated.png",
+        "standing": "/art/figures/churchill-standing.png"
+      }
+    },
+    {
+      "id": "ford",
+      "name": "Henry Ford",
+      "year": 1863,
+      "facts": [
+        "Built the Model T at Ford Motor Company.",
+        "His assembly line made cars more affordable.",
+        "He went camping with Thomas Edison."
+      ],
+      "sprites": {
+        "seated": "/art/figures/ford-seated.png",
+        "standing": "/art/figures/ford-standing.png"
+      }
+    },
+    {
+      "id": "hitler",
+      "name": "Adolf Hitler",
+      "year": 1889,
+      "facts": [
+        "Ruled Nazi Germany as a dictator.",
+        "His regime carried out the Holocaust.",
+        "Vienna’s art academy rejected him twice."
+      ],
+      "sprites": {
+        "seated": "/art/figures/hitler-seated.png",
+        "standing": "/art/figures/hitler-standing.png"
+      }
+    },
+    {
+      "id": "tesla",
+      "name": "Nikola Tesla",
+      "year": 1856,
+      "facts": [
+        "Designed a motor that ran on alternating current.",
+        "His work helped harness Niagara Falls for power.",
+        "He steered a toy boat by radio."
+      ],
+      "sprites": {
+        "seated": "/art/figures/tesla-seated.png",
+        "standing": "/art/figures/tesla-standing.png"
+      }
+    },
+    {
+      "id": "nightingale",
+      "name": "Florence Nightingale",
+      "year": 1820,
+      "facts": [
+        "Nursed soldiers in the Crimean War.",
+        "Her school helped make nursing a profession.",
+        "She kept a pet owl named Athena."
+      ],
+      "sprites": {
+        "seated": "/art/figures/nightingale-seated.png",
+        "standing": "/art/figures/nightingale-standing.png"
+      }
+    },
+    {
+      "id": "pasteur",
+      "name": "Louis Pasteur",
+      "year": 1822,
+      "facts": [
+        "Studied how microbes spoil drinks.",
+        "His heating method made milk safer to drink.",
+        "As a boy, he drew portraits in pastels."
+      ],
+      "sprites": {
+        "seated": "/art/figures/pasteur-seated.png",
+        "standing": "/art/figures/pasteur-standing.png"
+      }
+    },
+    {
+      "id": "gandhi",
+      "name": "Mahatma Gandhi",
+      "year": 1869,
+      "facts": [
+        "Led India’s nonviolent independence movement.",
+        "His methods inspired Martin Luther King Jr.",
+        "He used a folding spinning wheel."
+      ],
+      "sprites": {
+        "seated": "/art/figures/gandhi-seated.png",
+        "standing": "/art/figures/gandhi-standing.png"
+      }
+    }
+  ]
+}

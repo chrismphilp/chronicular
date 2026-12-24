@@ -12,7 +12,7 @@ export function PlacedFigure({ person, position }: Props) {
   return (
     <figure className={styles.person} style={{ left: `${position}%` }}>
       <div className={styles.sprite}>
-        <Sprite person={person.id} />
+        <Sprite paths={person.sprites} />
       </div>
       <figcaption className={styles.caption}>
         <span>{person.name}</span>

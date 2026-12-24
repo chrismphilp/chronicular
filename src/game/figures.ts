@@ -1,3 +1,5 @@
+import { spritePaths, type SpritePaths } from "../art/sprites.ts";
+
 export enum Person {
   Alexander = "alexander",
   Caesar = "caesar",
@@ -25,14 +27,17 @@ export enum Person {
 }
 
 export type Figure = {
-  id: Person;
+  id: string;
   name: string;
   year: number;
   approximate?: boolean;
   facts: readonly [work: string, impact: string, trivia: string];
+  sprites: SpritePaths;
 };
 
-export const figures: Figure[] = [
+type Profile = Omit<Figure, "sprites"> & { id: Person };
+
+const profiles: Profile[] = [
   {
     id: Person.Alexander, name: "Alexander the Great", year: -356,
     facts: [
@@ -218,3 +223,8 @@ export const figures: Figure[] = [
     ],
   },
 ];
+
+export const figures: Figure[] = profiles.map((person) => ({
+  ...person,
+  sprites: spritePaths(person.id),
+}));

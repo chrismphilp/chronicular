@@ -1,11 +1,10 @@
 import type { Figure } from "./figures.ts";
-import { londonDay } from "./london.ts";
 import { Rules, type Puzzle } from "./puzzle.ts";
 import { poolForDay } from "./rounds.ts";
 
 // Draw by rank among the remaining people. Tracking just the selected indices
 // preserves the original draw order without copying or scanning the catalogue.
-export function dailyPuzzle(date = londonDay(), catalogue = poolForDay(date)): Puzzle {
+export function drawPuzzle(date: string, catalogue = poolForDay(date)): Puzzle {
   if (catalogue.length < Rules.Figures) throw new Error("Not enough figures for a round");
 
   let seed = Date.parse(date) / 1000;

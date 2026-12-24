@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { dailyPuzzle } from "@/game/draw";
+import { dailyPuzzle } from "@/game/schedule";
 import { Parade } from "@/landing/Parade";
 import { Chronicular } from "./Chronicular";
 

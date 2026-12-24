@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { activate } from "./input";
-import { dailyPuzzle } from "../src/game/draw";
+import { dailyPuzzle } from "../src/game/schedule";
 
 test("the theme and rules work on the title screen and during a turn", async ({ page, isMobile }) => {
   await page.goto("/");
@@ -24,12 +24,19 @@ test("the theme and rules work on the title screen and during a turn", async ({ 
   if (!date) throw new Error("Missing daily date");
   await press("Play daily");
 
+  const home = page.getByRole("button", { name: "Chronicular home" });
+  await expect(home.locator("img")).toBeVisible();
+  await expect(home).toHaveText("");
+
   const { lineup } = dailyPuzzle(date);
   await expect(main).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("listitem")).toHaveText([...lineup[0].facts]);
   await expect(timer).toBeVisible();
+  const sprite = page.getByRole("region", { name: "Current figure" }).locator("button img");
+  const darkFilter = await sprite.evaluate((image) => getComputedStyle(image).filter);
   await press("Switch to light mode");
   await expect(main).toHaveAttribute("data-theme", "light");
+  await expect(sprite).toHaveCSS("filter", darkFilter);
   await press("Start the timeline");
   await expect(page.getByRole("listitem")).toHaveText([...lineup[1].facts]);
 });

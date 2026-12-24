@@ -1,4 +1,5 @@
 import { Sprite } from "@/art/Sprite";
+import { spritePaths } from "@/art/sprites";
 import { Person } from "@/game/figures";
 import { Axis } from "@/ui/Axis";
 import styles from "./Parade.module.css";
@@ -16,7 +17,7 @@ export function Parade() {
       {cast.map((person) => (
         <div key={person} className={styles.marker}>
           <div className={styles.figure}>
-            <Sprite person={person} />
+            <Sprite paths={spritePaths(person)} />
           </div>
         </div>
       ))}

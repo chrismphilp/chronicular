@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
+    "puzzle:new": "node --experimental-transform-types scripts/createPuzzle.ts",
     "test": "node --experimental-transform-types --test tests/*.test.ts",
     "test:e2e": "next build && playwright test"
   },

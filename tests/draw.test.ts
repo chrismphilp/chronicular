@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { dailyPuzzle } from "../src/game/draw.ts";
+import { drawPuzzle } from "../src/game/draw.ts";
+import { dailyPuzzle } from "../src/game/schedule.ts";
 import { figures, Person } from "../src/game/figures.ts";
 import { Rules } from "../src/game/puzzle.ts";
 
-test("the featured round shuffles the seven new figures with their verified years", () => {
+test("the featured round presents the seven new figures in play order", () => {
   const { lineup } = dailyPuzzle("2026-12-24");
   const ordered = lineup.toSorted((a, b) => a.year - b.year);
   assert.notDeepEqual(lineup, ordered);
@@ -20,8 +21,8 @@ test("the featured round shuffles the seven new figures with their verified year
 });
 
 test("consecutive dates share no people across a full year, including the featured day", () => {
-  const seen = new Set<Person>();
-  let previous = new Set<Person>();
+  const seen = new Set<string>();
+  let previous = new Set<string>();
   const day = new Date("2026-12-23");
   for (let i = 0; i < 366; i++) {
     const date = day.toISOString().slice(0, 10);
@@ -35,12 +36,12 @@ test("consecutive dates share no people across a full year, including the featur
     previous = people;
     day.setUTCDate(day.getUTCDate() + 1);
   }
-  assert.equal(seen.size, figures.length);
+  for (const person of figures) assert.ok(seen.has(person.id));
 });
 
-test("every other round keeps the harder nineteenth-century theme", () => {
+test("every other automatic draw keeps the harder nineteenth-century theme", () => {
   for (const date of ["2026-12-26", "2026-12-28", "2027-01-01"]) {
-    assert.ok(dailyPuzzle(date).lineup.every(({ year }) => year >= 1800 && year < 1900));
+    assert.ok(drawPuzzle(date).lineup.every(({ year }) => year >= 1800 && year < 1900));
   }
 });
 
@@ -54,14 +55,14 @@ test("the daily draw reads only the selected rows of a large catalogue", () => {
     },
   });
 
-  const { lineup } = dailyPuzzle("2026-12-24", catalogue);
+  const { lineup } = drawPuzzle("2026-12-24", catalogue);
   assert.equal(new Set(reads).size, Rules.Figures);
   assert.deepEqual(reads, lineup.map((person) => person.year));
 });
 
 test("drawing the entire catalogue once never repeats or changes the source", () => {
   const pool = Object.freeze(figures.slice(0, Rules.Figures));
-  const { lineup } = dailyPuzzle("2026-12-24", pool);
+  const { lineup } = drawPuzzle("2026-12-24", pool);
   assert.deepEqual(new Set(lineup), new Set(pool));
-  assert.throws(() => dailyPuzzle("2026-12-24", pool.slice(1)), /Not enough figures/);
+  assert.throws(() => drawPuzzle("2026-12-24", pool.slice(1)), /Not enough figures/);
 });

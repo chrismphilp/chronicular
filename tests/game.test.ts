@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { birthYear } from "../src/game/dates.ts";
 import { figures, Person } from "../src/game/figures.ts";
-import { dailyPuzzle } from "../src/game/draw.ts";
+import { dailyPuzzle } from "../src/game/schedule.ts";
 import { Rules, type Puzzle } from "../src/game/puzzle.ts";
 import {
   Action,
@@ -15,7 +15,7 @@ import {
   type GameAction,
   type GameState,
 } from "../src/game/state.ts";
-import { Pose, spritePath } from "../src/art/sprites.ts";
+import { Pose } from "../src/art/sprites.ts";
 
 const daily = dailyPuzzle("2026-12-24");
 
@@ -41,7 +41,7 @@ test("each person has two sprites, three short clues and a unique birth year", (
       assert.ok(!fact.includes(String(person.year)));
     }
     for (const pose of Object.values(Pose)) {
-      const path = "public" + spritePath(person.id, pose);
+      const path = "public" + person.sprites[pose];
       assert.ok(existsSync(path), path);
     }
   }

@@ -1,0 +1,44 @@
+import { Pose } from "../art/sprites.ts";
+import type { Figure } from "./figures.ts";
+import { Rules, type Puzzle } from "./puzzle.ts";
+
+function hasText(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function checkFigure(person: Figure, date: string) {
+  if (!hasText(person?.id) || !hasText(person.name) || !Number.isInteger(person.year)) {
+    throw new Error(`${date} needs an ID, name and integer birth year for each figure`);
+  }
+  if (person.approximate !== undefined && typeof person.approximate !== "boolean") {
+    throw new Error(`${person.name} needs a boolean for approximate`);
+  }
+  const { facts, sprites } = person;
+  if (!Array.isArray(facts) || facts.length !== 3 || !facts.every(hasText) || new Set(facts).size !== 3) {
+    throw new Error(`${person.name} needs three facts`);
+  }
+  for (const pose of Object.values(Pose)) {
+    const path = sprites?.[pose];
+    if (!hasText(path) || !path.startsWith("/art/figures/")) {
+      throw new Error(`${person.name} needs a local ${pose} sprite`);
+    }
+  }
+}
+
+export function parsePuzzle(json: string, date: string): Puzzle {
+  const puzzle: Puzzle = JSON.parse(json);
+  if (puzzle?.date !== date) throw new Error(`Expected a puzzle for ${date}`);
+
+  const { lineup } = puzzle;
+  if (!Array.isArray(lineup) || lineup.length !== Rules.Figures) {
+    throw new Error(`${date} needs ${Rules.Figures} figures`);
+  }
+  for (const person of lineup) checkFigure(person, date);
+
+  const ids = new Set(lineup.map((person) => person.id));
+  const years = new Set(lineup.map((person) => person.year));
+  if (ids.size !== lineup.length || years.size !== lineup.length) {
+    throw new Error(`${date} needs distinct figures and birth years`);
+  }
+  return puzzle;
+}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { dailyPuzzle } from "../src/game/draw";
+import { dailyPuzzle } from "../src/game/schedule";
 import { londonDay, nextMidnight } from "../src/game/london";
 import type { Puzzle } from "../src/game/puzzle";
 

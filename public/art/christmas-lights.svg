@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 368" shape-rendering="crispEdges">
+  <view id="harbour" viewBox="0 0 376 188"/>
+  <view id="strait" viewBox="0 188 540 180"/>
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ffb439" stop-opacity=".85"/>
+      <stop offset=".45" stop-color="#ff9933" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ff8e25" stop-opacity="0"/>
+    </radialGradient>
+    <g id="bulb">
+      <rect x="-3" y="-3" width="6" height="6" fill="url(#glow)"/>
+      <path fill="#ffb338" d="M-1-.5h2V.75h-2z"/>
+      <rect x="-.6" y="-.75" width="1.2" height="1.35" fill="currentColor"/>
+    </g>
+    <g id="star">
+      <rect x="-6" y="-6" width="12" height="12" fill="url(#glow)"/>
+      <path fill="#ffc859" d="M-.5-3h1v1.5h1v1h1.5v1H1.5v1h-1V3h-1V1.5h-1v-1H-3v-1h1.5v-1h1z"/>
+      <path fill="#fffde1" d="M-.5-2h1v1.5H2v1H.5V2h-1V.5H-2v-1h1.5z"/>
+    </g>
+    <g id="swag">
+      <path fill="#183d3f" d="M0 0h2v1h2v1h6V1h2V0h2v2h-2v1h-2v1H4V3H2V2H0z"/>
+      <path fill="#477057" d="M1 0h1v1h3v1h4V1h3V0h1v1h-1v1H9v1H5V2H2V1H1z"/>
+      <use href="#bulb" x="1" y="1.5"/>
+      <use href="#bulb" x="4" y="3" color="#ffdc79"/>
+      <use href="#bulb" x="7" y="3.5"/>
+      <use href="#bulb" x="10" y="3" color="#ffdc79"/>
+      <use href="#bulb" x="13" y="1.5"/>
+    </g>
+    <g id="garland">
+      <use href="#swag"/>
+      <use href="#swag" x="14"/>
+      <path fill="#962b2e" d="M12-1h1v1h2v-1h1v2h-1v1h-2V1h-1z"/>
+      <path fill="#e34f36" d="M12-1h1v1h-1zm3 0h1v1h-1zm-2 2h2v1h-2z"/>
+    </g>
+    <g id="eave">
+      <path fill="#284a43" d="M0 0h3v-2h3v-2h3v-1h3v-2h2v2h-2v1H9v2H6v2H3v1H0z"/>
+      <use href="#bulb" x="1" y=".5"/>
+      <use href="#bulb" x="4" y="-1.5" color="#ffdf89"/>
+      <use href="#bulb" x="7" y="-3"/>
+      <use href="#bulb" x="10" y="-4.5" color="#ffdf89"/>
+    </g>
+    <g id="temple">
+      <use href="#eave"/>
+      <use href="#eave" transform="translate(28) scale(-1 1)"/>
+      <use href="#bulb" x="14" y="-6.5"/>
+      <!-- Small evergreen wreath and red ribbon -->
+      <path fill="#18473d" d="M12-3h4v1h1v4h-1v1h-4V2h-1v-4h1zm1 2v2h2v-2z" fill-rule="evenodd"/>
+      <path fill="#509064" d="M12-2h2v1h-2zm3 0h1v1h-1zm-4 2h1v1h-1zm5 0h1v1h-1z"/>
+      <path fill="#c4332a" d="M11 1h2v1h2V1h2v2h-2v1h-2V3h-2z"/>
+      <path fill="#ffbc54" d="M13 2h2v1h-2z"/>
+    </g>
+    <g id="tower">
+      <use href="#star"/>
+      <path fill="none" stroke="#a96e30" stroke-width=".65" d="M-2 6l4 3m-4 3 4 3m-4 2 5 3m-6 2 7 3"/>
+      <use href="#bulb" x="-2" y="6"/>
+      <use href="#bulb" x="1" y="8"/>
+      <use href="#bulb" x="-2" y="12"/>
+      <use href="#bulb" x="1" y="14"/>
+      <use href="#bulb" x="-2" y="17"/>
+      <use href="#bulb" x="2" y="19"/>
+      <use href="#bulb" x="-3" y="22"/>
+      <use href="#bulb" y="23.5"/>
+      <use href="#bulb" x="3" y="25"/>
+      <use href="#swag" transform="translate(-5 26) scale(.74 .7)"/>
+      <use href="#swag" transform="translate(-8 34) scale(1.15 .85)"/>
+    </g>
+    <g id="glints" fill="#ffce70">
+      <path opacity=".68" d="M-3 0h5v.7h-5zm2 1.5h2v.6h-2z"/>
+      <path opacity=".42" d="M-1 3h4v.6h-4zm-1 1.4h2v.6h-2z"/>
+    </g>
+  </defs>
+
+  <!-- Harbour -->
+  <g color="#fffed2">
+    <use href="#temple" x="66" y="66"/>
+    <use href="#garland" transform="translate(181 70) scale(1 1.3)"/>
+    <use href="#tower" x="306.5" y="37"/>
+    <use href="#glints" x="80" y="86"/>
+    <use href="#glints" x="195" y="85"/>
+    <use href="#glints" x="306" y="86"/>
+  </g>
+
+  <!-- Strait -->
+  <g color="#fffed2" transform="translate(0 188)">
+    <use href="#temple" transform="translate(80 101) scale(.79 .88)"/>
+    <use href="#garland" transform="translate(204 102) scale(1.1 1.3)"/>
+    <use href="#tower" transform="translate(418.5 74) scale(.9 .88)"/>
+    <use href="#glints" x="91" y="117"/>
+    <use href="#glints" x="219" y="116"/>
+    <use href="#glints" x="419" y="117"/>
+  </g>
+</svg>

@@ -50,16 +50,16 @@ main[data-theme="dark"] {
   --ink-soft: #fbfaff;
   --cream: #fff1df;
   --gold: #ffd18a;
-  --ground: #565e91;
-  --button-ink: #383558;
-  --button-shadow: #414673;
+  --ground: #2b3256;
+  --button-ink: #191e39;
+  --button-shadow: #141b35;
   --divider: #d1cbfa;
   --accent: #ffe3a9;
   --alert: #ffddbf;
   --focus: #fff3ad;
-  --panel: #565986;
-  --shine: #43396780;
-  --text-edge: #454570;
+  --panel: #30385f;
+  --shine: #9daaff38;
+  --text-edge: #191f40;
   --text-outline: -1px 0 var(--text-edge), 1px 0 var(--text-edge),
     0 -1px var(--text-edge), 0 2px var(--text-edge);
   --track: #8de4cf;

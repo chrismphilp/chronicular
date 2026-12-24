@@ -1,6 +1,5 @@
 import { useRef, type Dispatch } from "react";
 import { Book } from "@/art/Book";
-import { Wordmark } from "@/art/Wordmark";
 import { Action, Screen, type GameAction } from "@/game/state";
 import { Calendar } from "./Calendar";
 import { Instructions } from "./Instructions";
@@ -28,9 +27,8 @@ export function Header({ date, screen, dispatch, theme, onTheme }: Props) {
     <header className={styles.header}>
       {screen === Screen.Landing && <Calendar date={date} />}
       {screen !== Screen.Landing && (
-        <button onClick={() => dispatch({ type: Action.Home })} className={styles.brand} aria-label="Chronicular home">
+        <button onClick={() => dispatch({ type: Action.Home })} className={styles.home} aria-label="Chronicular home">
           <Book />
-          <Wordmark />
         </button>
       )}
       <div className={styles.controls}>

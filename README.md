@@ -1,6 +1,6 @@
 # Chronicular
 
-[Light mode](docs/landing.png) · [Dark mode](docs/night.png) · [A round in progress](docs/game.png) · [Daily result](docs/result.png) · [All 23 figures](docs/figures.png)
+[Light mode](docs/landing.png) · [Dark mode](docs/night.png) · [A round in progress](docs/game.png) · [Daily result](docs/result.png) · [Regular figures](docs/figures.png) · [Holiday figures](docs/holiday-figures.png)
 
 A daily pixel art game built with Next.js, TypeScript and CSS modules. Put seven people in order of birth, from earliest to latest. The first drop starts the timeline. Each subsequent person belongs before, between or after the people already standing on it.
 
@@ -17,6 +17,24 @@ Seven new people arrive at midnight in London. The game uses the `Europe/London`
 Going home keeps an unfinished round in memory. Refreshing clears it. Finishing saves the London date, guess count and timeout count in one local storage entry called `chronicular:completion:v1`. Reopening the game shows the completed timeline, score and time to the next puzzle. Other tabs on the same origin pick up the result too.
 
 This limit applies to one browser profile. Clearing site data or using another browser allows another play. When storage is blocked, the lock lasts until the tab reloads.
+
+## Daily puzzle JSON
+
+`GET /api/puzzle` returns the same JSON object that starts the game. Its `date` is the London calendar date. Its `lineup` contains seven people in play order. See [the complete 24 December puzzle](src/data/puzzles/2026-12-24.json).
+
+| Field on each person | Meaning |
+| --- | --- |
+| `id`, `name` | Unique ID and display name |
+| `year` | Integer birth year, negative for BCE. Add `"approximate": true` for an estimate |
+| `facts` | Three strings in order of work, impact and trivia |
+| `sprites.seated` | Path from the site root to the figure on the throne |
+| `sprites.standing` | Path for dragging and the timeline |
+
+The [Christmas Day](src/data/puzzles/2026-12-25.json) and [Boxing Day](src/data/puzzles/2026-12-26.json) puzzles have their own figures. Their [sources](docs/clues.md#christmas-day) cover birth dates and clues.
+
+To prepare a particular day, run `npm run puzzle:new -- 2026-12-27`. This saves the automatic draw to `src/data/puzzles/2026-12-27.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
+
+The server uses a dated file exactly as written. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to the reusable catalogue.
 
 ## Run locally
 
@@ -47,8 +65,9 @@ The browser suite builds the production app and launches it on port 3185. It tes
 | Location | Responsibility |
 | --- | --- |
 | `src/game/figures.ts` | Server catalogue of people, birth years and [clues](docs/clues.md) |
-| `src/game/rounds.ts` | Featured rounds and alternating pools |
-| `src/game/draw.ts` | Selection and shuffle of seven people per London date |
+| `src/data/puzzles/` | Hand-picked days, one JSON file per date |
+| `src/game/schedule.ts`, `src/game/parsePuzzle.ts` | Resolve and validate the current puzzle |
+| `src/game/rounds.ts`, `src/game/draw.ts` | Alternating pools and automatic draws |
 | `src/game/london.ts`, `src/game/useMidnightCountdown.ts` | London dates, midnight and time until the next draw |
 | `src/game/completion.ts` | Result validation, local storage and cross-tab updates |
 | `src/game/dates.ts` | Calendar and birth year formatting |
@@ -63,7 +82,7 @@ The browser suite builds the production app and launches it on port 3185. It tes
 
 ## Growing the catalogue
 
-The server alternates between the 11 people born in the 1800s and the 12 from other eras. This keeps the harder rounds in rotation and changes all seven people on consecutive dates. People can return on later days. The featured 24 December 2026 lineup spans just 69 birth years. To schedule a special round, choose seven `Person` IDs from the pool for that London date in [rounds.ts](src/game/rounds.ts).
+Automatic draws alternate between the 11 people born in the 1800s and the 12 from other eras. This keeps the harder rounds in rotation and changes all seven people on consecutive dates. People can return on later days. The featured 24 December 2026 lineup spans just 69 birth years.
 
 The server builds the pools once and reads seven entries per draw. It sends those records with the page and renders the fixed title illustration. The browser loads at most 21 distinct sprite files per fresh page load, covering seven title poses and both poses for each person in the round. An open tab requests another draw only after the London date changes.
 

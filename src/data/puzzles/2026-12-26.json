@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-26",
+  "lineup": [
+    {
+      "id": "ali",
+      "name": "Muhammad Ali",
+      "year": 1942,
+      "facts": [
+        "Won the world heavyweight title three times.",
+        "He helped free 15 US hostages in Iraq.",
+        "A stolen red bike led him to boxing."
+      ],
+      "sprites": {
+        "seated": "/art/figures/ali-seated.png",
+        "standing": "/art/figures/ali-standing.png"
+      }
+    },
+    {
+      "id": "picasso",
+      "name": "Pablo Picasso",
+      "year": 1881,
+      "facts": [
+        "Painted Guernica in protest against war.",
+        "He and Georges Braque pioneered Cubism.",
+        "His daughter’s name, Paloma, means dove."
+      ],
+      "sprites": {
+        "seated": "/art/figures/picasso-seated.png",
+        "standing": "/art/figures/picasso-standing.png"
+      }
+    },
+    {
+      "id": "earhart",
+      "name": "Amelia Earhart",
+      "year": 1897,
+      "facts": [
+        "First woman to fly solo across the Atlantic.",
+        "She helped form a club for women pilots.",
+        "She named her yellow plane the Canary."
+      ],
+      "sprites": {
+        "seated": "/art/figures/earhart-seated.png",
+        "standing": "/art/figures/earhart-standing.png"
+      }
+    },
+    {
+      "id": "christie",
+      "name": "Agatha Christie",
+      "year": 1890,
+      "facts": [
+        "Wrote mysteries starring Hercule Poirot.",
+        "She became the world’s bestselling novelist.",
+        "She went surfing in Hawaii."
+      ],
+      "sprites": {
+        "seated": "/art/figures/christie-seated.png",
+        "standing": "/art/figures/christie-standing.png"
+      }
+    },
+    {
+      "id": "chanel",
+      "name": "Coco Chanel",
+      "year": 1883,
+      "facts": [
+        "Designed clothes in Paris.",
+        "She popularised the little black dress.",
+        "Her first shop sold hats."
+      ],
+      "sprites": {
+        "seated": "/art/figures/chanel-seated.png",
+        "standing": "/art/figures/chanel-standing.png"
+      }
+    },
+    {
+      "id": "tolkien",
+      "name": "J.R.R. Tolkien",
+      "year": 1892,
+      "facts": [
+        "Wrote The Hobbit and The Lord of the Rings.",
+        "He shaped modern fantasy fiction.",
+        "He invented languages for his elves."
+      ],
+      "sprites": {
+        "seated": "/art/figures/tolkien-seated.png",
+        "standing": "/art/figures/tolkien-standing.png"
+      }
+    },
+    {
+      "id": "chaplin",
+      "name": "Charlie Chaplin",
+      "year": 1889,
+      "facts": [
+        "Directed and starred in silent comedies.",
+        "He helped artists distribute their own films.",
+        "He played the violin left-handed."
+      ],
+      "sprites": {
+        "seated": "/art/figures/chaplin-seated.png",
+        "standing": "/art/figures/chaplin-standing.png"
+      }
+    }
+  ]
+}

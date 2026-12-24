@@ -20,7 +20,7 @@ export function Throne({ game, drag }: Props) {
         data-dragging={dragging}
         {...handlers}
       >
-        <Sprite person={person.id} pose={Pose.Seated} />
+        <Sprite paths={person.sprites} pose={Pose.Seated} />
       </button>
       <div className={styles.profile} aria-live="polite" aria-atomic="true">
         <h2>{person.name}</h2>
@@ -36,7 +36,7 @@ export function Throne({ game, drag }: Props) {
         hidden={!dragging}
       >
         <div className={styles.floating}>
-          <Sprite person={person.id} />
+          <Sprite paths={person.sprites} />
         </div>
       </div>
     </section>
