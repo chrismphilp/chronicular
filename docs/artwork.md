@@ -8,9 +8,9 @@ The built-in image generator made the original standing sheet using the person b
 
 ## Chronicle
 
-The game uses C from the [four logo designs](brand/comparison.png). The [open book](../src/art/book.svg) borrows the leather, brass and deep shadows of the throne sprites. It serves as the home button during play and on the results screen. The landing page pairs it with [serif lettering](../public/art/chronicular.svg) on a 211 × 34 grid with a gilded initial. The [16 × 16 favicon](../src/app/icon.svg) keeps the red bookmark and the initial while simplifying the pages.
+The landing page pairs the [Chronicle book](../src/art/book.svg) with [Arcade lettering](../public/art/chronicular.svg). The book borrows the leather, brass and deep shadows of the throne sprites. It serves as the home button during play and on the results screen. The [16 × 16 favicon](../src/app/icon.svg) keeps the red bookmark and the initial while simplifying the pages.
 
-Open [the gallery](brand/index.html) locally to compare the designs on both backgrounds or download the [complete Chronicle logo](brand/chronicle/logo.svg). The gallery is separate from the game.
+The [original logo gallery](brand/index.html) preserves the [four concepts](brand/comparison.png), including the [earlier serif version of Chronicle](brand/chronicle/logo.svg).
 
 ### Landing page lettering
 
@@ -18,7 +18,7 @@ The [lettering preview](brand/lettering/index.html) keeps the Chronicle book, fl
 
 | Option | Lettering |
 | --- | --- |
-| [A · Arcade](brand/lettering/arcade.svg) | Bold square capitals with stepped amber shadows |
+| [A · Arcade](brand/lettering/arcade.svg) | Parchment capitals with soft gold shading and leather-brown shadows that match the open book in [daylight](landing.png) and [at night](night.png) |
 | [B · Storybook](brand/lettering/storybook.svg) | Rounded navy letters with a parchment border and a star over the i |
 | [C · Forum](brand/lettering/forum.svg) | Gold Roman capitals with flared serifs |
 | [D · Pennant](brand/lettering/pennant.svg) | Slanted script with a red underline |
