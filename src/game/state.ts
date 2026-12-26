@@ -27,6 +27,7 @@ export enum Action {
   Pause = "pause",
   Resume = "resume",
   Expire = "expire",
+  ClearPlacement = "clearPlacement",
 }
 
 export enum Hint {
@@ -43,6 +44,7 @@ export type GameAction =
   | { type: Action.Play | Action.Home | Action.Midnight }
   | { type: Action.Pause | Action.Resume | Action.Expire }
   | { type: Action.Place; gap: number }
+  | { type: Action.ClearPlacement; id: string }
   | { type: Action.Restore; result: Completion }
   | { type: Action.NewDay; puzzle: Puzzle };
 
@@ -56,6 +58,7 @@ export type GameState = {
   timeouts: number;
   clock: TurnClock;
   miss?: Miss;
+  highlight?: Figure;
 };
 
 export function initialState(puzzle: Puzzle): GameState {
@@ -89,7 +92,7 @@ function place(game: GameState, now: number, gap?: number): GameState {
   const figure = puzzle.lineup[timeline.length];
   if (!figure || game.clock.deadline === undefined) return game;
   const position = timeline.filter((other) => other.year < figure.year).length;
-  const next = { ...game };
+  const next: GameState = { ...game, highlight: undefined };
 
   if (gap === undefined) {
     next.timeouts++;
@@ -107,6 +110,7 @@ function place(game: GameState, now: number, gap?: number): GameState {
       return next;
     }
     next.miss = undefined;
+    next.highlight = figure;
   }
 
   // The share row follows play order, even when a figure goes at the start.
@@ -123,6 +127,10 @@ function place(game: GameState, now: number, gap?: number): GameState {
 }
 
 export function gameReducer(game: GameState, action: GameAction & { at: number }): GameState {
+  if (action.type === Action.ClearPlacement) {
+    if (game.highlight?.id !== action.id) return game;
+    return { ...game, highlight: undefined };
+  }
   if (action.type === Action.NewDay) {
     if (action.puzzle.date <= game.puzzle.date) return game;
     return initialState(action.puzzle);
@@ -151,7 +159,7 @@ export function gameReducer(game: GameState, action: GameAction & { at: number }
     case Action.Expire:
       return game;
     case Action.Home:
-      return { ...game, screen: Screen.Landing, clock: pause(game.clock, now) };
+      return { ...game, screen: Screen.Landing, clock: pause(game.clock, now), highlight: undefined };
     case Action.Restore: {
       const { date, guesses, timeouts } = action.result;
       if (date !== game.puzzle.date || game.status === RoundStatus.Finished) return game;

@@ -103,3 +103,21 @@ test("help, keyboard, in-memory resume and refresh", async ({ page, isMobile }) 
   await page.reload();
   await expect(page.getByRole("button", { name: "Play daily" })).toBeVisible();
 });
+
+test("the placement highlight follows quick guesses and clears without pausing the next turn", async ({ page, isMobile }) => {
+  await page.clock.install();
+  const lineup = await play(page, isMobile);
+  const highlight = page.locator('figure[data-highlighted="true"]');
+  const spark = page.locator('[data-spark="true"]');
+  await page.locator("[data-gap]").press("Enter");
+  await expect(highlight).toContainText(lineup[0].name);
+  await expect(spark).toHaveCount(1);
+  const gap = Number(lineup[1].year > lineup[0].year);
+  await page.locator("[data-gap]").nth(gap).press("Enter");
+  await expect(highlight).toContainText(lineup[1].name);
+  await expect(spark).toHaveCount(1);
+  await page.clock.fastForward(1250);
+  await expect(highlight).toHaveCount(0);
+  await expect(spark).toHaveCount(0);
+  await expect(page.getByRole("timer")).toHaveText("29s");
+});

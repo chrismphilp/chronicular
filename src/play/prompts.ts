@@ -1,4 +1,4 @@
-import { birthYear } from "@/game/dates";
+import { birthYear, closeBirths } from "@/game/dates";
 import type { Figure } from "@/game/figures";
 import { Rules } from "@/game/puzzle";
 import { Hint, type GameState } from "@/game/state";
@@ -12,7 +12,7 @@ export function gapLabel(timeline: Figure[], index: number) {
   return `Place between ${before.name} and ${after.name}`;
 }
 
-export function turnPrompt({ timeline, miss }: GameState, target: number | null) {
+export function turnPrompt({ timeline, miss, puzzle }: GameState, target: number | null) {
   if (target !== null) return gapLabel(timeline, target);
   if (miss?.hint === Hint.Timeout) return `${miss.hint}!  −${Rules.MissCost} points`;
   if (miss) {
@@ -22,5 +22,6 @@ export function turnPrompt({ timeline, miss }: GameState, target: number | null)
     return `${miss.hint} ${neighbour.name} (${birthYear(neighbour)}) · −${Rules.MissCost} points`;
   }
   if (!timeline.length) return "Drag to the + to begin";
-  return "Drag to a + in order of birth";
+  const lastPlaced = puzzle.lineup[timeline.length - 1];
+  return closeBirths(timeline, lastPlaced) ?? "Drag to a + in order of birth";
 }

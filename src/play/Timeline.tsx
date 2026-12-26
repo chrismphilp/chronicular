@@ -40,7 +40,7 @@ export function Timeline({ game, drag, onPlace }: Props) {
         <span>Later</span>
       </div>
       {timeline.map((person, index) => (
-        <PlacedFigure key={person.id} person={person} position={figurePosition(index)} />
+        <PlacedFigure key={person.id} person={person} position={figurePosition(index)} highlighted={game.highlight === person} />
       ))}
       {!finished && Array.from({ length: gaps }, (_, index) => (
         <Gap

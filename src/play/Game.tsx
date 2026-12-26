@@ -1,4 +1,4 @@
-import type { Dispatch } from "react";
+import { useEffect, type Dispatch } from "react";
 import { useDrag } from "@/drag/useDrag";
 import { Action, remainingGaps, Screen, type GameAction, type GameState } from "@/game/state";
 import type { Scores } from "@/scores/useScores";
@@ -10,6 +10,13 @@ import { Timeline } from "./Timeline";
 type Props = { game: GameState; dispatch: Dispatch<GameAction>; scores: Scores };
 
 export function Game({ game, dispatch, scores }: Props) {
+  const highlighted = game.highlight?.id;
+  useEffect(() => {
+    if (!highlighted) return;
+    const timer = window.setTimeout(() => dispatch({ type: Action.ClearPlacement, id: highlighted }), 1200);
+    return () => window.clearTimeout(timer);
+  }, [highlighted, dispatch]);
+
   function place(gap: number) {
     dispatch({ type: Action.Place, gap });
   }

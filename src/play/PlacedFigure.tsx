@@ -6,11 +6,12 @@ import styles from "./PlacedFigure.module.css";
 type Props = {
   person: Figure;
   position: number;
+  highlighted: boolean;
 };
 
-export function PlacedFigure({ person, position }: Props) {
+export function PlacedFigure({ person, position, highlighted }: Props) {
   return (
-    <figure className={styles.person} style={{ left: `${position}%` }}>
+    <figure data-highlighted={highlighted} className={styles.person} style={{ left: `${position}%` }}>
       <div className={styles.sprite}>
         <Sprite paths={person.sprites} />
       </div>

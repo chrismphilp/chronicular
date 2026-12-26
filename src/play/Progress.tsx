@@ -21,7 +21,7 @@ export function Progress({ game, dispatch }: Props) {
       </div>
       <div className={styles.track} aria-hidden="true">
         {game.puzzle.lineup.map(({ id }, index) => (
-          <span key={id} data-filled={index < placed} data-current={index === placed} />
+          <span key={id} data-filled={index < placed} data-current={index === placed} data-spark={game.highlight?.id === id} />
         ))}
       </div>
     </div>

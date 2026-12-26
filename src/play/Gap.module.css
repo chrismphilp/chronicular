@@ -41,6 +41,9 @@
   transition: none;
 }
 
+.gap:focus-visible { outline: none; }
+.gap:focus-visible .plus { outline: 3px solid var(--focus); outline-offset: 2px; }
+
 .gap[data-active="true"] .plus,
 .gap:focus-visible .plus {
   background: var(--gold);

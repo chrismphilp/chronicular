@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { birthYear } from "../src/game/dates.ts";
+import { birthYear, closeBirths } from "../src/game/dates.ts";
 import { figures, Person } from "../src/game/figures.ts";
 import { dailyPuzzle } from "../src/game/schedule.ts";
 import { Rules, type Puzzle } from "../src/game/puzzle.ts";
@@ -60,6 +60,29 @@ test("BCE and approximate dates display without negative signs", () => {
   assert.equal(birthYear(figures[2]), "c. 69 BCE");
 });
 
+test("close placements compare the new neighbour and account for estimates and the BCE boundary", async () => {
+  const { lineup } = await dailyPuzzle("2026-12-27");
+  const ordered = lineup.toSorted((a, b) => a.year - b.year);
+  assert.equal(closeBirths(ordered, lineup[6]), "Christopher Columbus was born one year before Leonardo da Vinci.");
+  assert.equal(closeBirths(ordered, lineup[5]), "Henry VIII was born 3 years before Suleiman I.");
+  assert.equal(closeBirths(ordered, lineup[0]), undefined);
+  const pair = [{ ...figures[0], name: "A", year: -2, approximate: true }, { ...figures[1], name: "B", year: 2 }];
+  assert.equal(closeBirths(pair), "A was born about 3 years before B.");
+});
+
+test("only a fresh manual placement lights up, and an old timer cannot clear the next one", () => {
+  const game = start({ date: daily.date, lineup: figures.slice(0, 3) });
+  const first = place(game, 0);
+  const second = place(first, 1);
+  assert.equal(first.highlight, figures[0]);
+  assert.equal(second.highlight, figures[1]);
+  assert.equal(reduce(second, { type: Action.ClearPlacement, id: figures[0].id }), second);
+  const cleared = reduce(second, { type: Action.ClearPlacement, id: figures[1].id });
+  assert.equal(cleared.highlight, undefined);
+  assert.equal(cleared.clock, second.clock);
+  assert.equal(reduce(second, { type: Action.Expire }, 30_000).highlight, undefined);
+});
+
 test("inserts at both ends and in the middle, retaining sorted order", () => {
   const [alexander, caesar, cleopatra, khan, joan, leonardo, henry] = figures;
   let game = start({
@@ -73,7 +96,7 @@ test("inserts at both ends and in the middle, retaining sorted order", () => {
   assert.equal(game.screen, Screen.Complete);
   assert.equal(place(game, 0), game);
   const home = reduce(game, { type: Action.Home });
-  assert.deepEqual(reduce(home, { type: Action.Play }), game);
+  assert.deepEqual(reduce(home, { type: Action.Play }), { ...game, highlight: undefined });
 });
 
 test("misses give directional hints, count guesses and keep the same person", () => {
@@ -128,7 +151,7 @@ test("home preserves an active game until London midnight resets every screen", 
   const nextDay: { type: Action.NewDay; puzzle: Puzzle } = { type: Action.NewDay, puzzle };
   const playing = place(start(), 0);
   const home = reduce(playing, { type: Action.Home });
-  assert.deepEqual(reduce(home, { type: Action.Play }), playing);
+  assert.deepEqual(reduce(home, { type: Action.Play }), { ...playing, highlight: undefined });
   const complete = reduce(playing, {
     type: Action.Restore, result: { date: daily.date, guesses: 8, timeouts: 1 },
   });
