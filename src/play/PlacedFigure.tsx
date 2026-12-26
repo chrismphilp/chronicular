@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Sprite } from "@/art/Sprite";
 import { birthYear } from "@/game/dates";
 import type { Figure } from "@/game/figures";
@@ -7,17 +8,30 @@ type Props = {
   person: Figure;
   position: number;
   highlighted: boolean;
+  onInspect?: (person: Figure) => void;
 };
 
-export function PlacedFigure({ person, position, highlighted }: Props) {
+export function PlacedFigure({ person, position, highlighted, onInspect }: Props) {
+  const id = useId();
+  const sprite = <Sprite paths={person.sprites} />;
+  const caption = <><span>{person.name}</span><strong>{birthYear(person)}</strong></>;
+
   return (
     <figure data-highlighted={highlighted} className={styles.person} style={{ left: `${position}%` }}>
-      <div className={styles.sprite}>
-        <Sprite paths={person.sprites} />
-      </div>
+      {onInspect && <label className={styles.sprite} htmlFor={id}>{sprite}</label>}
+      {!onInspect && <div className={styles.sprite}>{sprite}</div>}
       <figcaption className={styles.caption}>
-        <span>{person.name}</span>
-        <strong>{birthYear(person)}</strong>
+        {!onInspect && caption}
+        {onInspect && (
+          <button
+            id={id}
+            aria-label={`Facts about ${person.name}, ${birthYear(person)}`}
+            aria-haspopup="dialog"
+            onClick={() => onInspect(person)}
+          >
+            {caption}
+          </button>
+        )}
       </figcaption>
     </figure>
   );

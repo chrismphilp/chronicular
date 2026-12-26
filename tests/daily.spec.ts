@@ -114,7 +114,7 @@ for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Honolulu"]) {
       }
 
       await expect(page.getByText("90 / 100 points")).toBeVisible();
-      await expect(page.getByText("6 placed by you · 1 timed out")).toBeVisible();
+      await expect(page.getByText("5 on the first try · 1 miss · 1 timed out")).toBeVisible();
       await expect(page.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("90");
     });
   });

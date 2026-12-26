@@ -4,6 +4,11 @@ import { displayDate } from "../src/game/dates";
 import type { Puzzle } from "../src/game/puzzle";
 import { activate } from "./input";
 
+// Measure the result layout without the button's hover and press transforms.
+function layout(button: HTMLElement) {
+  return [button.offsetLeft, button.offsetTop, button.offsetWidth, button.offsetHeight];
+}
+
 test("copying a result is spoiler-free and survives a refresh without the score service", async ({ page, request, isMobile }) => {
   const { date, lineup }: Puzzle = await (await request.get("/api/puzzle")).json();
   const submissions: unknown[] = [];
@@ -36,11 +41,11 @@ test("copying a result is spoiler-free and survives a refresh without the score 
     if (reload) await page.reload();
     await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
     await expect(share).toBeInViewport({ ratio: 1 });
-    const before = await share.boundingBox();
+    const before = await share.evaluate(layout);
     await activate(share, isMobile);
     const copied = page.getByRole("button", { name: "Copied!" });
     await expect(copied).toBeVisible();
-    expect(await copied.boundingBox()).toEqual(before);
+    expect(await copied.evaluate(layout)).toEqual(before);
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       `📜 Chronicular · ${displayDate(date)}\n🟩🟨🟩🟩🟩🟩🟩\n95 / 100 points\nhttps://chronicular.com`,
     );

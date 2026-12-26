@@ -24,7 +24,9 @@ This limit applies to one browser profile. Clearing site data or using another b
 
 ## Daily scores
 
-The results screen shows your rank in the distribution of scores for the current puzzle. Each bar covers one possible score from 0 to 100 in steps of five. Gold marks your score. Hover, tap or use the arrow keys to see how many results landed on a score. Tied scores share the same rank. See the [desktop](docs/result.png) and [phone](docs/result-mobile.png) previews.
+The results screen shows first tries, misses and timeouts alongside your daily rank. When two people were born within three years of each other, the game highlights the closest pair. Select any person on the completed timeline to see their birth year and clues again.
+
+Each bar covers one possible score from 0 to 100 in steps of five. Gold marks your score. Hover, tap or use the arrow keys to see how many results landed on a score. Tied scores share the same rank. See the [desktop](docs/result.png) and [phone](docs/result-mobile.png) previews.
 
 **Share Results** copies the puzzle date, seven squares in play order, your score and a link to [Chronicular](https://chronicular.com). Green means one guess, yellow two, orange three, red four or more and white a timeout. Older saves share a short summary in place of the squares. The per-turn data stays in your browser. If clipboard access is blocked, the game selects the text for manual copying.
 

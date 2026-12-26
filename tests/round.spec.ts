@@ -70,7 +70,7 @@ test("a retry counts and the final score survives going home and reloading", asy
     await expect(page.locator("figure")).toHaveCount(sorted.length);
   }
 
-  await expect(page.getByText("7 figures in 8 guesses")).toBeVisible();
+  await expect(page.getByText("6 on the first try · 1 miss")).toBeVisible();
   await expect(page.getByText("95 / 100 points")).toBeVisible();
   await expect(page.locator("figcaption strong")).toHaveText(sorted.map(birthYear));
   await expect(page.locator("[data-gap]")).toHaveCount(0);
@@ -80,11 +80,24 @@ test("a retry counts and the final score survives going home and reloading", asy
   await activate(page.getByRole("button", { name: "View results" }), isMobile);
   await expect(page.getByText("95 / 100 points")).toBeVisible();
   await page.reload();
-  await expect(page.getByText("7 figures in 8 guesses")).toBeVisible();
+  await expect(page.getByText("6 on the first try · 1 miss")).toBeVisible();
   await expect(page.getByText("95 / 100 points")).toBeVisible();
   await expect(page.locator("figcaption strong")).toHaveText(sorted.map(birthYear));
   await expect(page.getByRole("timer", { name: "Next puzzle in" })).toBeVisible();
   await expect(page.locator("[data-gap]")).toHaveCount(0);
+  await expect(page.locator('figure[data-highlighted="true"]')).toHaveCount(0);
+  const person = sorted[0];
+  const button = page.getByRole("button", { name: `Facts about ${person.name}` });
+  const facts = page.getByRole("dialog", { name: person.name });
+  await activate(page.locator("figure label").first(), isMobile);
+  await expect(facts.getByRole("listitem")).toHaveText([...person.facts]);
+  await expect(facts).toContainText(`Born ${birthYear(person)}`);
+  await activate(facts.getByRole("button", { name: "Close facts" }), isMobile);
+  await button.press("Enter");
+  await expect(facts).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await expect(page.getByText("95 / 100 points")).toBeVisible();
 });
 
 test("help, keyboard, in-memory resume and refresh", async ({ page, isMobile }) => {

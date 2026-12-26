@@ -1,6 +1,7 @@
 import type { RefObject } from "react";
 import { Rules } from "@/game/puzzle";
 import { Book } from "@/art/Book";
+import { Dialog } from "./Dialog";
 import { PlacementExample } from "./PlacementExample";
 import { PlayButton } from "./PlayButton";
 import styles from "./Instructions.module.css";
@@ -15,21 +16,8 @@ export function Instructions({ ref, onClose }: Props) {
   }
 
   return (
-    <dialog
-      aria-labelledby="instructions-title"
-      ref={ref}
-      onCancel={onClose}
-      className={styles.dialog}
-      onClick={(event) => {
-        if (event.target === ref.current) dismiss();
-      }}
-    >
+    <Dialog ref={ref} labelledBy="instructions-title" closeLabel="Close" onDismiss={dismiss} className={styles.dialog}>
       <div className={styles.inside}>
-        <button className={styles.close} aria-label="Close" onClick={dismiss}>
-          <svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true">
-            <path d="M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v2H8v1H7v1H6v1h1v1h1v1h1v2H7V8H6V7H5V6H4v1H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0z" />
-          </svg>
-        </button>
         <h2 id="instructions-title"><Book />How to play</h2>
         <p>Use the clues to sort seven people by <strong>birth year</strong>, earliest on the left.</p>
         <PlacementExample />
@@ -41,6 +29,6 @@ export function Instructions({ ref, onClose }: Props) {
         </details>
         <PlayButton onClick={dismiss}>Got it</PlayButton>
       </div>
-    </dialog>
+    </Dialog>
   );
 }

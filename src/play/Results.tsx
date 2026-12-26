@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import { closeBirths } from "@/game/dates";
 import { Rules } from "@/game/puzzle";
-import { formatShareText, resultSummary } from "@/game/share";
+import { recap } from "@/game/recap";
+import { formatShareText } from "@/game/share";
 import { score, type GameState } from "@/game/state";
 import { standing } from "@/scores/distribution";
 import { ScoreStatus, type Scores } from "@/scores/useScores";
@@ -15,13 +17,14 @@ type Props = { game: GameState; scores: Scores; children: ReactNode };
 export function Results({ game, scores, children }: Props) {
   useRevealResults(scores.status === ScoreStatus.Loading);
   const points = score(game);
+  const comparison = closeBirths(game.timeline);
 
   return (
-    <section className={styles.results} aria-label="Daily results">
+    <section className={styles.results} aria-label="Daily results" data-comparison={Boolean(comparison)}>
       <div className={styles.panel}>
         <div className={styles.summary} role="status">
           <h2>{points} / {Rules.MaxScore} points</h2>
-          <p>{resultSummary(game)}</p>
+          <p>{recap(game)}</p>
           <div className={styles.rank}>
             {scores.status === ScoreStatus.Ready && standing(scores.counts, points)}
           </div>
@@ -33,6 +36,7 @@ export function Results({ game, scores, children }: Props) {
             Daily scores unavailable. <button onClick={scores.retry}>Retry</button>
           </p>
         )}
+        {comparison && <div className={styles.comparison}>{comparison}</div>}
       </div>
       {children}
       <footer className={styles.footer}>

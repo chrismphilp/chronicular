@@ -1,13 +1,16 @@
 .results {
+  --extra: 0%;
   position: absolute;
   inset: 0;
   display: grid;
   /* Score panel, timeline, sharing and countdown. */
-  grid-template-rows: 23% 36% 11%;
+  grid-template-rows: calc(23% + var(--extra)) 36% 11%;
   align-content: end;
   justify-items: center;
   text-align: center;
 }
+
+.results[data-comparison="true"] { --extra: 6%; }
 
 .footer {
   display: flex;
@@ -20,11 +23,22 @@
   width: min(80vw, 105vh, 1120px);
   display: grid;
   grid-template-columns: 42% 58%;
+  grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
   background: var(--panel);
   border: 3px solid var(--button-ink);
   box-shadow: 0 4px var(--button-ink), inset 0 -4px var(--button-shadow), inset 0 3px var(--shine);
   padding: 1.3vh 2.3% 1.6vh 0;
+}
+
+.comparison {
+  grid-column: 1 / -1;
+  margin: .7vh 0 0 2.3vw;
+  padding-top: .6vh;
+  border-top: 2px solid color-mix(in srgb, var(--divider) 50%, transparent);
+  font-size: clamp(18px, min(2vw, 3.2vh), 34px);
+  line-height: 1;
+  text-wrap: balance;
 }
 
 .summary {
@@ -38,6 +52,7 @@
 .panel p {
   margin-top: .5vh;
   font: 500 clamp(12px, min(1.4vw, 1.95vh), 20px)/1.35 var(--mono);
+  text-wrap: balance;
   color: var(--ink-soft);
 }
 
@@ -61,13 +76,14 @@
 }
 
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
-  .results { grid-template-rows: 29% 38% 9%; }
+  .results { grid-template-rows: calc(29% + var(--extra)) 38% 9%; }
+  .results[data-comparison="true"] { --extra: 5.5%; }
   .footer { gap: 4vw; padding-bottom: 8px; }
 
   .panel {
     width: 92vw;
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     padding: 1vh 5vw 1.5vh;
     border-width: 2px;
     gap: .6vh;
@@ -76,10 +92,12 @@
   .summary h2 { font-size: min(8.4vw, 4.5vh); }
   .rank { font-size: min(5.6vw, 3.1vh); margin-top: .45vh; }
   .panel p { font-size: clamp(11px, 1.7vh, 15px); margin-top: .2vh; }
+  .comparison { font-size: clamp(16px, 2.6vh, 22px); margin: 0; }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
-  .results { grid-template-rows: 26% 34% 12%; }
+  .results { grid-template-rows: calc(26% + var(--extra)) 34% 12%; }
+  .comparison { font-size: clamp(14px, 4.1vh, 21px); }
   .panel { width: 85vw; padding-block: 1.6vh 1.8vh; border-width: 2px; }
   .summary h2 { font-size: min(4.4vw, 6vh); }
   .rank { font-size: min(3.4vw, 4.8vh); margin-top: .5vh; }
