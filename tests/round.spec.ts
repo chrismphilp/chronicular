@@ -100,6 +100,35 @@ test("a retry counts and the final score survives going home and reloading", asy
   await expect(page.getByText("95 / 100 points")).toBeVisible();
 });
 
+test("a miss leaves the gaps on both sides selectable", async ({ page, isMobile }) => {
+  const lineup = await play(page, isMobile);
+  const gaps = page.locator("[data-gap]");
+  const placed: number[] = [];
+  for (const { year } of lineup.slice(0, 4)) {
+    const gap = placed.filter((other) => other < year).length;
+    await gaps.nth(gap).press("Enter");
+    placed.push(year);
+  }
+  const correct = placed.filter((year) => year < lineup[4].year).length;
+  // Try an interior gap, then one farther out on the same side of the answer.
+  let [wrong, outer] = [1, 0];
+  if (correct < 2) [wrong, outer] = [3, 4];
+  async function choose(index: number) {
+    if (isMobile) return gaps.nth(index).tap();
+    return dragTo(page, index);
+  }
+  await choose(wrong);
+  await expect(gaps.nth(wrong)).toBeDisabled();
+  await expect(page.locator("[data-gap]:disabled")).toHaveCount(1);
+  await choose(outer);
+  await expect(gaps.nth(outer)).toBeDisabled();
+  await expect(page.locator("[data-gap]:disabled")).toHaveCount(1);
+  await expect(gaps.nth(wrong)).toBeEnabled();
+  await gaps.nth(correct).press("Enter");
+  await expect(page.locator("figure")).toHaveCount(5);
+  await expect(page.locator("[data-gap]:disabled")).toHaveCount(0);
+});
+
 test("help, keyboard, in-memory resume and refresh", async ({ page, isMobile }) => {
   const lineup = await play(page, isMobile);
   await activate(page.getByRole("button", { name: "How to play" }), isMobile);

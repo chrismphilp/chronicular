@@ -67,8 +67,6 @@
 }
 
 .gap:disabled { cursor: default; opacity: 1; }
-.gap:disabled[data-missed="false"] .plus { opacity: .45; }
-.gap:disabled[data-missed="false"] .plus::after { display: none; }
 
 .gap[data-missed="true"] .plus {
   color: #923922;

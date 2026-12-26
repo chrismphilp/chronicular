@@ -2,7 +2,7 @@ import { useState } from "react";
 import { position } from "@/drag/targets";
 import type { DragControls } from "@/drag/useDrag";
 import type { Figure } from "@/game/figures";
-import { remainingGaps, Screen, type GameState } from "@/game/state";
+import { Screen, type GameState } from "@/game/state";
 import { Axis } from "@/ui/Axis";
 import { FigureFacts } from "./FigureFacts";
 import { Gap } from "./Gap";
@@ -20,7 +20,6 @@ export function Timeline({ game, drag, onPlace }: Props) {
   const { timeline, screen, miss } = game;
   const { rail, highlight, dragging } = drag;
   const gaps = timeline.length + 1;
-  const { first, last } = remainingGaps(game);
   const finished = screen === Screen.Complete;
   let inspect: ((person: Figure) => void) | undefined;
   if (finished) inspect = setSelected;
@@ -62,7 +61,6 @@ export function Timeline({ game, drag, onPlace }: Props) {
           index={index}
           position={position(index, gaps)}
           selected={highlight === index}
-          disabled={index < first || index > last}
           missed={miss?.gap === index}
           onPlace={onPlace}
         />

@@ -37,8 +37,8 @@ export enum Hint {
 }
 
 type Miss =
-  | { hint: Hint.Timeout; gap?: never; range?: never }
-  | { hint: Hint.Earlier | Hint.Later; gap: number; range: { first: number; last: number } };
+  | { hint: Hint.Timeout; gap?: never }
+  | { hint: Hint.Earlier | Hint.Later; gap: number };
 
 export type GameAction =
   | { type: Action.Play | Action.Home | Action.Midnight }
@@ -78,10 +78,6 @@ export function score(game: GameState): number {
   return pointsFor(game, game.timeline.length);
 }
 
-export function remainingGaps({ timeline, miss }: GameState) {
-  return miss?.range ?? { first: 0, last: timeline.length };
-}
-
 // A final timeout also raises the flag, without rewarding an automatic placement.
 export function placementFeedbackId(game: GameState) {
   if (game.screen === Screen.Complete && game.miss?.hint === Hint.Timeout) return game.puzzle.lineup.at(-1)?.id;
@@ -106,15 +102,12 @@ function place(game: GameState, now: number, gap?: number): GameState {
     next.timeouts++;
     next.miss = { hint: Hint.Timeout };
   } else {
-    const { first, last } = remainingGaps(game);
-    if (!Number.isInteger(gap) || gap < first || gap > last) return game;
+    if (!Number.isInteger(gap) || gap < 0 || gap > timeline.length || gap === game.miss?.gap) return game;
     next.guesses++;
-    if (gap < position) {
-      next.miss = { gap, hint: Hint.Later, range: { first: gap + 1, last } };
-      return next;
-    }
-    if (gap > position) {
-      next.miss = { gap, hint: Hint.Earlier, range: { first, last: gap - 1 } };
+    if (gap !== position) {
+      let hint = Hint.Earlier;
+      if (gap < position) hint = Hint.Later;
+      next.miss = { gap, hint };
       return next;
     }
     next.miss = undefined;

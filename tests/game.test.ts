@@ -10,7 +10,6 @@ import {
   gameReducer,
   Hint,
   initialState,
-  remainingGaps,
   score,
   Screen,
   type GameAction,
@@ -116,22 +115,28 @@ test("misses give directional hints, count guesses and keep the same person", ()
   assert.equal(result.screen, Screen.Complete);
 });
 
-test("misses narrow both ends without charging for ruled-out gaps, even after going home", () => {
+test("only the last missed gap is blocked, even after going home", () => {
   const [a, b, c, d, e, f] = figures;
   let game = start({ date: daily.date, lineup: [a, b, d, e, c, f] });
   for (const gap of [0, 1, 2, 3]) game = place(game, gap);
   const deadline = game.clock.deadline;
   game = place(game, 1);
-  assert.deepEqual(remainingGaps(game), { first: 2, last: 4 });
+  assert.deepEqual(game.miss, { gap: 1, hint: Hint.Later });
   game = reduce(reduce(game, { type: Action.Home }), { type: Action.Play });
+  assert.equal(place(game, 1), game);
+  game = place(game, 0);
+  assert.deepEqual(game.miss, { gap: 0, hint: Hint.Later });
   game = place(game, 3);
-  assert.deepEqual(remainingGaps(game), { first: 2, last: 2 });
-  for (const gap of [0, 1, 3, 4]) assert.equal(place(game, gap), game);
+  assert.deepEqual(game.miss, { gap: 3, hint: Hint.Earlier });
+  assert.equal(place(game, 3), game);
+  game = place(game, 4);
+  assert.deepEqual(game.miss, { gap: 4, hint: Hint.Earlier });
+  assert.equal(place(game, 4), game);
   assert.equal(game.clock.deadline, deadline);
   game = place(game, 2);
-  assert.deepEqual(remainingGaps(game), { first: 0, last: 5 });
-  assert.equal(game.turns.at(-1)?.guesses, 3);
-  assert.equal(score(game), 90);
+  assert.equal(game.miss, undefined);
+  assert.equal(game.turns.at(-1)?.guesses, 5);
+  assert.equal(score(game), 80);
 });
 
 test("invalid gaps do not count and even 21 distinct mistakes cannot make the score negative", () => {

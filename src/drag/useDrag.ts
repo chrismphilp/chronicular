@@ -10,7 +10,7 @@ type Gesture = {
   frame: number;
 };
 
-export function useDrag(gaps: number, range: { first: number; last: number }, onPlace: (gap: number) => void) {
+export function useDrag(gaps: number, missedGap: number | undefined, onPlace: (gap: number) => void) {
   const rail = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
@@ -18,10 +18,9 @@ export function useDrag(gaps: number, range: { first: number; last: number }, on
   const [highlight, setHighlight] = useState<number | null>(null);
 
   function availableTarget(point: Point, area: DropArea) {
-    // Measure every gap first. A drop over a ruled-out spot must not snap
-    // to a still-active neighbour.
+    // Ignore a drop on the cross without snapping to a neighbouring plus.
     const index = targetAt(point, area);
-    if (index === null || index < range.first || index > range.last) return null;
+    if (index === missedGap) return null;
     return index;
   }
 
