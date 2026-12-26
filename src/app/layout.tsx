@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jersey.variable}>
+    <html lang="en" className={jersey.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

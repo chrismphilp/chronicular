@@ -3,10 +3,7 @@
   align-items: center;
   justify-content: center;
   gap: .35em;
-  position: absolute;
-  inset: 64% 0 auto;
-  translate: 0 -50%;
-  font: 400 clamp(24px, min(3vw, 4.6vh), 54px)/1 var(--pixel);
+  font: 400 clamp(24px, min(3vw, 3.9vh), 54px)/1 var(--pixel);
 }
 
 .next img {
@@ -20,7 +17,7 @@
 }
 
 @media (max-width: 650px) {
-  .next { font-size: min(6.7vw, 28px); }
+  .next { font-size: min(6.35vw, 28px); }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {

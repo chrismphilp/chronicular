@@ -10,7 +10,7 @@ async function play(page: Page, touch: boolean) {
   if (!date) throw new Error("Missing daily date");
   await activate(page.getByRole("button", { name: "Play daily" }), touch);
   await expect(page.getByRole("heading", { name: "Figure 1 of 7" })).toBeVisible();
-  return dailyPuzzle(date).lineup;
+  return (await dailyPuzzle(date)).lineup;
 }
 
 async function dragTo(page: Page, gap: number) {

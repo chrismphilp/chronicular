@@ -1,11 +1,10 @@
 import { writeFileSync } from "node:fs";
-import { drawPuzzle } from "../src/game/draw.ts";
 import { londonDay } from "../src/game/london.ts";
-import { puzzlePath } from "../src/game/schedule.ts";
+import { dailyPuzzle } from "../src/game/schedule.ts";
 
 const date = process.argv[2] ?? londonDay();
-const path = puzzlePath(date);
-const puzzle = drawPuzzle(date);
+const puzzle = await dailyPuzzle(date);
+const path = `src/data/puzzles/${puzzle.date}.json`;
 
 // Never overwrite an edited lineup.
 writeFileSync(path, JSON.stringify(puzzle, null, 2) + "\n", { flag: "wx" });

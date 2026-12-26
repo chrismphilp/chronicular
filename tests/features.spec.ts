@@ -63,7 +63,7 @@ test("the theme and rules work on the title screen and during a turn", async ({ 
   await expect(home.locator("img")).toBeVisible();
   await expect(home).toHaveText("");
 
-  const { lineup } = dailyPuzzle(date);
+  const { lineup } = await dailyPuzzle(date);
   await expect(main).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("listitem")).toHaveText([...lineup[0].facts]);
   await expect(timer).toBeVisible();

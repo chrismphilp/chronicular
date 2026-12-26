@@ -1,3 +1,5 @@
+import styles from "./Shore.module.css";
+
 export function Shore() {
   return (
     <svg viewBox="0 0 720 160" preserveAspectRatio="none">
@@ -9,7 +11,7 @@ export function Shore() {
 
       {/* Small ripples leave the middle clear for the timeline. */}
       <g opacity="var(--ripple-opacity, 1)">
-        <g fill="var(--foam)" opacity=".75">
+        <g className={styles.glints} fill="var(--foam)" opacity=".75">
           <use href="#glint" x="45" y="17"/>
           <use href="#ripple" x="94" y="29"/>
           <use href="#glint" x="147" y="40"/>

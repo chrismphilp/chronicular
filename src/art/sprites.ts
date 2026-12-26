@@ -14,7 +14,7 @@ export function spritePaths(person: Person): SpritePaths {
   };
 }
 
-export function preloadSprites(lineup: Figure[]) {
+export function preloadSprites(lineup: readonly Figure[]) {
   for (const { sprites } of lineup) {
     for (const pose of Object.values(Pose)) {
       const image = new Image();

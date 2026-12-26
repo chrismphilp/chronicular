@@ -1,7 +1,7 @@
 import { freshClock, pause, resume, timeLeft, type TurnClock } from "./clock.ts";
-import type { Completion } from "./completion.ts";
+import { pointsFor, type Completion } from "./score.ts";
 import type { Figure } from "./figures.ts";
-import { Rules, type Puzzle } from "./puzzle.ts";
+import type { Puzzle } from "./puzzle.ts";
 
 export enum Screen {
   Landing = "landing",
@@ -65,10 +65,8 @@ export function initialState(puzzle: Puzzle): GameState {
   };
 }
 
-export function score({ guesses, timeline, timeouts }: GameState): number {
-  const correctGuesses = timeline.length - timeouts;
-  const misses = guesses - correctGuesses + timeouts;
-  return Math.max(0, Rules.MaxScore - misses * Rules.MissCost);
+export function score(game: GameState): number {
+  return pointsFor(game, game.timeline.length);
 }
 
 function play(game: GameState, now: number): GameState {

@@ -1,24 +1,7 @@
-import { Rules } from "./puzzle.ts";
+import { validCompletion, validSubmission, type Completion, type Submission } from "./score.ts";
 
-export type Completion = {
-  date: string;
-  guesses: number;
-  timeouts: number;
-};
-
-enum StorageKey {
+export enum StorageKey {
   Completion = "chronicular:completion:v1",
-}
-
-function validCompletion(value: unknown): value is Completion {
-  if (!value || typeof value !== "object") return false;
-  const { date, guesses, timeouts } = value as Partial<Completion>;
-
-  return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)
-    && typeof timeouts === "number" && Number.isInteger(timeouts)
-    && timeouts >= 0 && timeouts <= Rules.Figures
-    && typeof guesses === "number" && Number.isSafeInteger(guesses)
-    && guesses >= Rules.Figures - timeouts;
 }
 
 export function readCompletion(): Completion | undefined {
@@ -32,15 +15,21 @@ export function readCompletion(): Completion | undefined {
   }
 }
 
-export function saveCompletion(result: Completion) {
+export function saveCompletion(result: Completion): Submission {
   const previous = readCompletion();
-  if (previous && previous.date >= result.date) return;
+  if (previous?.date === result.date && validSubmission(previous)) return previous;
+
+  // Upgrade a completed game saved before daily comparisons were available.
+  // HTTP previews may lack randomUUID. The local game should still lock.
+  const submission = { ...result, submissionId: crypto.randomUUID?.() ?? "" };
+  if (previous && previous.date > result.date) return submission;
 
   try {
-    localStorage.setItem(StorageKey.Completion, JSON.stringify(result));
+    localStorage.setItem(StorageKey.Completion, JSON.stringify(submission));
   } catch {
     // The reducer still locks this tab when storage is unavailable.
   }
+  return submission;
 }
 
 export function watchCompletion(onComplete: (result: Completion) => void) {

@@ -8,7 +8,7 @@
       "facts": [
         "Led Britain during the Second World War.",
         "His speeches rallied resistance to Nazi Germany.",
-        "He painted hundreds of pictures."
+        "He built his daughter a tiny brick cottage to play in."
       ],
       "sprites": {
         "seated": "/art/figures/churchill-seated.png",
@@ -22,7 +22,7 @@
       "facts": [
         "Built the Model T at Ford Motor Company.",
         "His assembly line made cars more affordable.",
-        "He went camping with Thomas Edison."
+        "He took an axe to a wall to get his first car out."
       ],
       "sprites": {
         "seated": "/art/figures/ford-seated.png",
@@ -50,7 +50,7 @@
       "facts": [
         "Designed a motor that ran on alternating current.",
         "His work helped harness Niagara Falls for power.",
-        "He steered a toy boat by radio."
+        "He nursed injured pigeons in his hotel room."
       ],
       "sprites": {
         "seated": "/art/figures/tesla-seated.png",
@@ -64,7 +64,7 @@
       "facts": [
         "Nursed soldiers in the Crimean War.",
         "Her school helped make nursing a profession.",
-        "She kept a pet owl named Athena."
+        "She carried a pet owl called Athena in her pocket."
       ],
       "sprites": {
         "seated": "/art/figures/nightingale-seated.png",
@@ -78,7 +78,7 @@
       "facts": [
         "Studied how microbes spoil drinks.",
         "His heating method made milk safer to drink.",
-        "As a boy, he drew portraits in pastels."
+        "He had to be fetched from his lab for his wedding."
       ],
       "sprites": {
         "seated": "/art/figures/pasteur-seated.png",
@@ -92,7 +92,7 @@
       "facts": [
         "Led India’s nonviolent independence movement.",
         "His methods inspired Martin Luther King Jr.",
-        "He used a folding spinning wheel."
+        "In London he paid £3 to learn to dance."
       ],
       "sprites": {
         "seated": "/art/figures/gandhi-seated.png",

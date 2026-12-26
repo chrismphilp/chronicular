@@ -2,101 +2,101 @@
   "date": "2026-12-26",
   "lineup": [
     {
-      "id": "ali",
-      "name": "Muhammad Ali",
-      "year": 1942,
+      "id": "churchill",
+      "name": "Winston Churchill",
+      "year": 1874,
       "facts": [
-        "Won the world heavyweight title three times.",
-        "He helped free 15 US hostages in Iraq.",
-        "A stolen red bike led him to boxing."
+        "Led Britain during the Second World War.",
+        "His speeches rallied resistance to Nazi Germany.",
+        "He built his daughter a tiny brick cottage to play in."
       ],
       "sprites": {
-        "seated": "/art/figures/ali-seated.png",
-        "standing": "/art/figures/ali-standing.png"
+        "seated": "/art/figures/churchill-seated.png",
+        "standing": "/art/figures/churchill-standing.png"
       }
     },
     {
-      "id": "picasso",
-      "name": "Pablo Picasso",
-      "year": 1881,
+      "id": "lovelace",
+      "name": "Ada Lovelace",
+      "year": 1815,
       "facts": [
-        "Painted Guernica in protest against war.",
-        "He and Georges Braque pioneered Cubism.",
-        "His daughter’s name, Paloma, means dove."
+        "Wrote an algorithm for a mechanical computer.",
+        "She saw that computers could make music.",
+        "At 12, she studied birds to design her own wings."
       ],
       "sprites": {
-        "seated": "/art/figures/picasso-seated.png",
-        "standing": "/art/figures/picasso-standing.png"
+        "seated": "/art/figures/lovelace-seated.png",
+        "standing": "/art/figures/lovelace-standing.png"
       }
     },
     {
-      "id": "earhart",
-      "name": "Amelia Earhart",
-      "year": 1897,
+      "id": "ford",
+      "name": "Henry Ford",
+      "year": 1863,
       "facts": [
-        "First woman to fly solo across the Atlantic.",
-        "She helped form a club for women pilots.",
-        "She named her yellow plane the Canary."
+        "Built the Model T at Ford Motor Company.",
+        "His assembly line made cars more affordable.",
+        "He took an axe to a wall to get his first car out."
       ],
       "sprites": {
-        "seated": "/art/figures/earhart-seated.png",
-        "standing": "/art/figures/earhart-standing.png"
+        "seated": "/art/figures/ford-seated.png",
+        "standing": "/art/figures/ford-standing.png"
       }
     },
     {
-      "id": "christie",
-      "name": "Agatha Christie",
-      "year": 1890,
-      "facts": [
-        "Wrote mysteries starring Hercule Poirot.",
-        "She became the world’s bestselling novelist.",
-        "She went surfing in Hawaii."
-      ],
-      "sprites": {
-        "seated": "/art/figures/christie-seated.png",
-        "standing": "/art/figures/christie-standing.png"
-      }
-    },
-    {
-      "id": "chanel",
-      "name": "Coco Chanel",
-      "year": 1883,
-      "facts": [
-        "Designed clothes in Paris.",
-        "She popularised the little black dress.",
-        "Her first shop sold hats."
-      ],
-      "sprites": {
-        "seated": "/art/figures/chanel-seated.png",
-        "standing": "/art/figures/chanel-standing.png"
-      }
-    },
-    {
-      "id": "tolkien",
-      "name": "J.R.R. Tolkien",
-      "year": 1892,
-      "facts": [
-        "Wrote The Hobbit and The Lord of the Rings.",
-        "He shaped modern fantasy fiction.",
-        "He invented languages for his elves."
-      ],
-      "sprites": {
-        "seated": "/art/figures/tolkien-seated.png",
-        "standing": "/art/figures/tolkien-standing.png"
-      }
-    },
-    {
-      "id": "chaplin",
-      "name": "Charlie Chaplin",
+      "id": "hitler",
+      "name": "Adolf Hitler",
       "year": 1889,
       "facts": [
-        "Directed and starred in silent comedies.",
-        "He helped artists distribute their own films.",
-        "He played the violin left-handed."
+        "Ruled Nazi Germany as a dictator.",
+        "His regime carried out the Holocaust.",
+        "Vienna’s art academy rejected him twice."
       ],
       "sprites": {
-        "seated": "/art/figures/chaplin-seated.png",
-        "standing": "/art/figures/chaplin-standing.png"
+        "seated": "/art/figures/hitler-seated.png",
+        "standing": "/art/figures/hitler-standing.png"
+      }
+    },
+    {
+      "id": "tesla",
+      "name": "Nikola Tesla",
+      "year": 1856,
+      "facts": [
+        "Designed a motor that ran on alternating current.",
+        "His work helped harness Niagara Falls for power.",
+        "He nursed injured pigeons in his hotel room."
+      ],
+      "sprites": {
+        "seated": "/art/figures/tesla-seated.png",
+        "standing": "/art/figures/tesla-standing.png"
+      }
+    },
+    {
+      "id": "einstein",
+      "name": "Albert Einstein",
+      "year": 1879,
+      "facts": [
+        "Developed the theory of relativity.",
+        "GPS uses his work to keep its clocks in sync.",
+        "He turned down the chance to be Israel’s president."
+      ],
+      "sprites": {
+        "seated": "/art/figures/einstein-seated.png",
+        "standing": "/art/figures/einstein-standing.png"
+      }
+    },
+    {
+      "id": "pasteur",
+      "name": "Louis Pasteur",
+      "year": 1822,
+      "facts": [
+        "Studied how microbes spoil drinks.",
+        "His heating method made milk safer to drink.",
+        "He had to be fetched from his lab for his wedding."
+      ],
+      "sprites": {
+        "seated": "/art/figures/pasteur-seated.png",
+        "standing": "/art/figures/pasteur-standing.png"
       }
     }
   ]

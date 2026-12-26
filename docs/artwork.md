@@ -28,6 +28,8 @@ The [lettering preview](brand/lettering/index.html) keeps the Chronicle book, fl
 
 The [harbour](../public/art/harbour.svg) takes its cues from the finished figures, the snowy cabin and the layered sky on [Populous](https://populous.fun/). It uses a small palette, flat areas of shade and stepped snow lines. The buildings progress from the pyramids through the temple, aqueduct, castle and cathedral to the Eiffel Tower and Art Deco skyline.
 
+The castle sits at the centre of each view. The buildings on the left show a little of their left wall, and those on the right show their right wall. This turns the façades towards the castle while keeping the towers upright. The foreground column and lantern follow the same perspective.
+
 The [skyline styles](../src/art/Skyline.module.css) select a view from one file. All six views share the same landmarks. Each one centres the waterline halfway down the illustration. Adjust `--shore` in [Scenery.module.css](../src/art/Scenery.module.css) to move it.
 
 | Composition | Grid | Day and night views |
@@ -39,6 +41,8 @@ The [skyline styles](../src/art/Skyline.module.css) select a view from one file.
 [Daylight](landing.png) pairs pale skies with lake blue. [Night](night.png) switches to indigo, a crescent moon and gold windows. The illuminated garlands on the temple, castle and Eiffel Tower belong to the landmarks themselves. [Moonlight](../public/art/moonlight.svg) lifts the water behind the timeline. Both themes share the original [sprite styling](../src/art/Sprite.module.css).
 
 The [shore](../src/art/Shore.tsx) and [ripples](../public/art/ripple.svg) use stepped vector shapes. The [foreground artwork](../public/art/winter-banks.svg) places the column and firs on the left and the lantern and railing on the right. Each corner uses an 80 × 80 grid. The day and night views share the same shapes and change the palette and lighting. A tiled [snow layer](../public/art/snow.svg) falls behind the controls and stays still when the player requests reduced motion.
+
+The [moving details](../src/art/harbour/) sit on the same grid as the static artwork. The castle flag uses eight frames. Smoke rises behind the eastern rooftops, a flame flickers inside the lantern and a few reflections drift near the shore. At night the window lights, garlands and tower star follow separate rhythms. The browser animates transforms and opacity. The reduced motion setting leaves the flag and flame in place and the lights steady.
 
 ## Earlier landscapes
 
@@ -118,7 +122,7 @@ No symbols, gestures, insignia, armbands or flags. No lettering, no labels, no f
 
 ## Holiday figures
 
-For [Christmas Day and Boxing Day](holiday-figures.png), the built-in image generator used the original 16 [standing](#standing-figures) and [seated](#seated-figures) figures as references. Each prompt below ends with the same cast list. Caesar and Armstrong occupy the last column for scale and colour reference. Only the first seven columns are exported.
+For [the holiday puzzles](holiday-figures.png), the built-in image generator used the original 16 [standing](#standing-figures) and [seated](#seated-figures) figures as references. Each prompt below ends with the same cast list. Caesar and Armstrong occupy the last column for scale and colour reference. Only the first seven columns are exported.
 
 Both poses use nearest-neighbour sampling, a 16-colour palette and no dithering. Each transparent [sprite](../public/art/figures/) is 46 pixels tall. The [puzzle files](../src/data/puzzles/) set the order of play independently of the sheets.
 
@@ -170,7 +174,7 @@ Bottom row, from LEFT to RIGHT:
 
 ### Muhammad Ali
 
-Ali opens [Boxing Day](../src/data/puzzles/2026-12-26.json). The built-in image generator used both original 16-person sheets to make his [standing](../public/art/figures/ali-standing.png) and [seated](../public/art/figures/ali-seated.png) portraits together. Jack Dempsey’s original sprites remain available for future puzzles.
+Ali opens [28 December](../src/data/puzzles/2026-12-28.json). The built-in image generator used both original 16-person sheets to make his [standing](../public/art/figures/ali-standing.png) and [seated](../public/art/figures/ali-seated.png) portraits together. Jack Dempsey’s original sprites remain available for future puzzles.
 
 ```text
 Use case: a precise style match for two static pixel art cutouts for an educational history quiz. Use the BOTTOM LEFT figure of both supplied sprite sheets as the exact pose, proportions and pixel style reference. Replace just that one figure with the adult heavyweight boxer Muhammad Ali in his prime. Output ONLY his two full body portraits, side by side on one square TRANSPARENT PNG. LEFT HALF: standing alone. RIGHT HALF: seated on the identical throne as the bottom left of the second reference. No other figures. Equal generous transparent margins all around, wide transparent gutter, no clipping. Both the standing figure and the high back of the throne must reach the same height. Both sets of feet level, pointing to the RIGHT.

@@ -1,6 +1,6 @@
 # Chronicular
 
-[Light mode](docs/landing.png) · [Dark mode](docs/night.png) · [A round in progress](docs/game.png) · [Daily result](docs/result.png) · [Regular figures](docs/figures.png) · [Holiday figures](docs/holiday-figures.png)
+[Light mode](docs/landing.png) · [Dark mode](docs/night.png) · [A round in progress](docs/game.png) · [Desktop result](docs/result.png) · [Phone result](docs/result-mobile.png) · [Regular figures](docs/figures.png) · [Holiday figures](docs/holiday-figures.png)
 
 A daily pixel art game built with Next.js, TypeScript and CSS modules. Put seven people in order of birth, from earliest to latest. The first drop starts the timeline. Each subsequent person belongs before, between or after the people already standing on it.
 
@@ -14,9 +14,17 @@ The top-right buttons switch between daylight and night and open the rules. The 
 
 Seven new people arrive at midnight in London. The game uses the `Europe/London` calendar, so the two clock-change days last 23 and 25 hours. Open tabs close the old puzzle at midnight, even during a turn. If the next draw cannot load, the game retries on reconnection and every minute.
 
-Going home keeps an unfinished round in memory. Refreshing clears it. Finishing saves the London date, guess count and timeout count in one local storage entry called `chronicular:completion:v1`. Reopening the game shows the completed timeline, score and time to the next puzzle. Other tabs on the same origin pick up the result too.
+Going home keeps an unfinished round in memory. Refreshing clears it. Finishing saves the London date, guess count, timeout count and a random ID for that day in one local storage entry called `chronicular:completion:v1`. A check before the first paint skips the title screen on reload. The completed timeline, score and time to the next puzzle appear as soon as the game loads. Other tabs on the same origin pick up the result too.
 
 This limit applies to one browser profile. Clearing site data or using another browser allows another play. When storage is blocked, the lock lasts until the tab reloads.
+
+## Daily scores
+
+The results screen shows your rank in the distribution of scores for the current puzzle. Each bar covers one possible score from 0 to 100 in steps of five. Gold marks your score. Hover, tap or use the arrow keys to see how many results landed on a score. Tied scores share the same rank. See the [desktop](docs/result.png) and [phone](docs/result-mobile.png) previews.
+
+The game contacts the score service only when you open a completed puzzle. It sends the date, guess count, timeout count and daily ID. The Worker calculates the score using the same rules as the game. D1 counts a given ID once per day, even across retries and reloads. Reopening the results refreshes the graph. If the request fails, the timeline, score and countdown remain available and you can retry.
+
+The Worker uses the London date to select today's counts. It returns at most 21 counts, regardless of how many people play. D1 records the UTC insertion time in `created_at` on both submissions and daily totals. Further results in a score bucket leave its original timestamp intact. A scheduled job at 00:05 UTC removes previous days’ submission IDs and individual scores. IP addresses are used for request limits and are never written to D1. As with the one-game rule, someone who clears their browser storage can submit again.
 
 ## Daily puzzle JSON
 
@@ -30,11 +38,11 @@ This limit applies to one browser profile. Clearing site data or using another b
 | `sprites.seated` | Path from the site root to the figure on the throne |
 | `sprites.standing` | Path for dragging and the timeline |
 
-The [Christmas Day](src/data/puzzles/2026-12-25.json) and [Boxing Day](src/data/puzzles/2026-12-26.json) puzzles have their own figures. Their [sources](docs/clues.md#christmas-day) cover birth dates and clues.
+The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. Their [sources](docs/clues.md#christmas-day) cover birth dates and clues.
 
 To prepare a particular day, run `npm run puzzle:new -- 2026-12-27`. This saves the automatic draw to `src/data/puzzles/2026-12-27.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
 
-The server uses a dated file exactly as written. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to the reusable catalogue.
+The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to the reusable catalogue.
 
 ## Run locally
 
@@ -46,7 +54,18 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). There are no environment variables, database setup or runtime image generation.
+Open [localhost:3000](http://localhost:3000). The development command starts Next.js and a local copy of the scores Worker on port 8787. It automatically applies the migrations to local D1. No Cloudflare login is needed for local play. With Next.js already running, start just the local Worker with `npm run scores:dev`.
+
+## Deploy the scores Worker
+
+The [Worker configuration](worker/wrangler.jsonc) targets the separate `chronicular-scores` service and database. After signing in to the owning Cloudflare account with Wrangler, apply any pending migrations before deploying the Worker.
+
+```sh
+npm run scores:migrate
+npm run scores:deploy
+```
+
+These commands leave the main Next.js deployment unchanged. To check the live counts without submitting a score, open [the read-only view of today’s scores](https://chronicular-scores.chrismphilp.workers.dev/scores). The hosted Worker accepts browser requests from `https://chronicular.com` and `https://www.chronicular.com`. To use a different public endpoint, set `SCORES_URL` on the Next.js server and configure the Worker’s allowed origins. This URL is visible to the browser.
 
 ## Verify
 
@@ -58,7 +77,7 @@ npx playwright install chromium webkit
 npm run test:e2e
 ```
 
-The browser suite builds the production app and launches it on port 3185. It tests full rounds with mouse drags in Chromium at desktop and phone sizes, taps in mobile WebKit, and a touch drag using Chromium’s touch input protocol. It also checks the sprite requests and confirms that switching themes and starting a game share a single harbour download. See the [local Lighthouse measurements](docs/performance.md) for the loading checks.
+The browser suite builds the production app and launches it on port 3185 with an isolated local scores Worker on port 8788. It tests full rounds with mouse drags in Chromium at desktop and phone sizes, taps in mobile WebKit, and a touch drag using Chromium’s touch input protocol. It also checks the sprite requests and confirms that switching themes and starting a game share a single harbour download. See the [local Lighthouse measurements](docs/performance.md) for the loading checks.
 
 ## Code map
 
@@ -69,10 +88,13 @@ The browser suite builds the production app and launches it on port 3185. It tes
 | `src/game/schedule.ts`, `src/game/parsePuzzle.ts` | Resolve and validate the current puzzle |
 | `src/game/rounds.ts`, `src/game/draw.ts` | Alternating pools and automatic draws |
 | `src/game/london.ts`, `src/game/useMidnightCountdown.ts` | London dates, midnight and time until the next draw |
-| `src/game/completion.ts` | Result validation, local storage and cross-tab updates |
+| `src/game/completion.ts` | Local storage, submission IDs and cross-tab updates |
+| `src/game/score.ts` | Shared scoring and result validation |
+| `src/scores/` | Score submission, request state, distribution and ranking |
+| `worker/` | Cloudflare HTTP endpoints, receipt cleanup and D1 migrations |
 | `src/game/dates.ts` | Calendar and birth year formatting |
 | `src/game/puzzle.ts` | Puzzle type and scoring parameters |
-| `src/game/state.ts` | Pure reducer, scoring and hints |
+| `src/game/state.ts` | Pure reducer and hints |
 | `src/game/useGame.ts` | Round lifecycle |
 | `src/game/clock.ts`, `src/game/useCountdown.ts` | Turn deadlines, pause and resume, countdown display |
 | `src/game/rollover.ts`, `src/app/api/puzzle/route.ts` | Replacing the puzzle at midnight and after a tab wakes |

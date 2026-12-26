@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useReducer } from "react";
-import { saveCompletion, watchCompletion } from "./completion";
+import { useCallback, useEffect, useLayoutEffect, useReducer } from "react";
+import { watchCompletion } from "./completion";
 import type { Puzzle } from "./puzzle";
 import { scheduleRollover } from "./rollover";
 import { Action, gameReducer, initialState, RoundStatus, type GameAction } from "./state";
@@ -10,7 +10,7 @@ export function useGame(puzzle: Puzzle) {
     send({ ...action, at: performance.now() });
   }, []);
   const date = game.puzzle.date;
-  const { status, guesses, timeouts } = game;
+  const { status } = game;
   const canRestore = status === RoundStatus.Ready || status === RoundStatus.Started;
 
   useEffect(() => {
@@ -20,14 +20,12 @@ export function useGame(puzzle: Puzzle) {
     });
   }, [date, dispatch]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!canRestore) return;
-    return watchCompletion((result) => dispatch({ type: Action.Restore, result }));
+    const unsubscribe = watchCompletion((result) => dispatch({ type: Action.Restore, result }));
+    delete document.documentElement.dataset.restoring;
+    return unsubscribe;
   }, [date, dispatch, canRestore]);
-
-  useEffect(() => {
-    if (status === RoundStatus.Finished) saveCompletion({ date, guesses, timeouts });
-  }, [date, status, guesses, timeouts]);
 
   return { game, dispatch };
 }

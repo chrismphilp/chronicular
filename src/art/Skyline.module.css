@@ -41,32 +41,56 @@
 
 /* Every view shares the same waterline halfway down the illustration. */
 .harbour {
+  /* Landmark origins use the same grid as the active harbour.svg view. */
+  container-type: inline-size;
+  --columns: 720;
+  --unit: calc(100cqw / var(--columns));
+  --castle-scale: 1;
+  --temple-x: 155;
+  --temple-scale: 1;
+  --temple-base: 2;
+  --tower-x: 571;
+  --tower-scale: 1;
+  --city-x: 659;
+  --city-scale: 1;
   position: absolute;
   bottom: 0;
   width: 100%;
-  aspect-ratio: 720 / 288;
+  aspect-ratio: var(--columns) / 288;
   translate: 0 50%;
   background: var(--bay) center / 100% 100% no-repeat;
 }
 
 @media (max-aspect-ratio: 3/5) {
-  [data-screen="landing"] .harbour {
-    aspect-ratio: 480 / 288;
+  html:not([data-restoring]) [data-screen="landing"] .harbour {
+    --columns: 480;
+    --castle-scale: .75;
+    --temple-x: 115;
+    --temple-scale: .88;
+    --temple-base: 1;
+    --tower-x: 372;
+    --tower-scale: .96;
+    --city-x: 433;
+    --city-scale: .85;
     background-image: var(--cove);
   }
 }
 
 @media (min-aspect-ratio: 6/5), (max-width: 650px) and (min-aspect-ratio: 3/5) {
   [data-screen="playing"] .harbour,
-  [data-screen="complete"] .harbour {
-    aspect-ratio: 960 / 288;
+  :is([data-screen="complete"], [data-restoring]) .harbour {
+    --columns: 960;
+    --tower-x: 739;
+    --city-x: 827;
     background-image: var(--strait);
   }
 }
 
 @media (min-aspect-ratio: 19/10) {
-  [data-screen="landing"] .harbour {
-    aspect-ratio: 960 / 288;
+  html:not([data-restoring]) [data-screen="landing"] .harbour {
+    --columns: 960;
+    --tower-x: 739;
+    --city-x: 827;
     background-image: var(--strait);
   }
 }

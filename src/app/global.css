@@ -43,6 +43,9 @@ main {
   -webkit-user-select: none;
 }
 
+/* A returning player sees the harbour at its final height while React loads. */
+[data-restoring] main > :not([data-scenery]) { display: none; }
+
 main[data-theme="dark"] {
   color-scheme: dark;
   --ink: #fffbec;

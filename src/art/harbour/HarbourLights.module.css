@@ -1,0 +1,58 @@
+.lights { display: none; }
+
+[data-theme="dark"] .lights { display: block; }
+
+.lights svg { position: absolute; }
+
+.temple {
+  --size: calc(var(--unit) * var(--temple-scale));
+  left: calc(var(--temple-x) * var(--unit) - 32 * var(--size));
+  bottom: calc(50% + var(--temple-base) * var(--unit) + 25 * var(--size));
+  width: calc(64 * var(--size));
+}
+
+.tower {
+  --size: calc(var(--unit) * var(--tower-scale));
+  left: calc(var(--tower-x) * var(--unit) - 10 * var(--size));
+  bottom: calc(50% + 28 * var(--size));
+  width: calc(20 * var(--size));
+}
+
+.windows {
+  --size: calc(var(--unit) * var(--city-scale));
+  left: calc(var(--city-x) * var(--unit) + 20 * var(--size));
+  bottom: calc(50% + 11 * var(--size));
+  width: calc(14 * var(--size));
+}
+
+.blink {
+  opacity: 0;
+  fill: #36355a;
+  animation: dim 6.6s ease-in-out infinite;
+}
+
+.spark {
+  opacity: 0;
+  fill: #fffde0;
+  animation: twinkle 5.2s ease-in-out infinite;
+}
+
+.tower .blink { animation-delay: -3.3s; }
+.temple .spark { animation-delay: -2s; }
+.windows .blink { animation: lightsOut 17s -2s infinite; }
+.windows .blink + .blink { animation-delay: -10s; }
+
+@keyframes dim {
+  0%, 12%, 28%, 69%, 82%, 100% { opacity: 0; }
+  20%, 76% { opacity: .72; }
+}
+
+@keyframes twinkle {
+  0%, 28%, 48%, 100% { opacity: 0; }
+  38% { opacity: .97; }
+}
+
+@keyframes lightsOut {
+  0%, 53%, 89%, 100% { opacity: 0; }
+  54%, 88% { opacity: .88; }
+}

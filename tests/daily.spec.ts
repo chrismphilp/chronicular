@@ -17,7 +17,7 @@ test("a fresh page loads only the title sprites and today's two poses", async ({
   );
   const date = await page.locator("time").getAttribute("datetime");
   if (!date) throw new Error("Missing daily date");
-  const poses = dailyPuzzle(date).lineup.flatMap(({ sprites }) => Object.values(sprites));
+  const poses = (await dailyPuzzle(date)).lineup.flatMap(({ sprites }) => Object.values(sprites));
 
   expect(title).toHaveLength(7);
   expect(requested).toEqual(new Set([...title, ...poses]));
@@ -27,10 +27,10 @@ test("an idle tab requests a new draw only at midnight in London", async ({ page
   const response = await request.get("/api/puzzle");
   expect(response.ok()).toBe(true);
   const today: Puzzle = await response.json();
-  expect(today).toEqual(dailyPuzzle(today.date));
+  expect(today).toEqual(await dailyPuzzle(today.date));
 
   const midnight = nextMidnight(today.date);
-  const tomorrow = structuredClone(dailyPuzzle(londonDay(new Date(midnight))));
+  const tomorrow = structuredClone(await dailyPuzzle(londonDay(new Date(midnight))));
   // A scheduled ID need not match either sprite filename.
   const first = tomorrow.lineup[0];
   first.id = "opening-figure";
@@ -63,7 +63,7 @@ test("an idle tab requests a new draw only at midnight in London", async ({ page
 test("midnight closes a live round even when the next download is interrupted", async ({ page, request }) => {
   const today: Puzzle = await (await request.get("/api/puzzle")).json();
   const midnight = nextMidnight(today.date);
-  const tomorrow = dailyPuzzle(londonDay(new Date(midnight)));
+  const tomorrow = await dailyPuzzle(londonDay(new Date(midnight)));
   await page.clock.install({ time: new Date(midnight - 15_000) });
   await page.route("**/api/puzzle", (route) => route.fulfill({ json: tomorrow }));
   await page.route("**/api/puzzle", (route) => route.abort(), { times: 1 });
@@ -84,3 +84,38 @@ test("midnight closes a live round even when the next download is interrupted", 
   await expect(page.getByRole("heading", { name: tomorrow.lineup[0].name })).toBeVisible();
   await expect(page.locator("figure")).toHaveCount(0);
 });
+
+// At the same instant these islands are a calendar day apart.
+for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Honolulu"]) {
+  test.describe(timezoneId, () => {
+    test.use({ timezoneId });
+
+    test("the London lineup, clues and penalties are identical for every player", async ({ page, request }) => {
+      const puzzle: Puzzle = await (await request.get("/api/puzzle")).json();
+      expect(puzzle).toEqual(await dailyPuzzle(puzzle.date));
+      await page.clock.install({ time: new Date(puzzle.date + "T12:00:00Z") });
+      await page.goto("/");
+      await page.getByRole("button", { name: "Play daily" }).press("Enter");
+
+      const turn = page.getByRole("region", { name: "Current figure" });
+      const years: number[] = [];
+      for (const { name, year, facts } of puzzle.lineup) {
+        await expect(turn.getByRole("heading")).toHaveText(name);
+        await expect(turn.getByRole("listitem")).toHaveText(facts);
+        const gap = years.filter((placed) => placed < year).length;
+        const gaps = page.locator("[data-gap]");
+        if (years.length === 1) await gaps.nth(1 - gap).press("Enter");
+        if (years.length === 2) {
+          await page.clock.fastForward(30_001);
+        } else {
+          await gaps.nth(gap).press("Enter");
+        }
+        years.push(year);
+      }
+
+      await expect(page.getByText("90 / 100 points")).toBeVisible();
+      await expect(page.getByText("6 placed by you · 1 timed out")).toBeVisible();
+      await expect(page.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("90");
+    });
+  });
+}

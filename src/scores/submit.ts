@@ -1,0 +1,26 @@
+import { Rules } from "@/game/puzzle";
+import { pointsFor, type Submission } from "@/game/score";
+import { validDistribution } from "./distribution";
+
+function scoresURL() {
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+    return "http://127.0.0.1:8787/scores";
+  }
+  return "https://chronicular-scores.chrismphilp.workers.dev/scores";
+}
+
+export async function submitScore(submission: Submission, signal: AbortSignal, url = scoresURL()) {
+  const { date, guesses, timeouts, submissionId } = submission;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ date, guesses, timeouts, submissionId }),
+    credentials: "omit",
+    signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
+  });
+  if (!response.ok) throw new Error("Cannot submit score");
+  const data: unknown = await response.json();
+  const points = pointsFor(submission, Rules.Figures);
+  if (!validDistribution(data, date, points)) throw new Error("Invalid score distribution");
+  return data;
+}

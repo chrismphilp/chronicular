@@ -1,0 +1,26 @@
+.flag {
+  --pole: #263f50;
+  --trim: #e9be75;
+  --fold: #80454a;
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% + 43 * var(--unit) * var(--castle-scale));
+  width: calc(20 * var(--unit) * var(--castle-scale));
+  fill: #bc5f47;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .flag {
+  --pole: #182445;
+  --trim: #c28970;
+  --fold: #592f47;
+  fill: #a34d59;
+}
+
+.cloth {
+  animation: wave 1.65s steps(8) infinite;
+}
+
+@keyframes wave {
+  to { transform: translateY(-128px); }
+}

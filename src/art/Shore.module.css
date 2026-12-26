@@ -1,0 +1,13 @@
+/* Only the highlights on the outer edges move. */
+.glints use:nth-child(3n + 1) {
+  animation: drift 5.8s ease-in-out infinite alternate;
+}
+
+.glints use:nth-child(4) { animation-delay: -4.8s; }
+.glints use:nth-child(7) { animation-delay: -8.1s; }
+.glints use:nth-child(10) { animation-delay: -2.3s; }
+
+@keyframes drift {
+  from { opacity: .42; transform: translateX(-2px); }
+  to { opacity: 1; transform: translateX(3px); }
+}

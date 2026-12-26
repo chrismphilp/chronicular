@@ -5,8 +5,8 @@ import { dailyPuzzle } from "../src/game/schedule.ts";
 import { figures, Person } from "../src/game/figures.ts";
 import { Rules } from "../src/game/puzzle.ts";
 
-test("the featured round presents the seven new figures in play order", () => {
-  const { lineup } = dailyPuzzle("2026-12-24");
+test("the featured round presents the seven new figures in play order", async () => {
+  const { lineup } = await dailyPuzzle("2026-12-24");
   const ordered = lineup.toSorted((a, b) => a.year - b.year);
   assert.notDeepEqual(lineup, ordered);
   assert.deepEqual(ordered.map(({ id, year }) => [id, year]), [
@@ -20,13 +20,13 @@ test("the featured round presents the seven new figures in play order", () => {
   ]);
 });
 
-test("consecutive dates share no people across a full year, including the featured day", () => {
+test("consecutive dates share no people across a full year, including the featured day", async () => {
   const seen = new Set<string>();
   let previous = new Set<string>();
   const day = new Date("2026-12-23");
   for (let i = 0; i < 366; i++) {
     const date = day.toISOString().slice(0, 10);
-    const { lineup } = dailyPuzzle(date);
+    const { lineup } = await dailyPuzzle(date);
     const people = new Set(lineup.map(({ id }) => id));
     assert.equal(people.size, Rules.Figures);
     for (const id of people) {

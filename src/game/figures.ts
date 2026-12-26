@@ -43,7 +43,7 @@ const profiles: Profile[] = [
     facts: [
       "Conquered the Persian Empire.",
       "His campaigns spread Greek culture across Asia.",
-      "Aristotle was his tutor.",
+      "He named a city after his horse, Bucephalus.",
     ],
   },
   {
@@ -51,7 +51,7 @@ const profiles: Profile[] = [
     facts: [
       "Commanded Roman armies in Gaul.",
       "His calendar gave Rome a regular leap year.",
-      "July is named after him.",
+      "He raised his own ransom when pirates captured him.",
     ],
   },
   {
@@ -59,7 +59,7 @@ const profiles: Profile[] = [
     facts: [
       "Ruled Egypt and allied with Mark Antony.",
       "Her defeat brought Egypt under Roman rule.",
-      "She spoke several languages.",
+      "Legend says she drank a pearl dissolved in vinegar.",
     ],
   },
   {
@@ -67,7 +67,7 @@ const profiles: Profile[] = [
     facts: [
       "United the Mongol tribes.",
       "His empire linked trade routes across Asia.",
-      "His birth name was Temüjin.",
+      "He made the archer who shot his horse an officer.",
     ],
   },
   {
@@ -75,7 +75,7 @@ const profiles: Profile[] = [
     facts: [
       "Helped lift the siege of Orléans.",
       "Her victories helped Charles VII take the crown.",
-      "She cut her hair to travel in disguise.",
+      "She prized her banner 40 times more than her sword.",
     ],
   },
   {
@@ -83,7 +83,7 @@ const profiles: Profile[] = [
     facts: [
       "Painted the Mona Lisa.",
       "He showed how soft shadows could shape a smile.",
-      "He wrote backwards in his notebooks.",
+      "He sketched a parachute shaped like a pyramid.",
     ],
   },
   {
@@ -91,7 +91,7 @@ const profiles: Profile[] = [
     facts: [
       "Ruled England and married six times.",
       "He broke the English Church away from Rome.",
-      "He also composed music.",
+      "One of his helmets has horns and a pair of glasses.",
     ],
   },
   {
@@ -99,7 +99,7 @@ const profiles: Profile[] = [
     facts: [
       "Ruled England during the Spanish Armada.",
       "Her navy helped fend off a Spanish invasion.",
-      "She spoke five languages.",
+      "She called a French suitor her “frog”.",
     ],
   },
   {
@@ -107,7 +107,7 @@ const profiles: Profile[] = [
     facts: [
       "Wrote plays and acted on stage.",
       "We still use phrases from his plays.",
-      "His twins were called Hamnet and Judith.",
+      "He left his wife his second-best bed in his will.",
     ],
   },
   {
@@ -115,7 +115,7 @@ const profiles: Profile[] = [
     facts: [
       "Crowned himself emperor of France.",
       "His civil code shaped laws across the world.",
-      "He wore his famous hat sideways.",
+      "At 26, he wrote a love story about a soldier.",
     ],
   },
   {
@@ -123,7 +123,7 @@ const profiles: Profile[] = [
     facts: [
       "Led the US during the Civil War.",
       "He declared enslaved people in rebel areas free.",
-      "He patented a device to lift boats.",
+      "He kept important papers inside his top hat.",
     ],
   },
   {
@@ -131,7 +131,7 @@ const profiles: Profile[] = [
     facts: [
       "Wrote an algorithm for a mechanical computer.",
       "She saw that computers could make music.",
-      "Her father was the poet Lord Byron.",
+      "At 12, she studied birds to design her own wings.",
     ],
   },
   {
@@ -139,7 +139,7 @@ const profiles: Profile[] = [
     facts: [
       "Nursed soldiers in the Crimean War.",
       "Her school helped make nursing a profession.",
-      "She kept a pet owl named Athena.",
+      "She carried a pet owl called Athena in her pocket.",
     ],
   },
   {
@@ -147,7 +147,7 @@ const profiles: Profile[] = [
     facts: [
       "Studied how microbes spoil drinks.",
       "His heating method made milk safer to drink.",
-      "As a boy, he drew portraits in pastels.",
+      "He had to be fetched from his lab for his wedding.",
     ],
   },
   {
@@ -155,7 +155,7 @@ const profiles: Profile[] = [
     facts: [
       "Designed a motor that ran on alternating current.",
       "His work helped harness Niagara Falls for power.",
-      "He steered a toy boat by radio.",
+      "He nursed injured pigeons in his hotel room.",
     ],
   },
   {
@@ -163,7 +163,7 @@ const profiles: Profile[] = [
     facts: [
       "Built the Model T at Ford Motor Company.",
       "His assembly line made cars more affordable.",
-      "He went camping with Thomas Edison.",
+      "He took an axe to a wall to get his first car out.",
     ],
   },
   {
@@ -171,7 +171,7 @@ const profiles: Profile[] = [
     facts: [
       "Co-discovered radium and polonium.",
       "Her mobile X-ray units helped wounded soldiers.",
-      "The X-ray cars were called “little Curies”.",
+      "Her notebooks are still radioactive.",
     ],
   },
   {
@@ -179,7 +179,7 @@ const profiles: Profile[] = [
     facts: [
       "Led India’s nonviolent independence movement.",
       "His methods inspired Martin Luther King Jr.",
-      "He used a folding spinning wheel.",
+      "In London he paid £3 to learn to dance.",
     ],
   },
   {
@@ -187,7 +187,7 @@ const profiles: Profile[] = [
     facts: [
       "Led Britain during the Second World War.",
       "His speeches rallied resistance to Nazi Germany.",
-      "He painted hundreds of pictures.",
+      "He built his daughter a tiny brick cottage to play in.",
     ],
   },
   {
@@ -195,7 +195,7 @@ const profiles: Profile[] = [
     facts: [
       "Developed the theory of relativity.",
       "GPS uses his work to keep its clocks in sync.",
-      "He played the violin.",
+      "He turned down the chance to be Israel’s president.",
     ],
   },
   {
@@ -211,7 +211,7 @@ const profiles: Profile[] = [
     facts: [
       "Painted self-portraits in Mexico.",
       "Her art put disability and identity in view.",
-      "She painted in bed using a mirror overhead.",
+      "She attended her own art show in a hospital bed.",
     ],
   },
   {
@@ -219,7 +219,7 @@ const profiles: Profile[] = [
     facts: [
       "Took the first steps on the Moon.",
       "He brought back Moon rocks for scientists.",
-      "He got a pilot’s permit before a driving licence.",
+      "He took wood from the Wright Flyer to the Moon.",
     ],
   },
 ];

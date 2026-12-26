@@ -41,6 +41,7 @@
 }
 
 .foreground {
+  isolation: isolate;
   position: absolute;
   inset: 0;
 }
@@ -87,15 +88,16 @@
 }
 
 [data-screen="playing"] .scene,
-[data-screen="complete"] .scene {
+:is([data-screen="complete"], [data-restoring]) .scene {
   --ripple-opacity: .25;
   --shore: 28.5%;
   --beach-height: 59%;
   --foreground-height: min(18vw, 23vh);
 }
 
-[data-screen="complete"] .scene {
+:is([data-screen="complete"], [data-restoring]) .scene {
   --beach-height: 35%;
+  --foreground-height: min(15vw, 21vh);
 }
 
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
@@ -105,7 +107,7 @@
   }
 
   [data-screen="playing"] .scene,
-  [data-screen="complete"] .scene {
+  :is([data-screen="complete"], [data-restoring]) .scene {
     --drift-opacity: .3;
     --reflection-depth: 37vh;
     --shore: 22%;
@@ -113,15 +115,15 @@
     --foreground-height: min(13vw, 11vh);
   }
 
-  [data-screen="complete"] .scene {
+  :is([data-screen="complete"], [data-restoring]) .scene {
     --beach-height: 32%;
-    --foreground-height: 22vw;
+    --foreground-height: min(14vw, 7vh);
   }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
   [data-screen="playing"] .scene,
-  [data-screen="complete"] .scene {
+  :is([data-screen="complete"], [data-restoring]) .scene {
     --shore: 26%;
   }
 }

@@ -25,8 +25,8 @@ function checkFigure(person: Figure, date: string) {
   }
 }
 
-export function parsePuzzle(json: string, date: string): Puzzle {
-  const puzzle: Puzzle = JSON.parse(json);
+export function parsePuzzle(record: unknown, date: string): Puzzle {
+  const puzzle = record as Puzzle;
   if (puzzle?.date !== date) throw new Error(`Expected a puzzle for ${date}`);
 
   const { lineup } = puzzle;

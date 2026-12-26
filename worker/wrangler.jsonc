@@ -1,0 +1,23 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "chronicular-scores",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chronicular-scores",
+      "database_id": "a345d97a-99e5-43c3-9d85-d9e842ac1c71"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LIMITER",
+      "namespace_id": "16243081",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "triggers": { "crons": ["5 0 * * *"] }
+}

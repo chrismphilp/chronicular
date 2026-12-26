@@ -1,0 +1,28 @@
+.plume {
+  --size: calc(var(--unit) * var(--city-scale));
+  position: absolute;
+  left: calc(var(--city-x) * var(--unit) + 19 * var(--size));
+  bottom: calc(50% + 50 * var(--size));
+  width: calc(40 * var(--size));
+  overflow: hidden;
+  fill: #7893a9;
+}
+
+[data-theme="dark"] .plume { fill: #ded4ed; }
+
+.puff {
+  opacity: 0;
+  transform-origin: 6px 40px;
+  animation: rise 6.9s linear infinite;
+}
+
+.puff:nth-child(2) { animation-delay: -2.3s; }
+.puff:nth-child(3) { animation-delay: -4.6s; }
+
+@keyframes rise {
+  0% { transform: translate(0, 4px) scale(.55); opacity: 0; }
+  12% { transform: translate(1px, -2px) scale(.76); opacity: .46; }
+  36% { transform: translate(5px, -11px) scale(1.06); opacity: .34; }
+  65% { transform: translate(12px, -21px) scale(1.32); opacity: .21; }
+  100% { transform: translate(26px, -32px) scale(1.7); opacity: 0; }
+}

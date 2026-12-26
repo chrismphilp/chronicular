@@ -17,7 +17,7 @@ import {
 } from "../src/game/state.ts";
 import { Pose } from "../src/art/sprites.ts";
 
-const daily = dailyPuzzle("2026-12-24");
+const daily = await dailyPuzzle("2026-12-24");
 
 function reduce(game: GameState, action: GameAction, at = 0) {
   return gameReducer(game, { ...action, at });
@@ -47,9 +47,9 @@ test("each person has two sprites, three short clues and a unique birth year", (
   }
 });
 
-test("one deterministic draw of seven distinct people per London day", () => {
-  assert.deepEqual(daily, dailyPuzzle(daily.date));
-  assert.notDeepEqual(daily.lineup, dailyPuzzle("2026-12-25").lineup);
+test("one deterministic draw of seven distinct people per London day", async () => {
+  assert.deepEqual(daily, await dailyPuzzle(daily.date));
+  assert.notDeepEqual(daily.lineup, (await dailyPuzzle("2026-12-25")).lineup);
   assert.equal(daily.lineup.length, 7);
   assert.equal(new Set(daily.lineup).size, 7);
 });
@@ -102,8 +102,8 @@ test("invalid gaps do not count and the score never goes negative", () => {
   assert.equal(place(game, 1).screen, Screen.Complete);
 });
 
-test("home preserves an active game until London midnight resets every screen", () => {
-  const puzzle = dailyPuzzle("2026-12-25");
+test("home preserves an active game until London midnight resets every screen", async () => {
+  const puzzle = await dailyPuzzle("2026-12-25");
   const nextDay: { type: Action.NewDay; puzzle: Puzzle } = { type: Action.NewDay, puzzle };
   const playing = place(start(), 0);
   const home = reduce(playing, { type: Action.Home });
@@ -120,10 +120,10 @@ test("home preserves an active game until London midnight resets every screen", 
   }
 });
 
-test("stale completions and duplicate puzzle responses cannot undo a new round", () => {
+test("stale completions and duplicate puzzle responses cannot undo a new round", async () => {
   const game = start();
   assert.equal(reduce(game, { type: Action.NewDay, puzzle: daily }), game);
-  assert.equal(reduce(game, { type: Action.NewDay, puzzle: dailyPuzzle("2026-12-23") }), game);
+  assert.equal(reduce(game, { type: Action.NewDay, puzzle: await dailyPuzzle("2026-12-23") }), game);
   const result = { date: "2026-12-23", guesses: 7, timeouts: 0 };
   assert.equal(reduce(game, { type: Action.Restore, result }), game);
 });

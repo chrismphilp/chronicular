@@ -9,7 +9,7 @@
       "facts": [
         "Taught in Galilee using parables.",
         "His teachings shaped Christianity.",
-        "One parable starts with a tiny mustard seed."
+        "In Matthew, he tells Peter to find a coin in a fish’s mouth."
       ],
       "sprites": {
         "seated": "/art/figures/jesus-seated.png",
@@ -24,7 +24,7 @@
       "facts": [
         "Wrote the 37 books of Natural History.",
         "He preserved Roman knowledge of nature.",
-        "He had books read to him over dinner."
+        "He sailed towards Vesuvius as it erupted."
       ],
       "sprites": {
         "seated": "/art/figures/pliny-seated.png",
@@ -54,7 +54,7 @@
       "facts": [
         "Ruled Egypt and allied with Mark Antony.",
         "Her defeat brought Egypt under Roman rule.",
-        "She spoke several languages."
+        "Legend says she drank a pearl dissolved in vinegar."
       ],
       "sprites": {
         "seated": "/art/figures/cleopatra-seated.png",
@@ -68,7 +68,7 @@
       "facts": [
         "Became emperor after his nephew was killed.",
         "He launched Rome’s conquest of Britain.",
-        "He added three letters to the Latin alphabet."
+        "A soldier spotted his feet under a curtain as he hid."
       ],
       "sprites": {
         "seated": "/art/figures/claudius-seated.png",
@@ -82,7 +82,7 @@
       "facts": [
         "Founded the Lyceum in Athens.",
         "His work shaped how we study logic.",
-        "He studied octopuses off the Greek coast."
+        "He called the octopus stupid for trusting humans."
       ],
       "sprites": {
         "seated": "/art/figures/aristotle-seated.png",
@@ -96,7 +96,7 @@
       "facts": [
         "Ruled Rome for just under four years.",
         "He started work on two Roman aqueducts.",
-        "His nickname meant “little boots” in Latin."
+        "His father’s soldiers dubbed him “Little Boots”."
       ],
       "sprites": {
         "seated": "/art/figures/caligula-seated.png",

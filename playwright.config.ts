@@ -2,13 +2,23 @@ import { defineConfig } from "@playwright/test";
 
 const baseURL = "http://127.0.0.1:3185";
 
+const scoresUrl = "http://127.0.0.1:8788/scores";
+const localDb = "--local --config worker/wrangler.jsonc --persist-to .wrangler/playwright";
+
 export default defineConfig({
   testDir: "tests",
   testMatch: "**/*.spec.ts",
-  webServer: {
-    command: "npm run start -- --port 3185 --hostname 127.0.0.1",
-    url: baseURL,
-  },
+  webServer: [
+    {
+      command: `wrangler d1 migrations apply chronicular-scores ${localDb} && wrangler dev ${localDb} --ip 127.0.0.1 --port 8788 --inspector-port 0`,
+      url: scoresUrl,
+    },
+    {
+      command: "npm run start -- --port 3185 --hostname 127.0.0.1",
+      env: { SCORES_URL: scoresUrl },
+      url: baseURL,
+    },
+  ],
   use: { baseURL, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { browserName: "chromium" } },
@@ -19,7 +29,7 @@ export default defineConfig({
     },
     {
       name: "phone",
-      testIgnore: ["**/touch.spec.ts", "**/mouse.spec.ts"],
+      testIgnore: ["**/touch.spec.ts", "**/mouse.spec.ts", "**/worker.spec.ts"],
       use: {
         browserName: "webkit",
         viewport: { width: 375, height: 667 },

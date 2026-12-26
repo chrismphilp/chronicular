@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { validSubmission } from "../src/game/score";
 import { dailyPuzzle } from "../src/game/schedule";
 import { londonDay, nextMidnight } from "../src/game/london";
 import type { Puzzle } from "../src/game/puzzle";
@@ -30,13 +31,17 @@ test("only the completed result is stored and it locks other open tabs", async (
   await expect(other.getByText("100 / 100 points")).toBeVisible();
   await expect(other.locator("[data-gap]")).toHaveCount(0);
   const items = await page.evaluate(() => Object.values(localStorage).map((item) => JSON.parse(item)));
-  expect(items).toEqual([{ date: today.date, guesses: 7, timeouts: 0 }]);
+  expect(items).toHaveLength(1);
+  expect(items[0]).toMatchObject({ date: today.date, guesses: 7, timeouts: 0 });
+  expect(validSubmission(items[0])).toBe(true);
+  await expect(page.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("100");
+  await expect(other.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("100");
 });
 
 test("the completed game unlocks at London midnight, even in another timezone", async ({ page, request }) => {
   const today: Puzzle = await (await request.get("/api/puzzle")).json();
   const midnight = nextMidnight(today.date);
-  const tomorrow = dailyPuzzle(londonDay(new Date(midnight)));
+  const tomorrow = await dailyPuzzle(londonDay(new Date(midnight)));
   await page.clock.install({ time: new Date(midnight - 60_000) });
   await page.route("**/api/puzzle", (route) => route.fulfill({ json: tomorrow }));
   await page.goto("/");
@@ -75,4 +80,39 @@ test("a malformed saved score cannot lock a new puzzle", async ({ page }) => {
   await page.reload();
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
   await expect(page.getByRole("heading", { name: "Figure 1 of 7" })).toBeVisible();
+});
+
+test("a returning player never sees the title while the game downloads", async ({ page, request }) => {
+  const { date } = await (await request.get("/api/puzzle")).json();
+  await page.addInitScript((date) => {
+    localStorage.setItem("chronicular:completion:v1", JSON.stringify({ date, guesses: 9, timeouts: 0 }));
+  }, date);
+
+  const downloads = Promise.withResolvers<void>();
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await downloads.promise;
+    await route.continue();
+  });
+
+  const root = page.locator("html");
+  const flag = page.locator('[data-scenery] svg[viewBox="0 0 20 16"]');
+  let before;
+  try {
+    await page.goto("/", { waitUntil: "commit" });
+    await expect(page.getByText("Play daily")).toBeAttached();
+    await expect(root).toHaveAttribute("data-restoring", "");
+    await expect(page.getByText("Play daily")).toBeHidden();
+    await expect(page.locator("[data-person]").first()).toBeHidden();
+    await expect(flag).toBeVisible();
+    before = await flag.boundingBox();
+  } finally {
+    downloads.resolve();
+  }
+
+  await expect(page.getByText("90 / 100 points")).toBeVisible();
+  await expect(page.locator("figure")).toHaveCount(7);
+  await expect(root).not.toHaveAttribute("data-restoring");
+  expect(await flag.boundingBox()).toEqual(before);
+  await page.getByRole("button", { name: "Chronicular home" }).press("Enter");
+  await expect(page.getByRole("button", { name: "View results" })).toBeVisible();
 });

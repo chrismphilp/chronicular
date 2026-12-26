@@ -1,0 +1,112 @@
+.chart {
+  isolation: isolate;
+  --marker: #8a480c;
+  --bar: #4787a1;
+  --bar-edge: #235372;
+  --bar-light: #89c5c8;
+  --grid: #1f496329;
+  --ticks: 1.55em;
+  --above: 2.4em;
+  position: relative;
+  align-self: stretch;
+  font: 500 clamp(11px, min(1.4vw, 1.8vh), 19px)/1 var(--mono);
+}
+
+[data-theme="dark"] .chart {
+  --marker: var(--gold);
+  --bar: #70cabc;
+  --bar-edge: #4098a6;
+  --bar-light: #bcf9d8;
+  --grid: #c8dfff36;
+}
+
+.plot {
+  position: absolute;
+  inset: var(--above) 0 var(--ticks);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: linear-gradient(var(--grid) 1px, transparent 1px) top / 100% 33.333%;
+  border-bottom: 2px solid var(--ink);
+}
+
+.column {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  position: relative;
+}
+
+.bar {
+  width: 80%;
+  min-height: 3px;
+  background: var(--bar);
+  box-shadow: inset 0 2px var(--bar-light), inset -3px 0 var(--bar-edge);
+  transition: filter .1s;
+}
+
+.column[data-mine="true"] .bar {
+  background: var(--gold);
+  box-shadow: inset 0 2px #ffec99, inset -3px 0 #cd812f;
+  outline: 1px solid #935221;
+}
+
+.column[data-mine="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 2px dashed var(--marker);
+  margin-left: -1px;
+  z-index: -1;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  translate: 0 calc(-100% - 4px);
+  color: var(--marker);
+  font: 400 1.65em/.85 var(--pixel);
+}
+
+.marker::after {
+  content: "";
+  display: block;
+  margin: 2px auto 0;
+  width: 10px;
+  height: 6px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%);
+}
+
+.tick {
+  position: absolute;
+  top: calc(100% + .5em);
+}
+
+.detail {
+  position: absolute;
+  top: .15em;
+  width: 100%;
+}
+
+.chart[data-inspecting="true"] .marker { visibility: hidden; }
+.column[data-selected="true"] { background: var(--grid); }
+.column[data-selected="true"] .bar { filter: brightness(1.18); }
+
+.chart input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.chart:has(input:focus-visible) { outline: 2px dashed var(--focus); outline-offset: 3px; }
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .chart { font-size: 10px; --above: 2.35em; --ticks: 1.4em; }
+  .marker { font-size: 1.4em; }
+}

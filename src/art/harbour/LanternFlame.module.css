@@ -1,0 +1,42 @@
+/* The rightmost 80 units of winter-banks.svg, including its height transition. */
+.lamp {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  right: 0;
+  height: var(--foreground-height);
+  aspect-ratio: 1;
+  transition: height .45s ease;
+  --low: .11;
+  --high: .32;
+}
+
+[data-theme="dark"] .lamp {
+  --low: .27;
+  --high: .66;
+}
+
+.flame {
+  transform-origin: 48px 20px;
+  animation: flicker 2.7s steps(3) infinite;
+}
+
+.glow {
+  transform-origin: 49px 16px;
+  opacity: var(--low);
+  animation: shimmer 2.7s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: skewX(-4deg) scaleY(.95); }
+  16%, 54% { transform: skewX(-12deg) scaleY(.82); }
+  23%, 62% { transform: skewX(-6deg); }
+  37%, 85% { transform: skewX(5deg) scaleY(.92); }
+  75% { transform: skewX(-15deg) scaleY(.76); }
+}
+
+@keyframes shimmer {
+  0%, 37%, 100% { opacity: var(--high); transform: scale(1); }
+  16%, 54%, 75% { opacity: var(--low); transform: translateX(1px) scale(.84); }
+  23%, 62%, 85% { opacity: var(--high); transform: scale(.95); }
+}

@@ -10,11 +10,14 @@ import { Landing } from "@/landing/Landing";
 import { Header } from "@/ui/Header";
 import { Theme } from "@/ui/theme";
 import { Game } from "@/play/Game";
+import { Results } from "@/play/Results";
+import { useScores } from "@/scores/useScores";
 
-type Props = { puzzle: Puzzle; parade: ReactNode };
+type Props = { puzzle: Puzzle; parade: ReactNode; scoresUrl?: string };
 
-export function Chronicular({ puzzle, parade }: Props) {
+export function Chronicular({ puzzle, parade, scoresUrl }: Props) {
   const { game, dispatch } = useGame(puzzle);
+  const scores = useScores(game, scoresUrl);
   const [theme, setTheme] = useState(Theme.Light);
   useEffect(() => preloadSprites(game.puzzle.lineup), [game.puzzle.lineup]);
 
@@ -38,6 +41,7 @@ export function Chronicular({ puzzle, parade }: Props) {
       {game.screen !== Screen.Landing && (
         <Game key={`${game.screen}-${game.timeouts}`} game={game} dispatch={dispatch} />
       )}
+      {game.screen === Screen.Complete && <Results game={game} scores={scores} />}
     </main>
   );
 }

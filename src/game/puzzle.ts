@@ -8,6 +8,6 @@ export enum Rules {
 }
 
 export type Puzzle = {
-  date: string;
-  lineup: Figure[];
+  readonly date: string;
+  readonly lineup: readonly Figure[];
 };

@@ -21,6 +21,7 @@
       --frost: #8cb1ca;
       --stone: #ead7b3;
       --shade: #b4a68f;
+      --granite: #70777c;
       --sand: #e9be75;
       --ochre: #b57c48;
       --copper: #bc5f47;
@@ -47,6 +48,7 @@
       --frost: #647cb1;
       --stone: #928398;
       --shade: #595877;
+      --granite: #414668;
       --sand: #c28970;
       --ochre: #845b65;
       --copper: #934957;
@@ -108,20 +110,24 @@
       <path fill="var(--ice)" d="M-2-30H2V-27H3V-25H5V-23H-1V-24H-4V-26H-2ZM-7-15H0V-13H-8ZM2-10H7V-8H9V-6H4V-8H2Z"/>
       <path fill="var(--snow)" d="M-1-35H1V-32H2V-28H0V-26H-4V-28H-2V-31H-1ZM-6-18H-4V-19H0V-17H-2V-15H-7ZM-10-8H-8V-10H-4V-8H-6V-6H-10ZM3-11H6V-9H3Z"/>
     </g>
+    <use id="west-fir" href="#fir" transform="skewX(-1.8)"/>
+    <use id="east-fir" href="#fir" transform="skewX(1.8)"/>
+
+    <!-- The right wall and roof hip show on the east bank. Mirror them on the west. -->
     <g id="home">
-      <path fill="var(--shade)" d="M-12-16H13V0H-12Z"/>
-      <path fill="var(--stone)" d="M-12-14H4V0H-12Z"/>
-      <path fill="var(--brick)" d="M-14-14V-17H-12V-20H-10V-23H-8V-25H-5V-23H5V-28H8V-23H10V-20H12V-17H14V-14Z"/>
-      <path fill="var(--copper)" d="M-13-16V-18H-11V-21H-9V-23H1V-20H3V-18H5V-16Z"/>
-      <path fill="var(--ink)" d="M-2-9H2V0H-2ZM-10-10H-5V-4H-10ZM7-10H11V-5H7Z"/>
-      <path fill="var(--window)" d="M-9-9H-6V-5H-9ZM8-9H11V-6H8Z"/>
-      <path fill="var(--ice)" d="M-10-23h20v2h2v2H6v-1H-11zM-14-17H5V-15H-14Z"/>
-      <path fill="var(--snow)" d="M-9-24H9V-22H-1V-21H-11V-23H-9ZM4-29H9V-27H4ZM-14-18H-7V-16H-14Z"/>
+      <path fill="var(--shade)" d="M-12-16L13-17V-1L8 0H-12Z"/>
+      <path fill="var(--stone)" d="M-12-14H8V0H-12Z"/>
+      <path fill="var(--brick)" d="M-14-14V-17L-9-24H6V-28H9V-23L14-18V-16L9-14Z"/>
+      <path fill="var(--copper)" d="M-14-16L-9-24H4L9-16Z"/>
+      <path fill="var(--ink)" d="M-4-10H0V0H-4ZM-10-10H-6V-5H-10ZM2-10H6V-5H2ZM10-11H12V-6H10Z"/>
+      <path fill="var(--window)" d="M-9-9H-7V-6H-9ZM3-9H5V-6H3ZM10-10H11V-7H10Z"/>
+      <path fill="var(--ice)" d="M-10-23H8V-22H10V-20H3V-21H-11ZM8-17L14-19V-17L8-15Z"/>
+      <path fill="var(--snow)" d="M-9-24H7V-22H-2V-21H-11V-23H-9ZM5-29H10V-27H5ZM-14-18H-5V-17H9V-15H-14Z"/>
     </g>
     <g id="streets">
       <use href="#home" x="12" transform="scale(.8)"/>
       <use href="#home" x="32"/>
-      <use href="#fir" x="48" transform="scale(1 1.2)"/>
+      <use href="#east-fir" x="48" transform="scale(1 1.2)"/>
     </g>
     <g id="lights">
       <path fill="#253a4a" d="M0 0h3v1h4v1h6V1h4V0h3v2h-3v1h-4v1H7V3H3V2H0Z"/>
@@ -129,116 +135,147 @@
       <path fill="#fff3ae" d="M0 0h2v2H0zm6 2h2v2H6zm6 0h2v2h-2zm6-2h2v2h-2Z"/>
     </g>
 
-    <!-- Giza, the Greek temple and the aqueduct. -->
+    <!-- West bank. The narrow left flank of each pyramid catches the sun. -->
     <g id="pyramid">
-      <path fill="var(--shade)" d="M-54 0L-2-54H2L54 0Z"/>
-      <path fill="var(--ochre)" d="M-54 0L-2-54H2L29 0Z"/>
-      <path fill="var(--sand)" d="M-54 0L-2-54H2L13 0Z"/>
-      <path fill="var(--ochre)" opacity=".45" d="M-32-20h7v1h-7zm11-7h4v1h-4zm22-3h5v1H1zM-10-12h6v1h-6zM-38-6h9v1h-9zm-2 2h5v1h-5zm45-4h5v1H5z"/>
-      <path fill="var(--ice)" d="M-2-55H2L15-40H10V-42H5V-45H-2Z"/>
-      <path fill="var(--snow)" d="M-2-55H2L5-42H1V-44H-4V-41H-9V-43H-14Z"/>
+      <path fill="var(--sand)" d="M-54-3L2-54H6L54-2L-35 0Z"/>
+      <path fill="var(--ochre)" d="M-32 0L3-54H6L54-2Z"/>
+      <path fill="var(--sand)" opacity=".48" d="M-29 0L4-54H5L49-3Z"/>
+      <path fill="var(--ochre)" opacity=".7" d="M-13-20h7v1h-7zm6-7h4v1h-4zm19-3h5v1h-5zM3-12h6v1H3ZM-23-6h9v1h-9zm45-4h5v1h-5z"/>
+      <path fill="var(--stone)" opacity=".55" d="M-33-20h5v1h-5zm11-10h4v1h-4zm-19 17h7v1h-7z"/>
+      <path fill="var(--ice)" d="M2-55H6L19-40H13V-42H8V-45H-3Z"/>
+      <path fill="var(--snow)" d="M2-55H6L10-44H6V-46H0V-43H-5V-41H-13Z"/>
       <path fill="var(--stone)" d="M-49-5H-31V-7H-21V-4H-5V-3H13V0H-52Z"/>
     </g>
-    <g id="column">
-      <path fill="var(--shade)" d="M-4-28H4V-25H3V-5H4V-3H-4V-5H-3V-25H-4Z"/>
-      <path fill="var(--stone)" d="M-3-24H1V-5H-3ZM-4-27H2V-25H-4Z"/>
-      <path fill="var(--snow)" d="M-3-24H-2V-5H-3ZM-4-5H1V-4H-4Z"/>
+    <!-- Eight columns catch the morning light. The capitals shade the tops of the shafts. -->
+    <g id="doric-column">
+      <path fill="var(--shade)" d="M-3-29H3V-27H2V-6H-2V-27H-3Z"/>
+      <path fill="var(--stone)" d="M-3-29H2V-28H1V-27H-2V-28H-3ZM-2-25H1V-6H-2Z"/>
+      <path fill="var(--snow)" d="M-2-25H-1V-6H-2ZM-3-29H-1V-28H-3Z"/>
+    </g>
+    <!-- Just one more column is visible beyond the left edge of the facade. -->
+    <g id="temple-side">
+      <path fill="var(--ink)" d="M-36-31H-29V-5L-36-7Z"/>
+      <path fill="var(--granite)" d="M-37-30H-32V-28H-33V-6H-36V-28H-37Z"/>
+      <path fill="var(--shade)" d="M-37-30H-33V-29H-37ZM-36-26H-34V-7H-36Z"/>
+      <path fill="var(--stone)" d="M-36-26H-35V-7H-36Z"/>
+      <path fill="var(--granite)" d="M-37-7L-30-6V-1H-39V-3H-38V-5H-37Z"/>
+      <path fill="var(--ice)" d="M-37-7H-30V-6H-37ZM-39-3H-32V-2H-39Z"/>
+      <path fill="var(--shade)" d="M-38-5L-32-4V-3L-38-4Z"/>
+      <path fill="var(--granite)" d="M-38-37L-6-49L1-48V-29H-33L-38-30Z"/>
+      <path fill="var(--shade)" d="M-38-35L-32-34V-31L-38-32Z"/>
+      <path fill="var(--ice)" d="M-39-37L-6-49L1-48L-32-34L-39-35Z"/>
+      <path fill="var(--snow)" d="M-20-44L-6-49L2-48V-47H-8V-46H-13V-45H-17V-44Z"/>
+    </g>
+    <g id="portico">
+      <path fill="var(--ink)" d="M-30-30H30V-6H-30Z"/>
+      <path fill="var(--slate)" d="M-25-24H-5V-6H-25ZM5-24H24V-6H5Z"/>
+      <use href="#doric-column" x="-28"/><use href="#doric-column" x="-20"/>
+      <use href="#doric-column" x="-12"/><use href="#doric-column" x="-4"/>
+      <use href="#doric-column" x="4"/><use href="#doric-column" x="12"/>
+      <use href="#doric-column" x="20"/><use href="#doric-column" x="28"/>
+      <path fill="var(--shade)" d="M-31-6H31V-4H32V-2H33V0H-33V-2H-32V-4H-31Z"/>
+      <path fill="var(--stone)" d="M-31-6H31V-5H-31ZM-32-4H32V-3H-32ZM-33-2H33V-1H-33Z"/>
+      <path fill="var(--snow)" d="M-32-7H-26V-6H-17V-5H-32ZM-33-4H-25V-3H-33ZM20-6H26V-7H32V-5H20Z"/>
+    </g>
+    <g id="pediment">
+      <path fill="var(--shade)" d="M-32-34L0-47L32-34V-29H-32Z"/>
+      <path fill="var(--stone)" d="M-32-34L0-47L32-34V-30H-32Z"/>
+      <path fill="var(--granite)" d="M-23-35L0-44L23-35Z"/>
+      <path fill="var(--shade)" d="M-18-35L0-42L18-35Z"/>
+      <path fill="var(--stone)" d="M-14-35V-36H-8V-38H-6V-36H-3V-38H-1V-40H1V-38H3V-36H6V-38H8V-36H14V-35Z"/>
+      <path fill="var(--shade)" d="M-29-33h2v3h-2zm8 0h2v3h-2zm8 0h2v3h-2zm8 0h2v3h-2zm8 0h2v3h-2zm8 0h2v3h-2zm8 0h2v3h-2zm8 0h2v3h-2z"/>
+      <path fill="var(--snow)" d="M-33-34V-36L-2-48H2L33-36V-34L0-46ZM-33-35H-14V-34H17V-35H33V-33H-33Z"/>
     </g>
     <g id="temple">
-      <path fill="var(--slate)" d="M-31-31H32V-2H-31Z"/>
-      <path fill="var(--ink)" d="M-21-30H-17V-4H-21ZM-8-30H-4V-4H-8ZM5-30H9V-4H5ZM18-30H22V-4H18Z"/>
-      <use href="#column" x="-27"/><use href="#column" x="-16"/>
-      <use href="#column" x="-5"/><use href="#column" x="6"/>
-      <use href="#column" x="17"/><use href="#column" x="28"/>
-      <path fill="var(--shade)" d="M-35-28V-33L0-46L35-33V-28ZM-35 0V-2H-33V-4H33V-2H35V0Z"/>
-      <path fill="var(--stone)" d="M-35-30V-34L0-47L33-34V-30ZM-33-4H25V-3H-33Z"/>
-      <path fill="var(--shade)" d="M-25-34L0-43L25-34Z"/>
-      <path fill="var(--slate)" d="M-17-34L0-40L17-34Z"/>
-      <path fill="var(--snow)" d="M-36-34V-36L-2-48H2L36-36V-34L0-45ZM-36-33H36V-32H-36Z"/>
+      <use href="#temple-side"/>
+      <use href="#portico"/>
+      <use href="#pediment"/>
       <g opacity="var(--lights)">
-        <use href="#lights" x="-30" y="-31"/><use href="#lights" x="-10" y="-31"/><use href="#lights" x="10" y="-31"/>
+        <use href="#lights" x="-30" y="-32"/>
+        <use href="#lights" x="-10" y="-32"/>
+        <use href="#lights" x="10" y="-32"/>
       </g>
     </g>
     <g id="arch">
-      <path fill="var(--slate)" d="M-11-23H11V0H6V-12H5V-14H3V-15H-3V-14H-5V-12H-7V0H-11Z"/>
+      <path fill="var(--slate)" d="M-11-23H11V0H5V-12H4V-14H2V-15H-3V-14H-5V-12H-8V0H-11Z"/>
       <path fill="var(--shade)" d="M-11-24H11V0H8V-12H7V-15H5V-17H2V-18H-2V-17H-5V-15H-7V-12H-8V0H-11Z"/>
       <path fill="var(--stone)" d="M-11-24H11V-21H-11ZM-11-20H11V-17H7V-18H4V-19H-4V-18H-7V-16H-9V0H-11Z"/>
       <path fill="var(--snow)" d="M-11-25H11V-23H-11Z"/>
     </g>
-    <g id="aqueduct">
+    <g id="aqueduct" transform="skewY(-1.3)">
+      <path fill="var(--granite)" d="M-48-25H-43V0L-48-1Z"/>
+      <path fill="var(--ice)" d="M-49-26L-43-25V-23L-49-24Z"/>
       <use href="#arch" x="-33"/><use href="#arch" x="-11"/>
       <use href="#arch" x="11"/><use href="#arch" x="33"/>
     </g>
     <g id="ancient">
       <use href="#pyramid" transform="translate(92 -3) scale(.72)"/>
       <use href="#pyramid" x="54" y="-1"/>
-      <use href="#fir" x="109" y="-1"/>
-      <use href="#temple" x="152" y="-2"/>
-      <use href="#aqueduct" x="237" y="-1"/>
-      <use href="#fir" transform="translate(190 -1) scale(.76)"/>
-      <use href="#fir" transform="translate(113) scale(.6)"/>
-      <use href="#fir" x="281"/>
+      <use href="#west-fir" x="109" y="-1"/>
+      <use href="#temple" x="155" y="-2"/>
+      <use href="#aqueduct" x="239" y="-1"/>
+      <use href="#west-fir" transform="translate(190 -1) scale(.76)"/>
+      <use href="#west-fir" transform="translate(113) scale(.6)"/>
+      <use href="#west-fir" x="281"/>
     </g>
 
     <!-- The keep and its two turrets share the same slate roofs. -->
-    <g id="pennant">
-      <path fill="var(--ink)" d="M0 0V-15H1V0Z"/>
-      <path fill="var(--copper)" d="M1-14H9V-13H15V-14H18V-10H14V-9H7V-10H1Z"/>
-      <path fill="var(--brick)" d="M7-13H9V-9H7ZM14-11H18V-10H14Z"/>
-      <path fill="var(--sand)" d="M0-16H2V-14H0ZM1-14H4V-10H1Z"/>
-    </g>
     <g id="tower">
-      <path fill="var(--shade)" d="M-8-29H8V0H-8Z"/>
-      <path fill="var(--stone)" d="M-8-27H3V0H-8Z"/>
-      <path fill="var(--ink)" d="M-10-27V-30H-8L-1-45H1L8-30H10V-27Z"/>
+      <path fill="var(--shade)" d="M-8-29H8V-1L4 0H-8Z"/>
+      <path fill="var(--stone)" d="M-8-27H4V0H-8Z"/>
+      <path fill="var(--ink)" d="M-10-27V-30H-8L-1-45H1L8-30H10V-28L5-27Z"/>
       <path fill="var(--slate)" d="M-10-30L-1-45H1L10-30Z"/>
       <path fill="var(--roof)" d="M-10-30L-1-45H1L2-30Z"/>
-      <path fill="var(--ice)" d="M-10-31H9V-29H-10Z"/>
+      <path fill="var(--ice)" d="M-10-31H5L10-32V-30L5-29H-10Z"/>
       <path fill="var(--snow)" d="M-11-32H-1V-31H5V-30H-11ZM-5-38L-1-46H1V-43H-1V-40H-2V-38Z"/>
-      <path fill="var(--window)" d="M-5-21H-4V-22H-3V-21H-2V-16H-5ZM4-21H6V-17H4Z"/>
-      <path fill="var(--shade)" d="M-8-26H3V-25H-8ZM-7-13H-3V-12H-7ZM-5-10H-1V-9H-5Z"/>
+      <path fill="var(--window)" d="M-4-21H-3V-22H-2V-21H-1V-16H-4ZM5-21H7V-17H5Z"/>
+      <path fill="var(--shade)" d="M-8-26H4V-25H-8ZM-7-13H-3V-12H-7ZM-5-10H-1V-9H-5Z"/>
     </g>
     <g id="castle">
       <use href="#tower" transform="translate(0 -4) scale(1.45 .88)"/>
-      <use href="#pennant" y="-43"/>
       <path fill="var(--shade)" d="M-31-21H31V0H-31Z"/>
       <path fill="var(--stone)" d="M-31-20H23V-4H-31Z"/>
       <path fill="var(--slate)" d="M-31-17H31V-15H-31ZM-6 0V-10H-4V-12H-2V-13H2V-12H4V-10H6V0Z"/>
       <path fill="var(--ink)" d="M-4 0V-9H-2V-11H2V-10H4V0Z"/>
       <path fill="var(--window)" d="M-19-12H-17V-8H-19ZM-13-12H-11V-8H-13ZM11-12H13V-8H11ZM17-12H19V-8H17Z"/>
       <path fill="var(--snow)" d="M-30-22h6v2h3v-2h6v2h3v-2h6v2h3v-2h6v2h3v-2h6v2h3v-2h6v2h3v-2h6v4h-60Z"/>
-      <use href="#tower" transform="translate(-31) scale(.92 .83)"/>
+      <use href="#tower" transform="translate(-31) scale(-.92 .83)"/>
       <use href="#tower" transform="translate(31) scale(.92 .83)"/>
       <g opacity="var(--lights)">
         <use href="#lights" transform="translate(-30 -19) scale(1.5 1)"/>
         <use href="#lights" transform="translate(0 -19) scale(1.5 1)"/>
       </g>
-      <use href="#home" transform="translate(-45) scale(.72)"/>
+      <use href="#home" transform="translate(-45) scale(-.72 .72)"/>
       <use href="#home" transform="translate(48) scale(.86)"/>
-      <use href="#fir" transform="translate(-59) scale(.87)"/>
-      <use href="#fir" x="62"/>
+      <use href="#west-fir" transform="translate(-59) scale(.87)"/>
+      <use href="#east-fir" x="62"/>
     </g>
 
-    <!-- The terracotta dome and the bell tower. -->
+    <!-- East bank. The cathedral steps back on the right, away from the square. -->
     <g id="dome">
-      <path fill="var(--shade)" d="M-14 0V-31H18V0Z"/>
-      <path fill="var(--stone)" d="M-14-30H9V0H-14Z"/>
-      <path fill="var(--shade)" d="M-14-28H9V-26H-14ZM-14-15H10V-12H-14ZM-6-26H-4V-15H-6Z"/>
-      <path fill="var(--ink)" d="M-3 0V-7H-2V-9H4V-7H5V0Z"/>
-      <path fill="var(--window)" d="M-11-22H-8V-19H-11ZM0-23H4V-19H0ZM12-22H15V-19H12Z"/>
+      <path fill="var(--shade)" d="M-14 0V-31L18-32V-1L12 0Z"/>
+      <path fill="var(--stone)" d="M-14-30H12V0H-14Z"/>
+      <path fill="var(--shade)" d="M-14-29H12V-27H-14ZM-14-15H12V-12H-14ZM-6-27H-5V-15H-6ZM3-27H4V-15H3Z"/>
+      <path fill="var(--granite)" d="M12-29L18-31V-29L12-27ZM12-15L18-17V-14L12-12Z"/>
+      <path fill="var(--ink)" d="M-5 0V-8H-4V-10H2V-8H3V0Z"/>
+      <path fill="var(--window)" d="M-11-23H-8V-19H-11ZM-3-23H1V-19H-3ZM6-23H9V-19H6ZM14-24H16V-20H14Z"/>
       <path fill="var(--brick)" d="M-17-30V-36H-15V-41H-12V-46H-8V-50H-4V-53H8V-50H12V-46H16V-41H19V-36H21V-30Z"/>
       <path fill="var(--copper)" d="M-17-32V-36L-12-45L-4-53H5L11-45L14-36V-32Z"/>
       <path fill="var(--sand)" d="M-16-33L-14-40L-5-51H0L-7-42L-10-33Z"/>
-      <path fill="var(--stone)" d="M-2-52V-58H0V-60H1V-64H3V-60H4V-58H6V-52ZM1-51H3V-32H1ZM5-52H7L14-43L17-32H15L12-42ZM-4-52H-2L-9-41L-11-32H-13L-11-42Z"/>
-      <path fill="var(--snow)" d="M-18-33H22V-30H-18ZM-4-54H7V-52H-4ZM-2-60H5V-58H-2ZM-14-16H18V-14H-14Z"/>
+      <path fill="var(--stone)" d="M-2-52V-58H0V-60H1V-64H3V-60H4V-58H6V-52ZM0-51H2L0-42V-32H-2V-42ZM5-52H7L12-43L14-32H12L10-42ZM-4-52H-2L-9-41L-11-32H-13L-11-42Z"/>
+      <path fill="var(--ice)" d="M12-33L22-35V-32L12-30ZM12-16L18-18V-16L12-14Z"/>
+      <path fill="var(--snow)" d="M-18-33H12V-30H-18ZM-4-54H7V-52H-4ZM-2-60H5V-58H-2ZM-14-16H12V-14H-14Z"/>
       <path fill="var(--shade)" d="M-34 0V-41H-22V0Z"/>
       <path fill="var(--stone)" d="M-34 0V-41H-26V0Z"/>
-      <path fill="var(--window)" d="M-32-36H-30V-31H-32ZM-29-36H-27V-31H-29ZM-31-25H-28V-21H-31Z"/>
-      <path fill="var(--snow)" d="M-36-42H-20V-39H-36ZM-35-30H-21V-28H-35Z"/>
+      <path fill="var(--window)" d="M-33-36H-31V-31H-33ZM-29-36H-27V-31H-29ZM-25-37H-24V-32H-25ZM-31-25H-28V-21H-31Z"/>
+      <path fill="var(--ice)" d="M-26-42L-20-43V-40L-26-39ZM-26-30L-21-31V-29L-26-28Z"/>
+      <path fill="var(--snow)" d="M-36-42H-26V-39H-36ZM-35-30H-26V-28H-35Z"/>
       <path fill="var(--stone)" d="M-36-1V-12H-6V-1Z"/>
+      <path fill="var(--shade)" d="M-10-12H-6V-1H-10Z"/>
       <path fill="var(--slate)" d="M-33-9H-30V0H-33ZM-26-9H-23V0H-26ZM-19-9H-16V0H-19ZM-12-9H-9V0H-12Z"/>
-      <path fill="var(--copper)" d="M-39-12L-34-18H-9L-4-12Z"/>
-      <path fill="var(--snow)" d="M-35-19H-9V-17H-35ZM-38-13H-20V-12H-38Z"/>
+      <path fill="var(--brick)" d="M-14-18H-9L-4-13L-9-12H-14Z"/>
+      <path fill="var(--copper)" d="M-39-12L-34-18H-14L-9-12Z"/>
+      <path fill="var(--snow)" d="M-35-19H-9V-17H-35ZM-38-13H-16V-12H-38Z"/>
     </g>
 
     <!-- A pair of tapered iron legs, cross braces and lamps. -->
@@ -249,7 +286,12 @@
       <path fill="var(--ice)" d="M11-10H15V-8H11ZM15-4H19V-2H15Z"/>
     </g>
     <g id="eiffel">
+      <!-- The rear feet are inset from the quay, just visible beyond the front pair. -->
+      <path fill="var(--slate)" d="M-20-2L-11-14H-7L-14-2ZM2-72H4L7-48L13-31L20-16L29-3V-2H22L13-15L8-30L4-47Z"/>
+      <path fill="var(--ink)" d="M8-37L11-36V-34L8-35ZM12-24L16-25V-23L12-22ZM19-10L23-11V-9L19-8ZM21-6L26-7V-5L21-4Z"/>
       <use href="#leg"/><use href="#leg" transform="scale(-1 1)"/>
+      <path fill="var(--ink)" d="M11-34L14-35V-30L11-29ZM17-18L22-19V-14L17-13ZM15-3L29-5V-2L15 0Z"/>
+      <path fill="var(--ice)" d="M11-34L14-35V-33L11-32ZM17-18L22-19V-17L17-16Z"/>
       <path fill="var(--slate)" d="M-1-86H1V-78H3V-74H4V-71H-4V-74H-3V-78H-1ZM-11-33H11V-29H-11ZM-17-17H17V-13H-17ZM-10-13H10V-8H8V-10H5V-11H-5V-10H-8V-8H-10Z"/>
       <path fill="var(--snow)" d="M-4-75H4V-74H-4ZM-11-34H11V-32H-11ZM-17-18H17V-16H-17Z"/>
       <path fill="var(--ink)" d="M-4-72H4V-71H-4ZM-11-30H11V-29H-11ZM-17-14H17V-13H-17Z"/>
@@ -265,27 +307,32 @@
       <path fill="var(--window)" d="M0 0h2v4H0zm5 0h2v4H5zm5 0h2v4h-2zm0 7h2v4h-2zM0 7h2v4H0Zm0 7h2v4H0zm5-7h2v4H5zm0 7h2v4H5z"/>
     </g>
     <g id="skyline">
+      <!-- Narrow right walls and deep window recesses on the stepped towers. -->
       <path fill="var(--slate)" d="M-46 0V-23H-40V-37H-23V-46H-18V-55H-12V-61H-6V-67H-3V-77H-1V-67H3V-61H9V-55H14V-22H18V-44H21V-49H38V-28H44V0Z"/>
-      <path fill="var(--roof)" d="M-40-37H-29V0H-40ZM-18-55H5V0H-18ZM-12-61H1V-55H-12ZM19-44H30V0H19Z"/>
+      <path fill="var(--roof)" d="M-40-37H-28V0H-40ZM-18-55H7V0H-18ZM-12-61H2V-55H-12ZM-6-67H0V-61H-6ZM19-44H33V0H19ZM21-49H33V-44H21Z"/>
+      <path fill="var(--ink)" d="M-28-36L-23-37V-35L-28-34ZM2-61L9-62V-59L2-58ZM7-55L14-56V-53L7-52ZM33-49L38-50V-47L33-46Z"/>
       <path fill="var(--ice)" d="M-39-34H-37V-10H-39ZM-33-34H-31V-10H-33ZM-17-52H-15V-18H-17ZM-11-58H-9V-24H-11ZM-5-58H-3V-18H-5ZM1-52H3V-18H1Z"/>
-      <path fill="var(--snow)" d="M-41-38H-23V-36H-41ZM-19-56H-12V-54H-19ZM-13-62H10V-60H-13ZM8-56H15V-54H8ZM20-50H39V-48H20Z"/>
+      <path fill="var(--frost)" d="M8-52H9V-22H8ZM-27-34H-26V-18H-27ZM35-45H36V-28H35Z"/>
+      <path fill="var(--ice)" d="M-28-38L-23-39V-37L-28-36ZM2-62L10-64V-62L2-60ZM7-56L15-58V-56L7-54ZM33-50L39-51V-49L33-48Z"/>
+      <path fill="var(--snow)" d="M-41-38H-28V-36H-41ZM-19-56H-12V-54H-19ZM-13-62H2V-60H-13ZM2-56H7V-54H2ZM20-50H33V-48H20Z"/>
       <use href="#windows" x="21" y="-42"/>
       <use href="#windows" x="21" y="-21"/>
-      <path fill="var(--window)" d="M7-49H9V-39H7ZM7-34H9V-24H7ZM-32-31H-30V-26H-32ZM-14-47H-12V-32H-14ZM-8-50H-6V-43H-8ZM-2-42H0V-26H-2Z"/>
+      <path fill="var(--window)" d="M10-49H12V-39H10ZM10-34H12V-24H10ZM-36-31H-34V-26H-36ZM-14-47H-12V-32H-14ZM-8-50H-6V-43H-8ZM-2-42H0V-26H-2Z"/>
       <path fill="var(--stone)" d="M-47 0V-17H-24V0ZM-21 0V-21H10V0ZM32 0V-26H47V0Z"/>
-      <path fill="var(--shade)" d="M-31-17H-24V0H-31ZM2-21H10V0H2ZM42-26H47V0H42Z"/>
-      <path fill="var(--snow)" d="M-48-18H-24V-16H-48ZM-22-22H11V-20H-22ZM31-27H48V-25H31Z"/>
+      <path fill="var(--shade)" d="M-31-17H-24V0H-31ZM3-21H10V0H3ZM42-26H47V0H42Z"/>
+      <path fill="var(--ice)" d="M-31-18L-24-20V-18L-31-16ZM3-22L11-24V-22L3-20ZM42-27L48-28V-26L42-25Z"/>
+      <path fill="var(--snow)" d="M-48-18H-31V-16H-48ZM-22-22H3V-20H-22ZM31-27H42V-25H31Z"/>
       <path fill="var(--slate)" d="M-18 0V-17H-1V0ZM-29-14H-26V-5H-29Z"/>
       <path fill="var(--window)" d="M-44-13H-40V-7H-44ZM-38-13H-34V-7H-38ZM-15-14H-12V-6H-15ZM-9-14H-6V-6H-9ZM35-21H39V-16H35ZM35-12H39V-7H35Z"/>
     </g>
     <g id="modern">
       <use href="#dome" x="49"/>
       <use href="#home" x="81"/>
-      <use href="#fir" x="95"/>
+      <use href="#east-fir" x="95"/>
       <use href="#eiffel" x="135"/>
-      <use href="#fir" transform="translate(166) scale(.8)"/>
+      <use href="#east-fir" transform="translate(166) scale(.8)"/>
       <use href="#skyline" x="223"/>
-      <use href="#fir" x="269"/>
+      <use href="#east-fir" x="269"/>
     </g>
 
     <!-- Quay, reflections and the snow-covered headlands framing the bay. -->
@@ -307,20 +354,20 @@
     </g>
     <g id="west">
       <use href="#bank"/>
-      <use href="#fir" transform="translate(3 7) scale(1.5)"/>
-      <use href="#fir" x="23" y="4"/>
-      <use href="#fir" transform="translate(40 1) scale(.62)"/>
-      <use href="#fir" transform="translate(11 44) scale(1.15)"/>
-      <use href="#fir" transform="translate(30 49) scale(.85)"/>
-      <use href="#fir" transform="translate(55 53) scale(.55)"/>
+      <use href="#west-fir" transform="translate(3 7) scale(1.5)"/>
+      <use href="#west-fir" x="23" y="4"/>
+      <use href="#west-fir" transform="translate(40 1) scale(.62)"/>
+      <use href="#west-fir" transform="translate(11 44) scale(1.15)"/>
+      <use href="#west-fir" transform="translate(30 49) scale(.85)"/>
+      <use href="#west-fir" transform="translate(55 53) scale(.55)"/>
     </g>
     <g id="east">
-      <use href="#bank"/>
-      <use href="#fir" transform="translate(13 7) scale(1.26)"/>
-      <use href="#fir" transform="translate(33 2) scale(.8)"/>
-      <use href="#fir" transform="translate(0 40) scale(.93)"/>
-      <use href="#fir" transform="translate(25 47) scale(1.23)"/>
-      <use href="#fir" transform="translate(41 50) scale(.75)"/>
+      <use href="#bank" transform="scale(-1 1)"/>
+      <use href="#east-fir" transform="translate(-13 7) scale(1.26)"/>
+      <use href="#east-fir" transform="translate(-33 2) scale(.8)"/>
+      <use href="#east-fir" transform="translate(0 40) scale(.93)"/>
+      <use href="#east-fir" transform="translate(-25 47) scale(1.23)"/>
+      <use href="#east-fir" transform="translate(-41 50) scale(.75)"/>
     </g>
 
     <g id="bay">
@@ -329,13 +376,13 @@
       <use href="#clouds" transform="translate(720) scale(-1 .87)"/>
       <use href="#distance"/>
       <use href="#ancient"/>
-      <use href="#home" x="292"/>
+      <use href="#home" transform="translate(292) scale(-1 1)"/>
       <use href="#castle" x="360"/>
       <use href="#home" transform="translate(438) scale(.79)"/>
       <use href="#modern" x="436"/>
       <use href="#quay"/>
       <use href="#west"/>
-      <use href="#east" transform="translate(720) scale(-1 1)"/>
+      <use href="#east" x="720"/>
     </g>
     <g id="wide">
       <use href="#light" x="115" y="-95"/>
@@ -343,15 +390,17 @@
       <use href="#clouds" transform="translate(960) scale(-1 .9)"/>
       <use href="#distance" transform="scale(1.3333 1)"/>
       <use href="#ancient"/>
-      <use href="#streets" x="285"/>
-      <use href="#castle" x="393"/>
-      <use href="#aqueduct" transform="translate(507) scale(1 .8)"/>
-      <use href="#streets" x="559"/>
+      <use href="#streets" transform="translate(343) scale(-1 1)"/>
+      <use href="#home" transform="translate(361) scale(-1.14 1.14)"/>
+      <use href="#west-fir" transform="translate(383) scale(.8)"/>
+      <use href="#home" transform="translate(400) scale(-.86 .86)"/>
+      <use href="#castle" x="480"/>
+      <use href="#aqueduct" transform="translate(577) scale(-.78 .81)"/>
       <use href="#modern" x="604"/>
       <use href="#streets" x="890"/>
       <use href="#quay" transform="scale(1.3333 1)"/>
       <use href="#west"/>
-      <use href="#east" transform="translate(960) scale(-1 1)"/>
+      <use href="#east" x="960"/>
     </g>
     <!-- On phones, bring the landmarks closer together without stretching them. -->
     <g id="portrait">
@@ -361,16 +410,16 @@
       <use href="#distance" transform="scale(.6667 1)"/>
       <use href="#pyramid" transform="translate(66 -2) scale(.57)"/>
       <use href="#pyramid" transform="translate(37) scale(.93)"/>
-      <use href="#temple" transform="translate(112 -1) scale(.88)"/>
+      <use href="#temple" transform="translate(115 -1) scale(.88)"/>
       <use href="#aqueduct" transform="translate(177) scale(.71)"/>
-      <use href="#castle" transform="translate(245) scale(.75)"/>
+      <use href="#castle" transform="translate(240) scale(.75)"/>
       <use href="#dome" transform="translate(320) scale(.88)"/>
-      <use href="#fir" transform="translate(343) scale(.8)"/>
+      <use href="#east-fir" transform="translate(343) scale(.8)"/>
       <use href="#eiffel" transform="translate(372) scale(.96)"/>
       <use href="#skyline" transform="translate(433) scale(.85)"/>
       <use href="#quay" transform="scale(.6667 1)"/>
       <use href="#west" transform="scale(.72 1)"/>
-      <use href="#east" transform="translate(480) scale(-.72 1)"/>
+      <use href="#east" transform="translate(480) scale(.72 1)"/>
     </g>
   </defs>
   <use href="#bay" y="144"/>
