@@ -51,7 +51,7 @@ const profiles: Profile[] = [
     facts: [
       "Commanded Roman armies in Gaul.",
       "His calendar gave Rome a regular leap year.",
-      "He raised his own ransom when pirates captured him.",
+      "To fix Rome’s calendar, he made one year 445 days long.",
     ],
   },
   {
@@ -75,7 +75,7 @@ const profiles: Profile[] = [
     facts: [
       "Helped lift the siege of Orléans.",
       "Her victories helped Charles VII take the crown.",
-      "She prized her banner 40 times more than her sword.",
+      "She believed God sent her visions calling her to save France.",
     ],
   },
   {
@@ -83,7 +83,7 @@ const profiles: Profile[] = [
     facts: [
       "Painted the Mona Lisa.",
       "He showed how soft shadows could shape a smile.",
-      "He sketched a parachute shaped like a pyramid.",
+      "Look at Mona Lisa’s eyes and her smile is easier to see.",
     ],
   },
   {
@@ -91,7 +91,7 @@ const profiles: Profile[] = [
     facts: [
       "Ruled England and married six times.",
       "He broke the English Church away from Rome.",
-      "One of his helmets has horns and a pair of glasses.",
+      "His six wives shared just three first names.",
     ],
   },
   {
@@ -99,7 +99,7 @@ const profiles: Profile[] = [
     facts: [
       "Ruled England during the Spanish Armada.",
       "Her navy helped fend off a Spanish invasion.",
-      "She called a French suitor her “frog”.",
+      "Her navy scattered the Armada with eight burning ships.",
     ],
   },
   {
@@ -107,7 +107,7 @@ const profiles: Profile[] = [
     facts: [
       "Wrote plays and acted on stage.",
       "We still use phrases from his plays.",
-      "He left his wife his second-best bed in his will.",
+      "A stage cannon set the Globe on fire during Henry VIII.",
     ],
   },
   {
@@ -115,7 +115,7 @@ const profiles: Profile[] = [
     facts: [
       "Crowned himself emperor of France.",
       "His civil code shaped laws across the world.",
-      "At 26, he wrote a love story about a soldier.",
+      "His coronation cloak was covered in golden bees.",
     ],
   },
   {
@@ -123,7 +123,7 @@ const profiles: Profile[] = [
     facts: [
       "Led the US during the Civil War.",
       "He declared enslaved people in rebel areas free.",
-      "He kept important papers inside his top hat.",
+      "His Gettysburg Address lasted about two minutes.",
     ],
   },
   {
@@ -131,7 +131,7 @@ const profiles: Profile[] = [
     facts: [
       "Wrote an algorithm for a mechanical computer.",
       "She saw that computers could make music.",
-      "At 12, she studied birds to design her own wings.",
+      "She wrote a program for a machine that was never finished.",
     ],
   },
   {
@@ -139,7 +139,7 @@ const profiles: Profile[] = [
     facts: [
       "Nursed soldiers in the Crimean War.",
       "Her school helped make nursing a profession.",
-      "She carried a pet owl called Athena in her pocket.",
+      "Her charts showed disease killed more troops than wounds.",
     ],
   },
   {
@@ -147,7 +147,7 @@ const profiles: Profile[] = [
     facts: [
       "Studied how microbes spoil drinks.",
       "His heating method made milk safer to drink.",
-      "He had to be fetched from his lab for his wedding.",
+      "Napoleon III asked him to find out why wine went sour.",
     ],
   },
   {
@@ -155,7 +155,7 @@ const profiles: Profile[] = [
     facts: [
       "Designed a motor that ran on alternating current.",
       "His work helped harness Niagara Falls for power.",
-      "He nursed injured pigeons in his hotel room.",
+      "He sketched his motor in the sand with a stick.",
     ],
   },
   {
@@ -163,7 +163,7 @@ const profiles: Profile[] = [
     facts: [
       "Built the Model T at Ford Motor Company.",
       "His assembly line made cars more affordable.",
-      "He took an axe to a wall to get his first car out.",
+      "His Model T had three pedals but no accelerator pedal.",
     ],
   },
   {
@@ -179,7 +179,7 @@ const profiles: Profile[] = [
     facts: [
       "Led India’s nonviolent independence movement.",
       "His methods inspired Martin Luther King Jr.",
-      "In London he paid £3 to learn to dance.",
+      "He broke British law by picking up a lump of salt.",
     ],
   },
   {
@@ -187,7 +187,7 @@ const profiles: Profile[] = [
     facts: [
       "Led Britain during the Second World War.",
       "His speeches rallied resistance to Nazi Germany.",
-      "He built his daughter a tiny brick cottage to play in.",
+      "He had speeches typed like poems to mark where to pause.",
     ],
   },
   {
@@ -195,7 +195,7 @@ const profiles: Profile[] = [
     facts: [
       "Developed the theory of relativity.",
       "GPS uses his work to keep its clocks in sync.",
-      "He turned down the chance to be Israel’s president.",
+      "His theory explains why your head ages faster than your feet.",
     ],
   },
   {
@@ -203,7 +203,7 @@ const profiles: Profile[] = [
     facts: [
       "Ruled Nazi Germany as a dictator.",
       "His regime carried out the Holocaust.",
-      "Vienna’s art academy rejected him twice.",
+      "The man who beat him at the polls later made him chancellor.",
     ],
   },
   {

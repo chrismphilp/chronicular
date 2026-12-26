@@ -9,7 +9,7 @@
       "facts": [
         "Helped lift the siege of Orléans.",
         "Her victories helped Charles VII take the crown.",
-        "She prized her banner 40 times more than her sword."
+        "She believed God sent her visions calling her to save France."
       ],
       "sprites": {
         "seated": "/art/figures/joan-seated.png",
@@ -23,7 +23,7 @@
       "facts": [
         "Ruled England and married six times.",
         "He broke the English Church away from Rome.",
-        "One of his helmets has horns and a pair of glasses."
+        "His six wives shared just three first names."
       ],
       "sprites": {
         "seated": "/art/figures/henry-seated.png",
@@ -37,7 +37,7 @@
       "facts": [
         "Painted the ceiling of the Sistine Chapel.",
         "His David stood for freedom in Florence.",
-        "Two other sculptors had worked on that marble."
+        "Asked to paint 12 apostles, he painted some 300 figures."
       ],
       "sprites": {
         "seated": "/art/figures/michelangelo-seated.png",
@@ -51,7 +51,7 @@
       "facts": [
         "Ruled England during the Spanish Armada.",
         "Her navy helped fend off a Spanish invasion.",
-        "She called a French suitor her “frog”."
+        "Her navy scattered the Armada with eight burning ships."
       ],
       "sprites": {
         "seated": "/art/figures/elizabeth-seated.png",
@@ -65,7 +65,7 @@
       "facts": [
         "Painted the Mona Lisa.",
         "He showed how soft shadows could shape a smile.",
-        "He sketched a parachute shaped like a pyramid."
+        "Look at Mona Lisa’s eyes and her smile is easier to see."
       ],
       "sprites": {
         "seated": "/art/figures/leonardo-seated.png",
@@ -79,7 +79,7 @@
       "facts": [
         "Ruled the Ottoman Empire for 46 years.",
         "His reforms earned him the title “Lawgiver”.",
-        "He wrote poems under the name Muhibbi."
+        "His royal signature called him “ever victorious”."
       ],
       "sprites": {
         "seated": "/art/figures/suleiman-seated.png",
@@ -93,7 +93,7 @@
       "facts": [
         "Sailed west from Spain in search of Asia.",
         "His voyages led to Spanish colonies in the Caribbean.",
-        "He trained as a wool weaver with his father."
+        "He promised a silk jacket to whoever spotted land first."
       ],
       "sprites": {
         "seated": "/art/figures/columbus-seated.png",

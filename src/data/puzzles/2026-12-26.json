@@ -8,7 +8,7 @@
       "facts": [
         "Led Britain during the Second World War.",
         "His speeches rallied resistance to Nazi Germany.",
-        "He built his daughter a tiny brick cottage to play in."
+        "He had speeches typed like poems to mark where to pause."
       ],
       "sprites": {
         "seated": "/art/figures/churchill-seated.png",
@@ -22,7 +22,7 @@
       "facts": [
         "Wrote an algorithm for a mechanical computer.",
         "She saw that computers could make music.",
-        "At 12, she studied birds to design her own wings."
+        "She wrote a program for a machine that was never finished."
       ],
       "sprites": {
         "seated": "/art/figures/lovelace-seated.png",
@@ -36,7 +36,7 @@
       "facts": [
         "Built the Model T at Ford Motor Company.",
         "His assembly line made cars more affordable.",
-        "He took an axe to a wall to get his first car out."
+        "His Model T had three pedals but no accelerator pedal."
       ],
       "sprites": {
         "seated": "/art/figures/ford-seated.png",
@@ -50,7 +50,7 @@
       "facts": [
         "Ruled Nazi Germany as a dictator.",
         "His regime carried out the Holocaust.",
-        "Vienna’s art academy rejected him twice."
+        "The man who beat him at the polls later made him chancellor."
       ],
       "sprites": {
         "seated": "/art/figures/hitler-seated.png",
@@ -64,7 +64,7 @@
       "facts": [
         "Designed a motor that ran on alternating current.",
         "His work helped harness Niagara Falls for power.",
-        "He nursed injured pigeons in his hotel room."
+        "He sketched his motor in the sand with a stick."
       ],
       "sprites": {
         "seated": "/art/figures/tesla-seated.png",
@@ -78,7 +78,7 @@
       "facts": [
         "Developed the theory of relativity.",
         "GPS uses his work to keep its clocks in sync.",
-        "He turned down the chance to be Israel’s president."
+        "His theory explains why your head ages faster than your feet."
       ],
       "sprites": {
         "seated": "/art/figures/einstein-seated.png",
@@ -92,7 +92,7 @@
       "facts": [
         "Studied how microbes spoil drinks.",
         "His heating method made milk safer to drink.",
-        "He had to be fetched from his lab for his wedding."
+        "Napoleon III asked him to find out why wine went sour."
       ],
       "sprites": {
         "seated": "/art/figures/pasteur-seated.png",

@@ -6,7 +6,7 @@ A daily pixel art game built with Next.js, TypeScript and CSS modules. Put seven
 
 Use a mouse or touch to drag from the throne. Tap a plus sign to place the current figure directly, or use Tab and Enter. Press Escape or drop away from the timeline to cancel a drag.
 
-Take as long as you like to place the first person. From the second person on, you have 30 seconds per turn. The three clues beside the throne describe their work, their impact and something about their life. Wrong guesses rule out positions and leave the clock running. At zero the game places that person and starts the next turn. Both a wrong guess and a timeout cost 5 points. A perfect game takes seven guesses and scores 100 points.
+Take as long as you like to place the first person. From the second person on, you have 30 seconds per turn. The three clues beside the throne describe their work, their impact and a surprising detail about what made them famous. Wrong guesses rule out positions and leave the clock running. At zero the game places that person and starts the next turn. Both a wrong guess and a timeout cost 5 points. A perfect game takes seven guesses and scores 100 points.
 
 The first visit opens an [illustrated guide](docs/how-to-play.png). Players with a saved result skip it. The browser records the first visit in `chronicular:instructions:v1`.
 
@@ -46,7 +46,7 @@ The Worker uses the London date to select today's counts. It returns at most 21 
 | --- | --- |
 | `id`, `name` | Unique ID and display name |
 | `year` | Integer birth year, negative for BCE. Add `"approximate": true` for an estimate |
-| `facts` | Three strings in order of work, impact and trivia |
+| `facts` | Three strings in order of work, impact and a surprising detail related to their work |
 | `sprites.seated` | Path from the site root to the figure on the throne |
 | `sprites.standing` | Path for dragging and the timeline |
 
@@ -121,7 +121,7 @@ Automatic draws alternate between the 11 people born in the 1800s and the 12 fro
 
 The server builds the pools once and reads seven entries per draw. It sends those records with the page and renders the fixed title illustration. The browser loads at most 21 distinct sprite files per fresh page load, covering seven title poses and both poses for each person in the round. An open tab requests another draw only after the London date changes.
 
-To add a figure, add a `Person` enum member and corresponding catalogue entry. Write three short clues in the order of work, impact and trivia. Use a negative year for BCE, set `approximate` for estimates and avoid duplicate birth years. Add `{id}-seated.png` and `{id}-standing.png` to `public/art/figures/`. Publish roster changes at London midnight so that the same lineup is available when a player reopens a completed puzzle.
+To add a figure, add a `Person` enum member and corresponding catalogue entry. Write three short clues in the order of work, impact and a surprising detail related to their work. Use a negative year for BCE, set `approximate` for estimates and avoid duplicate birth years. Add `{id}-seated.png` and `{id}-standing.png` to `public/art/figures/`. Publish roster changes at London midnight so that the same lineup is available when a player reopens a completed puzzle.
 
 The [artwork notes](docs/artwork.md) describe the landscape layers and include the prompts for the character sheets. Historical references for approximate dates include [Cleopatra](https://www.worldhistory.org/Cleopatra_VII/), [Genghis Khan](https://artsandculture.google.com/story/mQUxDh8p8iesaw) and [Joan of Arc](https://forteressechinon.fr/en/discover-fortress/its-great-characters/joan-of-arc).
 
