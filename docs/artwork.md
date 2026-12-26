@@ -6,6 +6,12 @@ Use the original 16 figures as the style reference for every new cast. Match the
 
 The built-in image generator made the original standing sheet using the person beside the cabin in the supplied reference. The seated sheet uses the standing one as its source. Each original sheet has two rows of eight. Both served as references for [seven more figures](#nineteenth-century-figures) with standing poses in the top row and seated poses in the bottom row. The game ships individual low-resolution indexed PNG files in [public/art/figures/](../public/art/figures/) named `{id}-standing.png` and `{id}-seated.png`. The browser scales them with nearest-neighbour rendering.
 
+## Link previews
+
+The [wide](../public/share/chronicular.png) and [square](../public/share/chronicular-square.png) cards use the moonlit harbour and the landing page’s fixed cast to avoid revealing the daily puzzle. Keep the wordmark and tagline within the centre square of the wide card for apps that crop the first image.
+
+To refresh the cards after an art change, run `npm run build && npm run start`. With Playwright Chromium installed, run `node --experimental-transform-types scripts/renderSharePreviews.ts 3000` in a second terminal. Review both PNGs before committing them.
+
 ## Chronicle
 
 The landing page pairs the [Chronicle book](../src/art/book.svg) with [Arcade lettering](../public/art/chronicular.svg). The book borrows the leather, brass and deep shadows of the throne sprites. It serves as the home button during play and on the results screen. The [16 × 16 favicon](../src/app/icon.svg) keeps the red bookmark and the initial while simplifying the pages.
