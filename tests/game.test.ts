@@ -10,6 +10,7 @@ import {
   gameReducer,
   Hint,
   initialState,
+  remainingGaps,
   score,
   Screen,
   type GameAction,
@@ -92,14 +93,34 @@ test("misses give directional hints, count guesses and keep the same person", ()
   assert.equal(result.screen, Screen.Complete);
 });
 
-test("invalid gaps do not count and the score never goes negative", () => {
-  let game = start({ date: daily.date, lineup: figures.slice(0, 2) });
+test("misses narrow both ends without charging for ruled-out gaps, even after going home", () => {
+  const [a, b, c, d, e, f] = figures;
+  let game = start({ date: daily.date, lineup: [a, b, d, e, c, f] });
+  for (const gap of [0, 1, 2, 3]) game = place(game, gap);
+  const deadline = game.clock.deadline;
+  game = place(game, 1);
+  assert.deepEqual(remainingGaps(game), { first: 2, last: 4 });
+  game = reduce(reduce(game, { type: Action.Home }), { type: Action.Play });
+  game = place(game, 3);
+  assert.deepEqual(remainingGaps(game), { first: 2, last: 2 });
+  for (const gap of [0, 1, 3, 4]) assert.equal(place(game, gap), game);
+  assert.equal(game.clock.deadline, deadline);
+  game = place(game, 2);
+  assert.deepEqual(remainingGaps(game), { first: 0, last: 5 });
+  assert.equal(game.turns.at(-1)?.guesses, 3);
+  assert.equal(score(game), 90);
+});
+
+test("invalid gaps do not count and even 21 distinct mistakes cannot make the score negative", () => {
+  let game = start({ date: daily.date, lineup: figures.slice(0, 7) });
   assert.equal(place(game, 1), game);
   assert.equal(place(game, -1), game);
-  game = place(game, 0);
-  for (let i = 0; i < 22; i++) game = place(game, 0);
+  for (let position = 0; position < 7; position++) {
+    for (let gap = 0; gap <= position; gap++) game = place(game, gap);
+  }
+  assert.equal(game.guesses, 28);
   assert.equal(score(game), 0);
-  assert.equal(place(game, 1).screen, Screen.Complete);
+  assert.equal(game.screen, Screen.Complete);
 });
 
 test("home preserves an active game until London midnight resets every screen", async () => {

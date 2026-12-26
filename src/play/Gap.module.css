@@ -48,11 +48,15 @@
 }
 
 @media (hover: hover) {
-  .gap:hover .plus {
+  .gap:enabled:hover .plus {
     background: var(--gold);
     transform: scale(1.1);
   }
 }
+
+.gap:disabled { cursor: default; opacity: 1; }
+.gap:disabled[data-missed="false"] .plus { opacity: .45; }
+.gap:disabled[data-missed="false"] .plus::after { display: none; }
 
 .gap[data-missed="true"] .plus {
   color: #923922;

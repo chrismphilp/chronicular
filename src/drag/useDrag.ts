@@ -10,12 +10,20 @@ type Gesture = {
   frame: number;
 };
 
-export function useDrag(gaps: number, onPlace: (gap: number) => void) {
+export function useDrag(gaps: number, range: { first: number; last: number }, onPlace: (gap: number) => void) {
   const rail = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const [dragging, setDragging] = useState(false);
   const [highlight, setHighlight] = useState<number | null>(null);
+
+  function availableTarget(point: Point, area: DropArea) {
+    // Measure every gap first. A drop over a ruled-out spot must not snap
+    // to a still-active neighbour.
+    const index = targetAt(point, area);
+    if (index === null || index < range.first || index > range.last) return null;
+    return index;
+  }
 
   function cancel() {
     if (!gesture.current) return;
@@ -69,7 +77,7 @@ export function useDrag(gaps: number, onPlace: (gap: number) => void) {
         drag.dragging = true;
         setDragging(true);
       }
-      const target = targetAt({ x, y }, drag.area);
+      const target = availableTarget({ x, y }, drag.area);
       if (target === drag.target) return;
       drag.target = target;
       setHighlight(target);
@@ -79,13 +87,13 @@ export function useDrag(gaps: number, onPlace: (gap: number) => void) {
   function end(event: PointerEvent<HTMLButtonElement>) {
     const drag = gesture.current;
     if (!drag || drag.pointer !== event.pointerId) return;
-    const gap = targetAt({ x: event.clientX, y: event.clientY }, drag.area);
+    const gap = availableTarget({ x: event.clientX, y: event.clientY }, drag.area);
     cancel();
     if (gap !== null) onPlace(gap);
   }
 
   function focusTimeline() {
-    rail.current?.querySelector("button")?.focus();
+    rail.current?.querySelector<HTMLButtonElement>("button:enabled")?.focus();
   }
 
   return {

@@ -30,10 +30,14 @@ export enum Action {
 }
 
 export enum Hint {
-  Earlier = "Try earlier",
-  Later = "Try later",
+  Earlier = "Earlier than",
+  Later = "Later than",
   Timeout = "Time’s up",
 }
+
+type Miss =
+  | { hint: Hint.Timeout; gap?: never; range?: never }
+  | { hint: Hint.Earlier | Hint.Later; gap: number; range: { first: number; last: number } };
 
 export type GameAction =
   | { type: Action.Play | Action.Home | Action.Midnight }
@@ -51,7 +55,7 @@ export type GameState = {
   guesses: number;
   timeouts: number;
   clock: TurnClock;
-  miss?: { gap?: number; hint: Hint };
+  miss?: Miss;
 };
 
 export function initialState(puzzle: Puzzle): GameState {
@@ -71,6 +75,10 @@ export function score(game: GameState): number {
   return pointsFor(game, game.timeline.length);
 }
 
+export function remainingGaps({ timeline, miss }: GameState) {
+  return miss?.range ?? { first: 0, last: timeline.length };
+}
+
 function play(game: GameState, now: number): GameState {
   return { ...game, screen: Screen.Playing, status: RoundStatus.Started, clock: resume(game.clock, now) };
 }
@@ -87,12 +95,16 @@ function place(game: GameState, now: number, gap?: number): GameState {
     next.timeouts++;
     next.miss = { hint: Hint.Timeout };
   } else {
-    if (!Number.isInteger(gap) || gap < 0 || gap > timeline.length) return game;
+    const { first, last } = remainingGaps(game);
+    if (!Number.isInteger(gap) || gap < first || gap > last) return game;
     next.guesses++;
-    if (gap !== position) {
-      let hint = Hint.Earlier;
-      if (gap < position) hint = Hint.Later;
-      return { ...next, miss: { gap, hint } };
+    if (gap < position) {
+      next.miss = { gap, hint: Hint.Later, range: { first: gap + 1, last } };
+      return next;
+    }
+    if (gap > position) {
+      next.miss = { gap, hint: Hint.Earlier, range: { first, last: gap - 1 } };
+      return next;
     }
     next.miss = undefined;
   }

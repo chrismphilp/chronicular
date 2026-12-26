@@ -10,8 +10,8 @@ test("share squares follow play order and count retries before a timeout in the 
   let game = gameReducer(initialState(puzzle), { type: Action.Play, at: 0 });
   let at = 0;
   for (const misses of [0, 1, 2, 3, 1, 0, 0]) {
-    for (let n = 0; n < misses; n++) {
-      game = gameReducer(game, { type: Action.Place, gap: 1, at });
+    for (let gap = misses; gap > 0; gap--) {
+      game = gameReducer(game, { type: Action.Place, gap, at });
     }
     if (game.timeline.length === 4) {
       at += 30_000;

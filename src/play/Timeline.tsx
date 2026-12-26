@@ -1,6 +1,6 @@
 import { position } from "@/drag/targets";
 import type { DragControls } from "@/drag/useDrag";
-import { Screen, type GameState } from "@/game/state";
+import { remainingGaps, Screen, type GameState } from "@/game/state";
 import { Axis } from "@/ui/Axis";
 import { Gap } from "./Gap";
 import { PlacedFigure } from "./PlacedFigure";
@@ -16,6 +16,7 @@ export function Timeline({ game, drag, onPlace }: Props) {
   const { timeline, screen, miss } = game;
   const { rail, highlight, dragging } = drag;
   const gaps = timeline.length + 1;
+  const { first, last } = remainingGaps(game);
   const finished = screen === Screen.Complete;
 
   function figurePosition(index: number) {
@@ -48,7 +49,8 @@ export function Timeline({ game, drag, onPlace }: Props) {
           index={index}
           position={position(index, gaps)}
           selected={highlight === index}
-          missed={!dragging && miss?.gap === index}
+          disabled={index < first || index > last}
+          missed={miss?.gap === index}
           onPlace={onPlace}
         />
       ))}

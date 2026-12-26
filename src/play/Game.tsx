@@ -1,6 +1,6 @@
 import type { Dispatch } from "react";
 import { useDrag } from "@/drag/useDrag";
-import { Action, Screen, type GameAction, type GameState } from "@/game/state";
+import { Action, remainingGaps, Screen, type GameAction, type GameState } from "@/game/state";
 import type { Scores } from "@/scores/useScores";
 import { Progress } from "./Progress";
 import { Results } from "./Results";
@@ -14,7 +14,7 @@ export function Game({ game, dispatch, scores }: Props) {
     dispatch({ type: Action.Place, gap });
   }
 
-  const drag = useDrag(game.timeline.length + 1, place);
+  const drag = useDrag(game.timeline.length + 1, remainingGaps(game), place);
   const timeline = <Timeline game={game} drag={drag} onPlace={place} />;
 
   return (

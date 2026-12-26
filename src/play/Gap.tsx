@@ -7,16 +7,18 @@ type Props = {
   index: number;
   position: number;
   selected: boolean;
+  disabled: boolean;
   missed: boolean;
   onPlace: (gap: number) => void;
 };
 
-export function Gap({ timeline, index, position, selected, missed, onPlace }: Props) {
+export function Gap({ timeline, index, position, selected, disabled, missed, onPlace }: Props) {
   return (
     <button
       data-gap={index}
       data-active={selected}
       data-missed={missed}
+      disabled={disabled}
       className={styles.gap}
       aria-label={gapLabel(timeline, index)}
       style={{ left: `${position}%` }}
