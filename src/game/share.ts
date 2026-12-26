@@ -1,3 +1,4 @@
+import { siteUrl } from "../site.ts";
 import { displayDate } from "./dates.ts";
 import { Rules } from "./puzzle.ts";
 import type { Turn } from "./score.ts";
@@ -23,6 +24,6 @@ export function formatShareText(game: GameState) {
     `📜 Chronicular · ${displayDate(game.puzzle.date)}`,
     row,
     `${score(game)} / ${Rules.MaxScore} points`,
-    "https://chronicular.com",
+    siteUrl,
   ].join("\n");
 }
