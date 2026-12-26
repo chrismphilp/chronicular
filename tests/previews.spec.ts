@@ -1,14 +1,28 @@
 import { expect, test } from "@playwright/test";
 import { previewImages, siteUrl } from "../src/site";
 
+test.use({ javaScriptEnabled: false });
+
+test("the initial HTML sets the search title and description and excludes the rules from snippets", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Chronicular | Daily History Game");
+  await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Who was born first, Einstein or Churchill? Use the clues to put seven famous people in order of birth. Play a new puzzle every day.",
+  );
+  await expect(page.locator("dialog div[data-nosnippet]")).toContainText("30 seconds");
+});
+
 for (const userAgent of ["facebookexternalhit/1.1", "WhatsApp/2.22.20.72 A"]) {
   test.describe(userAgent, () => {
-    test.use({ userAgent, javaScriptEnabled: false });
+    test.use({ userAgent });
 
     test("the initial HTML advertises the wide and square cards without JavaScript", async ({ page }) => {
       await page.goto("/");
       const meta = (property: string) => page.locator(`head meta[property="${property}"]`);
-      await expect(meta("og:title")).toHaveAttribute("content", /Chronicular/);
+      const title = "Chronicular | Daily History Game";
+      await expect(meta("og:title")).toHaveAttribute("content", title);
+      await expect(page.locator('head meta[name="twitter:title"]')).toHaveAttribute("content", title);
       const description = "Find your favourite figures their place in history.";
       await expect(meta("og:description")).toHaveAttribute("content", description);
       await expect(page.locator('head meta[name="twitter:description"]')).toHaveAttribute("content", description);

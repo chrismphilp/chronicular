@@ -17,7 +17,7 @@ export function Instructions({ ref, onClose }: Props) {
 
   return (
     <Dialog ref={ref} labelledBy="instructions-title" closeLabel="Close" onDismiss={dismiss} className={styles.dialog}>
-      <div className={styles.inside}>
+      <div className={styles.inside} data-nosnippet="">
         <h2 id="instructions-title"><Book />How to play</h2>
         <p>Use the clues to sort seven people by <strong>birth year</strong>, earliest on the left.</p>
         <PlacementExample />

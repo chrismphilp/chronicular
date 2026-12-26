@@ -10,13 +10,13 @@ const jersey = localFont({
   variable: "--pixel",
 });
 
-const title = "Chronicular — Daily History Game";
-const description = "Find your favourite figures their place in history.";
+const title = "Chronicular | Daily History Game";
+const socialDescription = "Find your favourite figures their place in history.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
-  description: "Seven historical figures, one timeline. Place them in order of birth in this daily pixel art puzzle.",
+  description: "Who was born first, Einstein or Churchill? Use the clues to put seven famous people in order of birth. Play a new puzzle every day.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "/",
     title,
-    description,
+    description: socialDescription,
     images: previewImages,
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description,
+    description: socialDescription,
     images: [previewImages[0]],
   },
 };
