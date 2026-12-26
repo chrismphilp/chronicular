@@ -15,7 +15,7 @@ export function Progress({ game, dispatch }: Props) {
     <div className={styles.progress}>
       <div className={styles.status}>
         <h1>{label}</h1>
-        {game.screen === Screen.Playing && (
+        {game.screen === Screen.Playing && placed > 0 && (
           <Countdown key={placed} clock={game.clock} dispatch={dispatch} />
         )}
       </div>

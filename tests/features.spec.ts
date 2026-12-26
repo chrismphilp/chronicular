@@ -66,13 +66,16 @@ test("the theme and rules work on the title screen and during a turn", async ({ 
   const { lineup } = await dailyPuzzle(date);
   await expect(main).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("listitem")).toHaveText([...lineup[0].facts]);
-  await expect(timer).toBeVisible();
+  await expect(timer).toHaveCount(0);
+  await expect(page.getByRole("status")).toHaveText(`Tap + or drag ${lineup[0].name} to it.`);
   const sprite = page.getByRole("region", { name: "Current figure" }).locator("button img");
   const darkFilter = await sprite.evaluate((image) => getComputedStyle(image).filter);
   await press("Switch to light mode");
   await expect(main).toHaveAttribute("data-theme", "light");
   await expect(sprite).toHaveCSS("filter", darkFilter);
   await press("Start the timeline");
+  await expect(timer).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText(`Was ${lineup[1].name} born before or after ${lineup[0].name}?`);
   await expect(page.getByRole("listitem")).toHaveText([...lineup[1].facts]);
 });
 
@@ -81,6 +84,10 @@ test("rules pause the countdown and timeouts place each person just once", async
   await page.goto("/");
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
   const timer = page.getByRole("timer", { name: "Time left" });
+  await page.clock.fastForward(90_000);
+  await expect(page.locator("figure")).toHaveCount(0);
+  await expect(timer).toHaveCount(0);
+  await page.getByRole("button", { name: "Start the timeline" }).press("Enter");
   await expect(timer).toHaveText("30s");
   await page.clock.fastForward(12_000);
   await expect(timer).toHaveText("18s");
@@ -91,19 +98,19 @@ test("rules pause the countdown and timeouts place each person just once", async
   await expect(timer).toHaveAttribute("data-paused", "false");
   await expect(timer).toHaveText("18s");
   await page.clock.fastForward(18_000);
-  await expect(page.locator("figure")).toHaveCount(1);
+  await expect(page.locator("figure")).toHaveCount(2);
   await expect(page.getByText(/Time’s up/)).toBeVisible();
   await expect(timer).toHaveText("30s");
 
-  for (let count = 2; count <= 7; count++) {
+  for (let count = 3; count <= 7; count++) {
     await page.clock.fastForward(30_000);
     await expect(page.locator("figure")).toHaveCount(count);
   }
   await expect(timer).toHaveCount(0);
-  await expect(page.getByText("65 / 100 points")).toBeVisible();
-  await expect(page.getByText(/7 timed out/)).toBeVisible();
+  await expect(page.getByText("70 / 100 points")).toBeVisible();
+  await expect(page.getByText(/6 timed out/)).toBeVisible();
   await page.reload();
-  await expect(page.getByText("65 / 100 points")).toBeVisible();
-  await expect(page.getByText(/7 timed out/)).toBeVisible();
+  await expect(page.getByText("70 / 100 points")).toBeVisible();
+  await expect(page.getByText(/6 timed out/)).toBeVisible();
   await expect(timer).toHaveCount(0);
 });

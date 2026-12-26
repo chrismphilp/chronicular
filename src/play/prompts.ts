@@ -21,7 +21,8 @@ export function turnPrompt({ timeline, miss, puzzle }: GameState, target: number
     const neighbour = timeline[index];
     return `${miss.hint} ${neighbour.name} (${birthYear(neighbour)}) · −${Rules.MissCost} points`;
   }
-  if (!timeline.length) return "Drag to the + to begin";
+  if (!timeline.length) return `Tap + or drag ${puzzle.lineup[0].name} to it.`;
+  if (timeline.length === 1) return `Was ${puzzle.lineup[1].name} born before or after ${timeline[0].name}?`;
   const lastPlaced = puzzle.lineup[timeline.length - 1];
   return closeBirths(timeline, lastPlaced) ?? "Drag to a + in order of birth";
 }

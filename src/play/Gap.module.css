@@ -36,6 +36,15 @@
   transform: rotate(90deg);
 }
 
+.gap[data-start="true"] .plus {
+  background: var(--gold);
+  animation: invite 2s ease-in-out infinite;
+}
+
+@keyframes invite {
+  50% { scale: 1.1; box-shadow: 0 var(--border) var(--button-shadow), 0 0 0 5px #ffe58070; }
+}
+
 /* Hit testing uses the final gap positions, even during a quick second drag. */
 [data-dragging="true"] .gap {
   transition: none;

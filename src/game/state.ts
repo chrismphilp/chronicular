@@ -83,14 +83,16 @@ export function remainingGaps({ timeline, miss }: GameState) {
 }
 
 function play(game: GameState, now: number): GameState {
-  return { ...game, screen: Screen.Playing, status: RoundStatus.Started, clock: resume(game.clock, now) };
+  let clock: TurnClock = { ...game.clock, untimed: true };
+  if (game.timeline.length) clock = resume(game.clock, now);
+  return { ...game, screen: Screen.Playing, status: RoundStatus.Started, clock };
 }
 
 // Only a timeout supplies the correct position without a player guess.
 function place(game: GameState, now: number, gap?: number): GameState {
   const { timeline, puzzle } = game;
   const figure = puzzle.lineup[timeline.length];
-  if (!figure || game.clock.deadline === undefined) return game;
+  if (!figure || (!game.clock.untimed && game.clock.deadline === undefined)) return game;
   const position = timeline.filter((other) => other.year < figure.year).length;
   const next: GameState = { ...game, highlight: undefined };
 

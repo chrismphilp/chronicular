@@ -33,7 +33,7 @@ export function Instructions({ ref, onClose }: Props) {
         <h2 id="instructions-title"><Book />How to play</h2>
         <p>Use the clues to sort seven people by <strong>birth year</strong>, earliest on the left.</p>
         <PlacementExample />
-        <p>Drag each person to a <strong>+</strong> or tap the <strong>+</strong> to place them. You have <strong>{Rules.SecondsPerFigure} seconds</strong> per person.</p>
+        <p>Tap a <strong>+</strong> or drag the person to it. Take your time with the first person. After that, you have <strong>{Rules.SecondsPerFigure} seconds</strong> each.</p>
         <details>
           <summary>More rules</summary>
           <p>You start with {Rules.MaxScore} points. Each wrong guess or timeout costs {Rules.MissCost} points.</p>

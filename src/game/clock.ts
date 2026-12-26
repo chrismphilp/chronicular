@@ -3,6 +3,8 @@ import { Rules } from "./puzzle.ts";
 export type TurnClock = {
   remainingMs: number;
   deadline?: number;
+  // Only the active opening turn accepts input without a deadline.
+  untimed?: true;
 };
 
 export function freshClock(): TurnClock {

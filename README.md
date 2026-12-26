@@ -6,7 +6,7 @@ A daily pixel art game built with Next.js, TypeScript and CSS modules. Put seven
 
 Use a mouse or touch to drag from the throne. Tap a plus sign to place the current figure directly, or use Tab and Enter. Press Escape or drop away from the timeline to cancel a drag.
 
-You have 30 seconds per person. The three clues beside the throne describe their work, their impact and something about their life. Wrong guesses leave the clock running. At zero the game places that person and starts the next turn. Both a wrong guess and a timeout cost 5 points. A perfect game takes seven guesses and scores 100 points.
+Take as long as you like to place the first person. From the second person on, you have 30 seconds per turn. The three clues beside the throne describe their work, their impact and something about their life. Wrong guesses rule out positions and leave the clock running. At zero the game places that person and starts the next turn. Both a wrong guess and a timeout cost 5 points. A perfect game takes seven guesses and scores 100 points.
 
 The first visit opens an [illustrated guide](docs/how-to-play.png). Players with a saved result skip it. The browser records the first visit in `chronicular:instructions:v1`.
 

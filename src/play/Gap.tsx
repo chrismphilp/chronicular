@@ -16,6 +16,7 @@ export function Gap({ timeline, index, position, selected, disabled, missed, onP
   return (
     <button
       data-gap={index}
+      data-start={timeline.length === 0}
       data-active={selected}
       data-missed={missed}
       disabled={disabled}
