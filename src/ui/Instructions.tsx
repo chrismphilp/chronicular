@@ -36,10 +36,8 @@ export function Instructions({ ref, onClose }: Props) {
         <p>Drag each person to a <strong>+</strong> or tap the <strong>+</strong> to place them. You have <strong>{Rules.SecondsPerFigure} seconds</strong> per person.</p>
         <details>
           <summary>More rules</summary>
-          <p>Start with {Rules.MaxScore} points. Each wrong guess or timeout costs {Rules.MissCost} points.</p>
-          <p>Try again if you miss. When time runs out, we place the person for you.</p>
-          <p>Tab and Enter work too. The timer pauses while you read this.</p>
-          <p>Play once a day. Seven new people arrive at midnight London time.</p>
+          <p>You start with {Rules.MaxScore} points. Each wrong guess or timeout costs {Rules.MissCost} points.</p>
+          <p>Try again if you miss. When time runs out, the individual is placed for you.</p>
         </details>
         <PlayButton onClick={dismiss}>Got it</PlayButton>
       </div>
