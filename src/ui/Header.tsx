@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef, type Dispatch } from "react";
+import { useLayoutEffect, useRef, useState, type Dispatch } from "react";
 import { Book } from "@/art/Book";
 import { readCompletion, StorageKey } from "@/game/completion";
 import { Action, Screen, type GameAction } from "@/game/state";
 import { Calendar } from "./Calendar";
 import { Instructions } from "./Instructions";
+import { Statistics } from "./Statistics";
 import { ThemeButton } from "./ThemeButton";
 import type { Theme } from "./theme";
 import styles from "./Header.module.css";
@@ -18,6 +19,7 @@ type Props = {
 
 export function Header({ date, screen, dispatch, theme, onTheme }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [statisticsOpen, setStatisticsOpen] = useState(false);
 
   useLayoutEffect(() => {
     // A saved result also identifies players from before the guide was added.
@@ -45,6 +47,21 @@ export function Header({ date, screen, dispatch, theme, onTheme }: Props) {
         </button>
       )}
       <div className={styles.controls}>
+        {screen !== Screen.Playing && (
+          <button
+            className={styles.control}
+            onClick={() => setStatisticsOpen(true)}
+            aria-label="Statistics"
+            title="Streaks and past scores"
+            aria-haspopup="dialog"
+          >
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M1 7h4v8H1zm5-6h4v14H6zm5 4h4v10h-4z" />
+              <path fill="var(--gold)" d="M7 2h2v12H7z" />
+              <path fill="var(--divider)" d="M2 8h2v6H2zm10-2h2v8h-2z" />
+            </svg>
+          </button>
+        )}
         <ThemeButton theme={theme} onTheme={onTheme} />
         <button className={styles.control} onClick={showRules} aria-label="How to play" title="How to play" aria-haspopup="dialog">
           <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
@@ -53,6 +70,7 @@ export function Header({ date, screen, dispatch, theme, onTheme }: Props) {
         </button>
       </div>
       <Instructions ref={dialog} onClose={() => dispatch({ type: Action.Resume })} />
+      {statisticsOpen && <Statistics date={date} onClose={() => setStatisticsOpen(false)} />}
     </header>
   );
 }

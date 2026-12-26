@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { saveCompletion } from "@/game/completion";
+import { recordScore } from "@/game/history";
 import type { Submission } from "@/game/score";
 import { RoundStatus, Screen, type GameState } from "@/game/state";
 import type { Distribution } from "./distribution";
@@ -27,6 +28,7 @@ export function useScores(game: GameState, scoresUrl?: string): Scores {
     // Keep the same receipt on retries even when local storage is blocked.
     if (saved.current?.date !== date) {
       saved.current = saveCompletion({ date, guesses, timeouts, turns });
+      recordScore(saved.current);
     }
 
     if (screen !== Screen.Complete) return;

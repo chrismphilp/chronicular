@@ -4,6 +4,7 @@ import { validSubmission } from "../src/game/score";
 import { dailyPuzzle } from "../src/game/schedule";
 import { londonDay, nextMidnight } from "../src/game/london";
 import type { Puzzle } from "../src/game/puzzle";
+import { activate } from "./input";
 
 test.use({ timezoneId: "America/Los_Angeles" });
 
@@ -32,12 +33,60 @@ test("only the completed result is stored and it locks other open tabs", async (
   await expect(other.getByText("100 / 100 points")).toBeVisible();
   await expect(other.locator("[data-gap]")).toHaveCount(0);
   const storage = await page.evaluate(() => ({ ...localStorage }));
-  expect(Object.keys(storage).sort()).toEqual([StorageKey.Completion, StorageKey.Instructions]);
+  expect(Object.keys(storage).sort()).toEqual([StorageKey.Completion, StorageKey.History, StorageKey.Instructions]);
+  expect(JSON.parse(storage[StorageKey.History])).toEqual({ [today.date]: 100 });
   const saved = JSON.parse(storage[StorageKey.Completion]);
   expect(saved).toMatchObject({ date: today.date, guesses: 7, timeouts: 0 });
   expect(validSubmission(saved)).toBe(true);
   await expect(page.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("100");
   await expect(other.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("100");
+});
+
+test("Statistics opens on the title screen and stays out of timed play", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "Statistics" });
+  await activate(button, isMobile);
+  const dialog = page.getByRole("dialog", { name: "Statistics" });
+  await expect(dialog.locator("dt")).toHaveText(["Average score", "Current streak", "Best streak"]);
+  await expect(dialog.locator("dd")).toHaveText(["—", "0", "0"]);
+  await expect(dialog.getByRole("heading", { name: "Past scores" })).toBeVisible();
+  await expect(dialog).toContainText("Finish your first puzzle to start a streak.");
+  await activate(dialog.getByRole("button", { name: "Close statistics" }), isMobile);
+  await expect(dialog).toBeHidden();
+  await activate(page.getByRole("button", { name: "Play daily" }), isMobile);
+  await expect(button).toHaveCount(0);
+});
+
+test("Statistics carries the previous result forward and counts a new day once, even offline", async ({ page, request }) => {
+  const today: Puzzle = await (await request.get("/api/puzzle")).json();
+  const previous = new Date(today.date);
+  previous.setUTCDate(previous.getUTCDate() - 1);
+  const yesterday = previous.toISOString().slice(0, 10);
+  await page.addInitScript(({ key, yesterday }) => {
+    if (!localStorage.getItem(key)) {
+      localStorage.setItem(key, JSON.stringify({ date: yesterday, guesses: 8, timeouts: 0 }));
+    }
+  }, { key: StorageKey.Completion, yesterday });
+  await page.route("**/scores", (route) => route.abort());
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "Statistics" });
+  const dialog = page.getByRole("dialog", { name: "Statistics" });
+  await button.press("Enter");
+  await expect(dialog.locator("dd")).toHaveText(["95", "1", "1"]);
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await finish(page, today);
+  await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
+  await button.press("Enter");
+  await expect(dialog.locator("dd")).toHaveText(["98", "2", "2"]);
+  await page.reload();
+  await expect(page.getByText("100 / 100 points")).toBeVisible();
+  await button.press("Enter");
+  await expect(dialog.locator("dd")).toHaveText(["98", "2", "2"]);
+  await expect(dialog.locator("time")).toHaveText([new Date(today.date), previous].map((day) =>
+    day.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
+  ));
+  await expect(dialog.locator("li span")).toHaveText(["100 / 100", "95 / 100"]);
 });
 
 test("the completed game unlocks at London midnight, even in another timezone", async ({ page, request }) => {
@@ -54,6 +103,9 @@ test("the completed game unlocks at London midnight, even in another timezone", 
   await page.clock.fastForward(61_000);
   await expect(page.locator("time")).toHaveAttribute("datetime", tomorrow.date);
   await expect(countdown).toHaveCount(0);
+  await page.getByRole("button", { name: "Statistics" }).press("Enter");
+  await expect(page.getByRole("dialog").locator("dd")).toHaveText(["100", "1", "1"]);
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
   await expect(page.getByRole("heading", { name: tomorrow.lineup[0].name })).toBeVisible();
   await expect(page.locator("figure")).toHaveCount(0);
@@ -72,6 +124,10 @@ test("unavailable storage still leaves the current tab locked", async ({ page, r
   await page.getByRole("button", { name: "Chronicular home" }).press("Enter");
   await page.getByRole("button", { name: "View results" }).press("Enter");
   await expect(page.getByText("100 / 100 points")).toBeVisible();
+  await page.getByRole("button", { name: "Statistics" }).press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Statistics" });
+  await expect(dialog.locator("dd")).toHaveText(["100", "1", "1"]);
+  await expect(dialog).toContainText("Browser storage is unavailable");
 });
 
 test("a malformed saved score cannot lock a new puzzle", async ({ page }) => {

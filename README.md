@@ -24,6 +24,10 @@ This limit applies to one browser profile. Clearing site data or using another b
 
 ## Daily scores
 
+The bar chart button on the title and results screens opens **Statistics**. It shows your average score, current streak, best streak and past scores out of 100, newest first. Every completed puzzle counts, including zero scores and timeouts. The average rounds to the nearest point. Your streak continues until you miss a full London day.
+
+The browser keeps one date and score per completed day in `chronicular:history:v1`, starting with the last result it already has. With storage blocked, new scores last until you close or refresh the tab.
+
 The results screen shows first tries, misses and timeouts alongside your daily rank. When two people were born within three years of each other, the game highlights the closest pair. Select any person on the completed timeline to see their birth year and clues again.
 
 Each bar covers one possible score from 0 to 100 in steps of five. Gold marks your score. Hover, tap or use the arrow keys to see how many results landed on a score. Tied scores share the same rank. See the [desktop](docs/result.png) and [phone](docs/result-mobile.png) previews.
@@ -97,6 +101,7 @@ The browser suite builds the production app and launches it on port 3185 with an
 | `src/game/rounds.ts`, `src/game/draw.ts` | Alternating pools and automatic draws |
 | `src/game/london.ts`, `src/game/useMidnightCountdown.ts` | London dates, midnight and time until the next draw |
 | `src/game/completion.ts` | Local storage, submission IDs and cross-tab updates |
+| `src/game/history.ts` | Personal daily scores, averages and streaks |
 | `src/game/score.ts` | Shared scoring and result validation |
 | `src/scores/` | Score submission, request state, distribution and ranking |
 | `worker/` | Cloudflare HTTP endpoints, receipt cleanup and D1 migrations |

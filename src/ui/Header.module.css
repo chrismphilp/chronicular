@@ -61,3 +61,7 @@
   .header { inset-block-start: 10px; font-size: 18px; }
   .control { width: 33px; border-width: 2px; }
 }
+
+@media (max-width: 360px) and (min-height: 661px) {
+  .calendar { font-size: 5vw; }
+}

@@ -3,6 +3,7 @@ import { validCompletion, validSubmission, type Completion, type Submission } fr
 
 export enum StorageKey {
   Completion = "chronicular:completion:v1",
+  History = "chronicular:history:v1",
   Instructions = "chronicular:instructions:v1",
 }
 
