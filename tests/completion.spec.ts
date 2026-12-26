@@ -119,3 +119,37 @@ test("a returning player never sees the title while the game downloads", async (
   await page.getByRole("button", { name: "Chronicular home" }).press("Enter");
   await expect(page.getByRole("button", { name: "View results" })).toBeVisible();
 });
+
+test("a refresh reveals the score and timeline together when the last figure loads", async ({ page, request }) => {
+  const { date, lineup }: Puzzle = await (await request.get("/api/puzzle")).json();
+  await page.goto("/");
+  await page.addInitScript(({ key, date }) => {
+    localStorage.setItem(key, JSON.stringify({ date, guesses: 9, timeouts: 0 }));
+  }, { key: StorageKey.Completion, date });
+
+  const last = Promise.withResolvers<void>();
+  await page.route(lineup[0].sprites.standing, async (route) => {
+    await last.promise;
+    await route.continue();
+  });
+
+  const score = page.getByText("90 / 100 points");
+  const chart = page.locator('input[aria-label="Daily score distribution"]');
+  const figures = page.locator("figure img");
+  try {
+    await page.reload({ waitUntil: "commit" });
+    await expect(chart).toBeAttached();
+    await expect(figures).toHaveCount(lineup.length);
+    await expect(score).toBeHidden();
+    await expect(page.locator("figcaption").first()).toBeHidden();
+    await expect(page.locator("[data-scenery]")).toBeVisible();
+  } finally {
+    last.resolve();
+  }
+
+  await expect(score).toBeVisible();
+  await expect(chart).toBeVisible();
+  expect(await figures.evaluateAll((images: HTMLImageElement[]) =>
+    images.every((image) => image.naturalWidth > 0),
+  )).toBe(true);
+});

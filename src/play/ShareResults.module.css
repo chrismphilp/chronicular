@@ -1,0 +1,55 @@
+.share > button {
+  --unit: 3px;
+  width: 7em;
+  font-size: clamp(24px, min(2.8vw, 3.7vh), 42px);
+  gap: .34em;
+  padding: .29em 0 .35em;
+  white-space: nowrap;
+}
+
+.share > button svg { width: .74em; }
+
+.dialog {
+  width: min(420px, 94vw);
+  max-height: 94dvh;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--panel);
+  border: 3px solid;
+  box-shadow: 0 5px var(--button-ink), inset 0 -4px var(--button-shadow);
+  padding: clamp(12px, 3vh, 24px);
+  font: 500 14px/1.4 var(--mono);
+}
+
+.dialog::backdrop { background: #0d254099; }
+.dialog h2 { font-size: 32px; margin-bottom: 8px; }
+
+.dialog textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  margin-block: 12px;
+  padding: 8px;
+  border: 2px solid var(--divider);
+  color: inherit;
+  background: var(--ground);
+  font: 500 16px/1.4 var(--mono);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.dialog button {
+  min-height: 40px;
+  padding-inline: 16px;
+  color: var(--accent);
+  font: 400 26px/1 var(--pixel);
+  text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+  .share > button { --unit: 2px; font-size: clamp(19px, 5.8vw, 26px); min-height: 40px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .share > button { --unit: 2px; font-size: clamp(18px, 5.6vh, 24px); min-height: 0; padding-block: .19em .26em; }
+}

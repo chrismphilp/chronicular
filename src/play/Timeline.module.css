@@ -60,4 +60,5 @@
 @media (max-height: 560px) and (orientation: landscape) {
   .rail { --gap-size: 26px; top: 46%; height: 24vh; }
   .ends { font-size: 16px; }
+  .rail[data-complete="true"] .ends { display: none; }
 }

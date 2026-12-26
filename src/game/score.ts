@@ -1,9 +1,13 @@
 import { Rules } from "./puzzle.ts";
 
+export type Turn = { guesses: number; timedOut: boolean };
+
 export type Completion = {
   date: string;
   guesses: number;
   timeouts: number;
+  // Only saved locally. Older completions have totals alone.
+  turns?: Turn[];
 };
 
 export type Submission = Completion & { submissionId: string };

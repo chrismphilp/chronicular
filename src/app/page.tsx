@@ -9,7 +9,7 @@ export default async function Page() {
   const puzzle = await dailyPuzzle();
   return (
     <>
-      <RestoreGuard date={puzzle.date} />
+      <RestoreGuard puzzle={puzzle} />
       <Chronicular puzzle={puzzle} parade={<Parade />} scoresUrl={process.env.SCORES_URL} />
     </>
   );

@@ -16,13 +16,17 @@ Use the question mark at the top right to reopen the guide and the button beside
 
 Seven new people arrive at midnight in London. The game uses the `Europe/London` calendar, so the two clock-change days last 23 and 25 hours. Open tabs close the old puzzle at midnight, even during a turn. If the next draw cannot load, the game retries on reconnection and every minute.
 
-Going home keeps an unfinished round in memory. Refreshing clears it. Finishing saves the London date, guess count, timeout count and a random ID for that day in one local storage entry called `chronicular:completion:v1`. A check before the first paint skips the title screen on reload. The completed timeline, score and time to the next puzzle appear as soon as the game loads. Other tabs on the same origin pick up the result too.
+Going home keeps an unfinished round in memory. Refreshing clears it. Finishing saves the London date, total guesses and timeouts, each turn’s guess count and timeout status, and a random daily ID in one local storage entry called `chronicular:completion:v1`. Other tabs on the same origin pick up the result too.
+
+On reload, a check before the first paint skips the title and starts loading the seven standing figures. The score, timeline and countdown appear together once the images and fonts are ready, with a timeout for stalled downloads. The chart can follow if the score service is slow.
 
 This limit applies to one browser profile. Clearing site data or using another browser allows another play. When storage is blocked, the lock lasts until the tab reloads.
 
 ## Daily scores
 
 The results screen shows your rank in the distribution of scores for the current puzzle. Each bar covers one possible score from 0 to 100 in steps of five. Gold marks your score. Hover, tap or use the arrow keys to see how many results landed on a score. Tied scores share the same rank. See the [desktop](docs/result.png) and [phone](docs/result-mobile.png) previews.
+
+**Share Results** copies the puzzle date, seven squares in play order, your score and a link to [Chronicular](https://chronicular.com). Green means one guess, yellow two, orange three, red four or more and white a timeout. Older saves share a short summary in place of the squares. The per-turn data stays in your browser. If clipboard access is blocked, the game selects the text for manual copying.
 
 The game contacts the score service only when you open a completed puzzle. It sends the date, guess count, timeout count and daily ID. The Worker calculates the score using the same rules as the game. D1 counts a given ID once per day, even across retries and reloads. Reopening the results refreshes the graph. If the request fails, the timeline, score and countdown remain available and you can retry.
 

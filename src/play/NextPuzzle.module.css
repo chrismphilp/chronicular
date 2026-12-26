@@ -11,13 +11,20 @@
   height: auto;
 }
 
-.next span {
+.next [role="timer"] {
   font: 600 .72em/1 var(--mono);
   color: var(--accent);
 }
 
-@media (max-width: 650px) {
-  .next { font-size: min(6.35vw, 28px); }
+@media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
+  .next {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px .3em;
+    font-size: clamp(16px, 4.9vw, 23px);
+  }
+  .next img { grid-row: span 2; width: .9em; }
+  .next [role="timer"] { font-size: .83em; }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useReducer } from "react";
-import { watchCompletion } from "./completion";
+import { readCompletion, watchCompletion } from "./completion";
 import type { Puzzle } from "./puzzle";
 import { scheduleRollover } from "./rollover";
 import { Action, gameReducer, initialState, RoundStatus, type GameAction } from "./state";
@@ -15,16 +15,25 @@ export function useGame(puzzle: Puzzle) {
 
   useEffect(() => {
     return scheduleRollover(date, {
-      onMidnight: () => dispatch({ type: Action.Midnight }),
+      onMidnight: () => {
+        // Midnight can interrupt a restore before its images arrive.
+        delete document.documentElement.dataset.restoring;
+        dispatch({ type: Action.Midnight });
+      },
       onNewDay: (next) => dispatch({ type: Action.NewDay, puzzle: next }),
     });
   }, [date, dispatch]);
 
   useLayoutEffect(() => {
     if (!canRestore) return;
-    const unsubscribe = watchCompletion((result) => dispatch({ type: Action.Restore, result }));
+    const result = readCompletion();
+    if (result?.date === date) {
+      dispatch({ type: Action.Restore, result });
+      return;
+    }
+    // A stale or malformed save must not leave the title hidden.
     delete document.documentElement.dataset.restoring;
-    return unsubscribe;
+    return watchCompletion((result) => dispatch({ type: Action.Restore, result }));
   }, [date, dispatch, canRestore]);
 
   return { game, dispatch };

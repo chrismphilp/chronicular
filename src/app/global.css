@@ -43,8 +43,16 @@ main {
   -webkit-user-select: none;
 }
 
-/* A returning player sees the harbour at its final height while React loads. */
-[data-restoring] main > :not([data-scenery]) { display: none; }
+/* Keep the harbour in place and let the results lay out and load their fonts
+   behind the guard. Reveal the whole foreground in one pass. */
+[data-restoring] main > :not([data-scenery]) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+main[data-screen="complete"] > :not([data-scenery]) {
+  transition: opacity .16s ease-out;
+}
 
 main[data-theme="dark"] {
   color-scheme: dark;

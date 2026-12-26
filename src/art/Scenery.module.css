@@ -116,7 +116,7 @@
   }
 
   :is([data-screen="complete"], [data-restoring]) .scene {
-    --beach-height: 12%;
+    --beach-height: 15%;
     --foreground-height: min(14vw, 7vh);
   }
 }

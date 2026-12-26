@@ -1,5 +1,5 @@
 import { freshClock, pause, resume, timeLeft, type TurnClock } from "./clock.ts";
-import { pointsFor, type Completion } from "./score.ts";
+import { pointsFor, type Completion, type Turn } from "./score.ts";
 import type { Figure } from "./figures.ts";
 import type { Puzzle } from "./puzzle.ts";
 
@@ -47,6 +47,7 @@ export type GameState = {
   status: RoundStatus;
   puzzle: Puzzle;
   timeline: Figure[];
+  turns: Turn[];
   guesses: number;
   timeouts: number;
   clock: TurnClock;
@@ -59,6 +60,7 @@ export function initialState(puzzle: Puzzle): GameState {
     screen: Screen.Landing,
     status: RoundStatus.Ready,
     timeline: [],
+    turns: [],
     guesses: 0,
     timeouts: 0,
     clock: freshClock(),
@@ -95,6 +97,9 @@ function place(game: GameState, now: number, gap?: number): GameState {
     next.miss = undefined;
   }
 
+  // The share row follows play order, even when a figure goes at the start.
+  const previousGuesses = game.turns.reduce((total, turn) => total + turn.guesses, 0);
+  next.turns = [...game.turns, { guesses: next.guesses - previousGuesses, timedOut: gap === undefined }];
   next.timeline = timeline.toSpliced(position, 0, figure);
   next.clock = freshClock();
   if (next.timeline.length === puzzle.lineup.length) {
@@ -143,6 +148,7 @@ export function gameReducer(game: GameState, action: GameAction & { at: number }
         screen: Screen.Complete,
         status: RoundStatus.Finished,
         timeline: game.puzzle.lineup.toSorted((a, b) => a.year - b.year),
+        turns: action.result.turns ?? [],
         guesses,
         timeouts,
       };

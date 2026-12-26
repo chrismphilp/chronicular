@@ -18,7 +18,11 @@ export function Chronicular({ puzzle, parade, scoresUrl }: Props) {
   const { game, dispatch } = useGame(puzzle);
   const scores = useScores(game, scoresUrl);
   const [theme, setTheme] = useState(Theme.Light);
-  useEffect(() => preloadSprites(game.puzzle.lineup), [game.puzzle.lineup]);
+  useEffect(() => {
+    // The restore script already requested the standing figures. A completed
+    // puzzle won't need the seated poses.
+    if (!document.documentElement.hasAttribute("data-restoring")) preloadSprites(game.puzzle.lineup);
+  }, [game.puzzle.lineup]);
 
   return (
     <main data-screen={game.screen} data-theme={theme}>

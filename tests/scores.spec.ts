@@ -2,6 +2,31 @@ import { expect, test } from "@playwright/test";
 import { activate } from "./input";
 import { emptyCounts } from "../src/scores/distribution";
 import type { Submission } from "../src/game/score";
+import type { Puzzle } from "../src/game/puzzle";
+import { StorageKey } from "../src/game/completion";
+
+test("a slow score service and a missing image cannot hide a saved result", async ({ page, request }) => {
+  const { date, lineup }: Puzzle = await (await request.get("/api/puzzle")).json();
+  await page.addInitScript(({ key, date }) => {
+    localStorage.setItem(key, JSON.stringify({ date, guesses: 9, timeouts: 0 }));
+  }, { key: StorageKey.Completion, date });
+  await page.route(lineup[0].sprites.standing, (route) => route.abort());
+  const scores = Promise.withResolvers<void>();
+  await page.route("**/scores", async (route) => {
+    await scores.promise;
+    await route.abort();
+  });
+
+  try {
+    await page.goto("/");
+    await expect(page.getByText("90 / 100 points")).toBeVisible();
+    await expect(page.locator("figcaption").first()).toBeVisible();
+    await expect(page.getByText("Loading today’s scores…")).toBeVisible();
+  } finally {
+    scores.resolve();
+  }
+  await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
+});
 
 test("offline results survive retry and reload without changing the daily receipt", async ({ page, request, isMobile }) => {
   const { date } = await (await request.get("/api/puzzle")).json();

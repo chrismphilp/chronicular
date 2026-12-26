@@ -8,7 +8,7 @@ export function NextPuzzle({ date }: { date: string }) {
   return (
     <div className={styles.next}>
       <Hourglass />
-      Next puzzle in
+      <span>Next puzzle in</span>
       <span role="timer" aria-label="Next puzzle in">{time}</span>
     </div>
   );
