@@ -51,6 +51,8 @@ test("the theme and rules work on the title screen and during a turn", async ({ 
   await expect(main).toHaveAttribute("data-theme", "light");
   await press("Switch to dark mode");
   await expect(main).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(main).toHaveAttribute("data-theme", "dark");
   await press("How to play");
   await expect(dialog).toContainText("birth year");
   await expect(dialog).toContainText("30 seconds");
@@ -77,6 +79,56 @@ test("the theme and rules work on the title screen and during a turn", async ({ 
   await expect(timer).toBeVisible();
   await expect(page.getByRole("status")).toHaveText(`Was ${lineup[1].name} born before or after ${lineup[0].name}?`);
   await expect(page.getByRole("listitem")).toHaveText([...lineup[1].facts]);
+});
+
+test("sound is opt-in, remembered, and only plays for new feedback", async ({ page, isMobile }) => {
+  const requests: string[] = [];
+  const played: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/sounds/")) requests.push(request.url());
+  });
+  page.on("console", (message) => {
+    if (message.text().startsWith("/sounds/")) played.push(message.text());
+  });
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      console.debug(new URL(this.src).pathname);
+      return play.call(this);
+    };
+  });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Sound effects" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  expect(requests).toEqual([]);
+  await activate(toggle, isMobile);
+  await page.reload();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  const date = await page.locator("time").getAttribute("datetime");
+  if (!date) throw new Error("Missing daily date");
+  const { lineup } = await dailyPuzzle(date);
+  await activate(page.getByRole("button", { name: "Play daily" }), isMobile);
+  const gaps = page.locator("[data-gap]");
+  await gaps.press("Enter");
+  const gap = Number(lineup[1].year > lineup[0].year);
+  await gaps.nth(1 - gap).press("Enter");
+  await expect.poll(() => played).toEqual(["/sounds/place.wav", "/sounds/miss.wav"]);
+  await activate(toggle, isMobile);
+  await gaps.nth(gap).press("Enter");
+  await activate(toggle, isMobile);
+  for (const [index, person] of lineup.entries()) {
+    if (index < 2) continue;
+    const position = lineup.slice(0, index).filter((other) => other.year < person.year).length;
+    await gaps.nth(position).press("Enter");
+  }
+  await expect(page.getByText("95 / 100 points")).toBeVisible();
+  await expect(page.locator("[data-perfect]")).toHaveAttribute("data-perfect", "false");
+  await page.reload();
+  await expect(page.getByText("95 / 100 points")).toBeVisible();
+  expect(played).toEqual([
+    "/sounds/place.wav", "/sounds/miss.wav",
+    ...Array(4).fill("/sounds/place.wav"), "/sounds/finish.wav",
+  ]);
 });
 
 test("rules pause the countdown and timeouts place each person just once", async ({ page }) => {
@@ -109,6 +161,10 @@ test("rules pause the countdown and timeouts place each person just once", async
   await expect(timer).toHaveCount(0);
   await expect(page.getByText("70 / 100 points")).toBeVisible();
   await expect(page.getByText(/6 timed out/)).toBeVisible();
+  await expect(page.locator('figure[data-highlighted="true"]')).toHaveCount(0);
+  await expect(page.getByRole("main")).toHaveAttribute("data-celebrating", "true");
+  await page.clock.fastForward(1250);
+  await expect(page.getByRole("main")).toHaveAttribute("data-celebrating", "false");
   await page.reload();
   await expect(page.getByText("70 / 100 points")).toBeVisible();
   await expect(page.getByText(/6 timed out/)).toBeVisible();

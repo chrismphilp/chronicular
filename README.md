@@ -10,7 +10,9 @@ Take as long as you like to place the first person. From the second person on, y
 
 The first visit opens an [illustrated guide](docs/how-to-play.png). Players with a saved result skip it. The browser records the first visit in `chronicular:instructions:v1`.
 
-Use the question mark at the top right to reopen the guide and the button beside it to switch between daylight and night. The timer pauses while you read the rules or return to the title screen. The theme stays in effect until you change it or refresh. The same seven people appear in the same sequence for everyone that day.
+Use the question mark at the top right to reopen the guide and the button beside it to switch between daylight and night. The timer pauses while you read the rules or return to the title screen. The same seven people appear in the same sequence for everyone that day.
+
+The speaker turns on optional sounds for placements, misses and completion. Sound starts off. The browser remembers your theme and sound choices between visits. A correct placement sends a ripple across the water and the castle flag celebrates a finished timeline. Both effects respect reduced motion. Score 100 to turn all seven progress diamonds gold.
 
 ## One game a day
 

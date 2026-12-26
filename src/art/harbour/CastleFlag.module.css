@@ -24,3 +24,34 @@
 @keyframes wave {
   to { transform: translateY(-128px); }
 }
+
+/* Keep the foot of the flagpole fixed to the roof during the salute. */
+[data-celebrating="true"] .flag {
+  --lift: 1.55;
+  transform-origin: left bottom;
+  animation: salute 1.2s ease-out;
+}
+
+[data-celebrating="true"] .cloth {
+  animation-duration: .4s;
+}
+
+@keyframes salute {
+  20%, 70% {
+    transform: scale(2, var(--lift));
+    fill: var(--gold);
+    filter: drop-shadow(0 0 3px #ffe392);
+  }
+}
+
+@media (max-aspect-ratio: 3/5) {
+  [data-celebrating="true"] .flag { --lift: 1.85; }
+}
+
+@media (max-aspect-ratio: 1/2) {
+  [data-celebrating="true"] .flag { --lift: 2.6; }
+}
+
+@media (min-aspect-ratio: 17/10) {
+  [data-celebrating="true"] .flag { --lift: 1.1; }
+}

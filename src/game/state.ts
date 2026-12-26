@@ -82,6 +82,12 @@ export function remainingGaps({ timeline, miss }: GameState) {
   return miss?.range ?? { first: 0, last: timeline.length };
 }
 
+// A final timeout also raises the flag, without rewarding an automatic placement.
+export function placementFeedbackId(game: GameState) {
+  if (game.screen === Screen.Complete && game.miss?.hint === Hint.Timeout) return game.puzzle.lineup.at(-1)?.id;
+  return game.highlight?.id;
+}
+
 function play(game: GameState, now: number): GameState {
   let clock: TurnClock = { ...game.clock, untimed: true };
   if (game.timeline.length) clock = resume(game.clock, now);
@@ -130,8 +136,8 @@ function place(game: GameState, now: number, gap?: number): GameState {
 
 export function gameReducer(game: GameState, action: GameAction & { at: number }): GameState {
   if (action.type === Action.ClearPlacement) {
-    if (game.highlight?.id !== action.id) return game;
-    return { ...game, highlight: undefined };
+    if (placementFeedbackId(game) !== action.id) return game;
+    return { ...game, highlight: undefined, miss: undefined };
   }
   if (action.type === Action.NewDay) {
     if (action.puzzle.date <= game.puzzle.date) return game;
@@ -151,7 +157,7 @@ export function gameReducer(game: GameState, action: GameAction & { at: number }
   switch (action.type) {
     case Action.Play:
       if (game.screen !== Screen.Landing) return game;
-      if (game.status === RoundStatus.Finished) return { ...game, screen: Screen.Complete };
+      if (game.status === RoundStatus.Finished) return { ...game, screen: Screen.Complete, miss: undefined };
       return play(game, now);
     case Action.Pause:
       return { ...game, clock: pause(game.clock, now) };

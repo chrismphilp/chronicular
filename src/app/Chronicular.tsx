@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Scenery } from "@/art/Scenery";
 import { preloadSprites } from "@/art/sprites";
 import { useGame } from "@/game/useGame";
 import type { Puzzle } from "@/game/puzzle";
-import { Action, Screen } from "@/game/state";
+import { Action, placementFeedbackId, Screen } from "@/game/state";
 import { Landing } from "@/landing/Landing";
 import { Header } from "@/ui/Header";
-import { Theme } from "@/ui/theme";
+import { usePreferences } from "@/ui/usePreferences";
 import { Game } from "@/play/Game";
+import { useGameSounds } from "@/play/useGameSounds";
 import { useScores } from "@/scores/useScores";
 
 type Props = { puzzle: Puzzle; parade: ReactNode; scoresUrl?: string };
@@ -17,7 +18,10 @@ type Props = { puzzle: Puzzle; parade: ReactNode; scoresUrl?: string };
 export function Chronicular({ puzzle, parade, scoresUrl }: Props) {
   const { game, dispatch } = useGame(puzzle);
   const scores = useScores(game, scoresUrl);
-  const [theme, setTheme] = useState(Theme.Light);
+  const preferences = usePreferences();
+  useGameSounds(game, preferences.sound);
+  const celebrating = game.screen === Screen.Complete && Boolean(placementFeedbackId(game));
+
   useEffect(() => {
     // The restore script already requested the standing figures. A completed
     // puzzle won't need the seated poses.
@@ -25,14 +29,13 @@ export function Chronicular({ puzzle, parade, scoresUrl }: Props) {
   }, [game.puzzle.lineup]);
 
   return (
-    <main data-screen={game.screen} data-theme={theme}>
+    <main data-screen={game.screen} data-theme={preferences.theme} data-celebrating={celebrating}>
       <Scenery />
       <Header
         date={game.puzzle.date}
         screen={game.screen}
         dispatch={dispatch}
-        theme={theme}
-        onTheme={setTheme}
+        {...preferences}
       />
       {game.screen === Screen.Landing && (
         <Landing

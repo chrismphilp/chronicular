@@ -30,6 +30,10 @@
   background: #ffffff59;
 }
 .track [data-filled="true"] { background: var(--track); }
+.track[data-perfect="true"] [data-filled="true"] {
+  background: var(--gold);
+  box-shadow: inset 2px 2px #fff4b6, inset -2px -2px #e29928;
+}
 .track [data-current="true"] { background: var(--gold); scale: 1.24; }
 
 .track [data-spark="true"]::after {

@@ -31,6 +31,9 @@ test("only the completed result is stored and it locks other open tabs", async (
   await page.goto("/");
   await finish(page, today);
   await expect(other.getByText("100 / 100 points")).toBeVisible();
+  await expect(page.locator('[data-perfect="true"] [data-filled="true"]')).toHaveCount(7);
+  await expect(other.locator('[data-perfect="true"] [data-filled="true"]')).toHaveCount(7);
+  await expect(other.getByRole("main")).toHaveAttribute("data-celebrating", "false");
   await expect(other.locator("[data-gap]")).toHaveCount(0);
   const storage = await page.evaluate(() => ({ ...localStorage }));
   expect(Object.keys(storage).sort()).toEqual([StorageKey.Completion, StorageKey.History, StorageKey.Instructions]);
@@ -120,6 +123,8 @@ test("unavailable storage still leaves the current tab locked", async ({ page, r
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Got it" }).press("Enter");
+  await page.getByRole("button", { name: "Switch to dark mode" }).press("Enter");
+  await expect(page.getByRole("main")).toHaveAttribute("data-theme", "dark");
   await finish(page, today);
   await page.getByRole("button", { name: "Chronicular home" }).press("Enter");
   await page.getByRole("button", { name: "View results" }).press("Enter");

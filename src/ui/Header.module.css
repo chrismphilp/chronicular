@@ -32,7 +32,7 @@
 .control::before {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: -6px -4px;
 }
 
 .control svg { width: 56%; margin-bottom: 2px; }
@@ -62,6 +62,15 @@
   .control { width: 33px; border-width: 2px; }
 }
 
-@media (max-width: 360px) and (min-height: 661px) {
-  .calendar { font-size: 5vw; }
+@media (max-width: 410px) {
+  .calendar { font-size: min(18px, 4.8vw); }
+  .controls { gap: 6px; }
+  .control { width: min(36px, 10vw); }
+  .control::before { inset: -7px -5px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) and (max-width: 700px) {
+  .header { inset-inline: 2.5vw; }
+  .control { width: min(33px, 5.5vw); }
+  .controls { gap: 6px; }
 }

@@ -54,6 +54,7 @@ main[data-screen="complete"] > :not([data-scenery]) {
   transition: opacity .16s ease-out;
 }
 
+html[data-theme="dark"] main,
 main[data-theme="dark"] {
   color-scheme: dark;
   --ink: #fffbec;

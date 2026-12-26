@@ -7,6 +7,9 @@ export function RestoreGuard({ puzzle }: { puzzle: Puzzle }) {
   const figures = puzzle.lineup.map(({ sprites }) => sprites.standing);
   const script = `
     try {
+      if (localStorage.getItem("${StorageKey.Theme}") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
       const saved = JSON.parse(localStorage.getItem("${StorageKey.Completion}"));
       if (saved?.date === "${puzzle.date}") {
         document.documentElement.dataset.restoring = "";
