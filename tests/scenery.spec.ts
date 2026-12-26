@@ -11,7 +11,7 @@ function animatedDetails(page: Page) {
 test("the harbour keeps its breeze in both themes and only blinks at night", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const shared = ["wave", "rise", "flicker", "shimmer", "drift"];
+  const shared = ["wave", "rise", "flicker", "shimmer", "drift", "lap", "froth"];
   const night = ["dim", "twinkle", "lightsOut"];
 
   const day = await animatedDetails(page);

@@ -1,4 +1,37 @@
-/* Only the highlights on the outer edges move. */
+/* The taller shoreline during play needs less travel behind the names. */
+.wash { --reach: 4px; }
+[data-screen="playing"] .wash { --reach: 2px; }
+
+.wash > * {
+  animation: lap 9s ease-in-out infinite;
+}
+
+/* The shallow edge follows the swell, with foam breaking across the bay. */
+.wash use:nth-child(2) {
+  --reach: 2px;
+  animation-delay: -.15s;
+}
+
+.wash path {
+  animation-name: lap, froth;
+}
+
+.wash path:first-of-type { animation-delay: -.4s; }
+.wash path:last-of-type { animation-delay: -.8s; }
+
+/* A longer retreat after each rush of water, the second one smaller. */
+@keyframes lap {
+  0%, 100% { transform: translateY(calc(-1 * var(--reach))); }
+  20% { transform: translateY(var(--reach)); }
+  53% { transform: translateY(calc(-.75 * var(--reach))); }
+  71% { transform: translateY(calc(.5 * var(--reach))); }
+}
+
+@keyframes froth {
+  0%, 53%, 100% { opacity: .35; }
+  20%, 71% { opacity: 1; }
+}
+
 .glints use:nth-child(3n + 1) {
   animation: drift 5.8s ease-in-out infinite alternate;
 }

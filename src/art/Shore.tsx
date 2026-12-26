@@ -26,10 +26,14 @@ export function Shore() {
         <path fill="var(--wave)" opacity=".55" d="M0 24h34v1H0zm69 5h21v1H69zm33 11h29v1h-29zm24 4h15v1h-15zm36 2h23v1h-23zm33 10h35v1h-35zm49 4h13v1h-13zm210-1h34v1h-34zm78-6h19v1h-19zm34-10h25v1h-25zm30-11h33v1h-33zm19-10h5v1h-5zm37-4h47v1h-47z"/>
       </g>
 
-      {/* The water and snow follow the same stepped outline. */}
-      <use href="#tide" y="-9" fill="var(--foam)" opacity=".45"/>
-      <use href="#tide" y="-4" fill="var(--ice)"/>
-      <path fill="var(--foam)" d="M12 32h23v1H12zm21 6h12v1H33zm13 2h20v2H46zm47 8h31v1H93zm17 3h18v2h-18zm30 4h22v2h-22zm21 4h17v1h-17zm55 5h46v1h-46zm47 4h22v1h-22zm40 3h30v1h-30zm84-2h12v2h-12zm38-1h8v1h-8zm35-4h26v1h-26zm50-2h39v1h-39zm48-7h17v2h-17zm36-5h39v1h-39zm51-5h26v1h-26zm38-9h20v2h-20z"/>
+      {/* The shallows and foam wash up to the fixed snow line. */}
+      <g className={styles.wash} fill="var(--foam)">
+        <use href="#tide" y="-9" opacity=".45"/>
+        <use href="#tide" y="-4" fill="var(--ice)"/>
+        <path d="M12 32h23v1H12zm21 6h12v1H33zm13 2h20v2H46zm47 8h31v1H93zm17 3h18v2h-18zm30 4h22v2h-22zm21 4h17v1h-17z"/>
+        <path d="M216 64h46v1h-46zm47 4h22v1h-22zm40 3h30v1h-30zm84-2h12v2h-12zm38-1h8v1h-8zm35-4h26v1h-26z"/>
+        <path d="M510 62h39v1h-39zm48-7h17v2h-17zm36-5h39v1h-39zm51-5h26v1h-26zm38-9h20v2h-20z"/>
+      </g>
       <use href="#tide" fill="var(--snow)"/>
       <use href="#tide" y="2" fill="var(--ledge)"/>
       <use href="#tide" y="5" fill="var(--ridge)"/>
