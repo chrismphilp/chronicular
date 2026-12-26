@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { StorageKey } from "../src/game/completion";
 import { validSubmission } from "../src/game/score";
 import { dailyPuzzle } from "../src/game/schedule";
 import { londonDay, nextMidnight } from "../src/game/london";
@@ -24,16 +25,17 @@ test("only the completed result is stored and it locks other open tabs", async (
   await other.getByRole("button", { name: "Play daily" }).press("Enter");
   await other.locator("[data-gap]").press("Enter");
   await expect(other.locator("figure")).toHaveCount(1);
-  expect(await other.evaluate(() => localStorage.length)).toBe(0);
+  expect(await other.evaluate(() => Object.keys(localStorage))).toEqual([StorageKey.Instructions]);
 
   await page.goto("/");
   await finish(page, today);
   await expect(other.getByText("100 / 100 points")).toBeVisible();
   await expect(other.locator("[data-gap]")).toHaveCount(0);
-  const items = await page.evaluate(() => Object.values(localStorage).map((item) => JSON.parse(item)));
-  expect(items).toHaveLength(1);
-  expect(items[0]).toMatchObject({ date: today.date, guesses: 7, timeouts: 0 });
-  expect(validSubmission(items[0])).toBe(true);
+  const storage = await page.evaluate(() => ({ ...localStorage }));
+  expect(Object.keys(storage).sort()).toEqual([StorageKey.Completion, StorageKey.Instructions]);
+  const saved = JSON.parse(storage[StorageKey.Completion]);
+  expect(saved).toMatchObject({ date: today.date, guesses: 7, timeouts: 0 });
+  expect(validSubmission(saved)).toBe(true);
   await expect(page.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("100");
   await expect(other.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("100");
 });
@@ -65,6 +67,7 @@ test("unavailable storage still leaves the current tab locked", async ({ page, r
     });
   });
   await page.goto("/");
+  await page.getByRole("button", { name: "Got it" }).press("Enter");
   await finish(page, today);
   await page.getByRole("button", { name: "Chronicular home" }).press("Enter");
   await page.getByRole("button", { name: "View results" }).press("Enter");

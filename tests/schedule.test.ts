@@ -24,6 +24,15 @@ test("the Boxing Day lineup preserves the order already in play", async () => {
   ]);
 });
 
+test("27 December starts with Joan of Arc and keeps all seven births within 150 years", async () => {
+  const { lineup } = await dailyPuzzle("2026-12-27");
+  assert.equal(lineup[0].id, "joan");
+  assert.equal(lineup[0].approximate, true);
+  const years = lineup.map(({ year }) => year);
+  assert.ok(Math.max(...years) - Math.min(...years) <= 150);
+  assert.notDeepEqual(years, years.toSorted((a, b) => a - b));
+});
+
 test("28 December opens with Muhammad Ali followed by six figures born from 1881 to 1897", async () => {
   const [ali, ...others] = (await dailyPuzzle("2026-12-28")).lineup;
   assert.equal(ali.id, "ali");

@@ -8,7 +8,9 @@ Use a mouse or touch to drag from the throne. Tap a plus sign to place the curre
 
 You have 30 seconds per person. The three clues beside the throne describe their work, their impact and something about their life. Wrong guesses leave the clock running. At zero the game places that person and starts the next turn. Both a wrong guess and a timeout cost 5 points. A perfect game takes seven guesses and scores 100 points.
 
-The top-right buttons switch between daylight and night and open the rules. The timer pauses while you read the rules or return to the title screen. The theme stays in effect until you change it or refresh. The same seven people appear in the same sequence for everyone that day.
+The first visit opens an [illustrated guide](docs/how-to-play.png). Players with a saved result skip it. The browser records the first visit in `chronicular:instructions:v1`.
+
+Use the question mark at the top right to reopen the guide and the button beside it to switch between daylight and night. The timer pauses while you read the rules or return to the title screen. The theme stays in effect until you change it or refresh. The same seven people appear in the same sequence for everyone that day.
 
 ## One game a day
 
@@ -38,9 +40,9 @@ The Worker uses the London date to select today's counts. It returns at most 21 
 | `sprites.seated` | Path from the site root to the figure on the throne |
 | `sprites.standing` | Path for dragging and the timeline |
 
-The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. Their [sources](docs/clues.md#christmas-day) cover birth dates and clues.
+The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill, [27 December](src/data/puzzles/2026-12-27.json) with Joan of Arc and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. Their [sources](docs/clues.md) cover birth dates and clues.
 
-To prepare a particular day, run `npm run puzzle:new -- 2026-12-27`. This saves the automatic draw to `src/data/puzzles/2026-12-27.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
+To prepare a particular day, run `npm run puzzle:new -- 2026-12-29`. This saves the automatic draw to `src/data/puzzles/2026-12-29.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
 
 The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to the reusable catalogue.
 

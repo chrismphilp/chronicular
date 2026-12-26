@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Rules } from "@/game/puzzle";
 import { score, type GameState } from "@/game/state";
 import { standing } from "@/scores/distribution";
@@ -6,9 +7,9 @@ import { NextPuzzle } from "./NextPuzzle";
 import { ScoreChart } from "./ScoreChart";
 import styles from "./Results.module.css";
 
-type Props = { game: GameState; scores: Scores };
+type Props = { game: GameState; scores: Scores; children: ReactNode };
 
-export function Results({ game, scores }: Props) {
+export function Results({ game, scores, children }: Props) {
   const points = score(game);
   let summary = `${Rules.Figures} figures in ${game.guesses} guesses`;
   if (game.timeouts) {
@@ -33,6 +34,7 @@ export function Results({ game, scores }: Props) {
           </p>
         )}
       </div>
+      {children}
       <NextPuzzle date={game.puzzle.date} />
     </section>
   );

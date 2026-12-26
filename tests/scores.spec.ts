@@ -62,6 +62,12 @@ test("a zero score can inspect the first and last bars without changing the resu
   await expect(page.getByText("First to finish today!")).toBeVisible();
   const box = await chart.boundingBox();
   if (!box) throw new Error("Chart not visible");
+  const figureTops = await page.locator("figure img, figcaption").evaluateAll((elements) =>
+    elements.map((element) => element.getBoundingClientRect().top),
+  );
+  expect(figureTops.length).toBeGreaterThan(0);
+  expect(box.y + box.height).toBeLessThan(Math.min(...figureTops));
+
   for (const x of [box.x + 3, box.x + box.width - 3]) {
     const y = box.y + box.height / 2;
     if (isMobile) await page.touchscreen.tap(x, y);

@@ -1,8 +1,10 @@
 .results {
   position: absolute;
-  inset: 65% 0 0;
+  inset: 0;
   display: grid;
-  grid-template-rows: 1fr 29%;
+  /* Score panel, timeline, next puzzle. Leave the skyline clear above. */
+  grid-template-rows: 23% 38% 9%;
+  align-content: end;
   justify-items: center;
   text-align: center;
 }
@@ -52,10 +54,7 @@
 }
 
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
-  .results {
-    top: 63%;
-    grid-template-rows: 1fr 19%;
-  }
+  .results { grid-template-rows: 29% 40% 7%; }
 
   .panel {
     width: 92vw;
@@ -72,7 +71,7 @@
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
-  .results { top: 65%; grid-template-rows: 1fr 25%; }
+  .results { grid-template-rows: 26% 37% 9%; }
   .panel { width: 85vw; padding-block: 1.6vh 1.8vh; border-width: 2px; }
   .summary h2 { font-size: min(4.4vw, 6vh); }
   .rank { font-size: min(3.4vw, 4.8vh); margin-top: .5vh; }

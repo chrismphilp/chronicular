@@ -42,6 +42,16 @@ The game marks estimated birth years with `c.` and uses the year shown when chec
 | Aristotle | 384 BCE | [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/aristotle/) · [University of Idaho](https://www.lib.uidaho.edu/digital/turning/pdf/Aristotle.pdf) · [History of Animals](https://classics.mit.edu/Aristotle/history_anim.9.ix.html) |
 | Caligula | 12 CE | [Livius](https://www.livius.org/articles/person/caligula) · [World History Encyclopedia](https://www.worldhistory.org/Caligula/) · [Aqueducts](https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP%2A/Aqua_Claudia.html) |
 
+## 27 December
+
+Joan of Arc, Leonardo da Vinci, Henry VIII and Elizabeth I use the regular catalogue above.
+
+| Figure | Birth year used | References |
+| --- | --- | --- |
+| Christopher Columbus | 1451 | [The Mariners’ Museum](https://exploration.marinersmuseum.org/subject/christopher-columbus/) |
+| Michelangelo | 1475 | [National Gallery](https://www.nationalgallery.org.uk/artists/michelangelo) · [The V&A on David and its marble](https://www.vam.ac.uk/articles/the-story-of-michelangelos-david) |
+| Suleiman I | 1494 | [TDV Encyclopaedia of Islam](https://islamansiklopedisi.org.tr/suleyman-i) · [The Met on his legal reforms](https://www.metmuseum.org/it/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two/the-ottoman-empire) · [Museum With No Frontiers on his poetry](https://islamicart.museumwnf.org/database_item.php?id=object%3Bepm%3Bde%3Bmus21%3B5%3Ben) |
+
 ## 28 December
 
 | Figure | Birth year used | References |

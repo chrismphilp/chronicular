@@ -1,0 +1,16 @@
+.example {
+  width: 100%;
+  background: linear-gradient(#9ec9e2, #e1f3ff 64%);
+  border: 2px solid var(--button-ink);
+  image-rendering: pixelated;
+  font: 500 16px var(--mono);
+}
+
+[data-theme="dark"] .example {
+  background: linear-gradient(#24294f, #434e7c 64%);
+  --shine: #b3c7ff40;
+}
+
+.name {
+  font: 400 23px var(--pixel);
+}

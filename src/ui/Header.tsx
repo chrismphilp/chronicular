@@ -1,5 +1,6 @@
-import { useRef, type Dispatch } from "react";
+import { useLayoutEffect, useRef, type Dispatch } from "react";
 import { Book } from "@/art/Book";
+import { readCompletion, StorageKey } from "@/game/completion";
 import { Action, Screen, type GameAction } from "@/game/state";
 import { Calendar } from "./Calendar";
 import { Instructions } from "./Instructions";
@@ -17,6 +18,18 @@ type Props = {
 
 export function Header({ date, screen, dispatch, theme, onTheme }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    // A saved result also identifies players from before the guide was added.
+    if (readCompletion()) return;
+    try {
+      if (localStorage.getItem(StorageKey.Instructions)) return;
+      localStorage.setItem(StorageKey.Instructions, "1");
+    } catch {
+      // With storage blocked the guide can only be remembered for this page.
+    }
+    dialog.current?.showModal();
+  }, []);
 
   function showRules() {
     dispatch({ type: Action.Pause });

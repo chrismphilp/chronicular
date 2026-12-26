@@ -96,8 +96,8 @@
 }
 
 :is([data-screen="complete"], [data-restoring]) .scene {
-  --beach-height: 35%;
-  --foreground-height: min(15vw, 21vh);
+  --beach-height: 15%;
+  --foreground-height: min(15vw, 12vh);
 }
 
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
@@ -116,7 +116,7 @@
   }
 
   :is([data-screen="complete"], [data-restoring]) .scene {
-    --beach-height: 32%;
+    --beach-height: 12%;
     --foreground-height: min(14vw, 7vh);
   }
 }

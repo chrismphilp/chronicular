@@ -172,6 +172,27 @@ Bottom row, from LEFT to RIGHT:
 8. Keep the original astronaut unchanged as a style reference.
 ```
 
+### 27 December
+
+The [lineup in both poses](renaissance-figures.png) shows Joan of Arc, Christopher Columbus, Leonardo da Vinci, Michelangelo, Henry VIII, Suleiman I and Elizabeth I in birth order. The built-in image generator used [the regular catalogue](figures.png) as the reference for a single transparent sheet. Each new pose was exported as a 46-pixel-high indexed PNG with nearest-neighbour sampling, 16 colours and binary transparency.
+
+| Figure | Standing | Seated |
+| --- | --- | --- |
+| Christopher Columbus | [Standing](../public/art/figures/columbus-standing.png) | [Seated](../public/art/figures/columbus-seated.png) |
+| Michelangelo | [Standing](../public/art/figures/michelangelo-standing.png) | [Seated](../public/art/figures/michelangelo-seated.png) |
+| Suleiman I | [Standing](../public/art/figures/suleiman-standing.png) | [Seated](../public/art/figures/suleiman-seated.png) |
+
+```text
+Use case: style-transfer. Make ONE horizontal 3:1 transparent pixel-art sprite sheet for Chronicular. The attached catalogue is the exact visual style and pose reference. Output ONLY ONE ROW of THREE PAIRS, SIX separate sprites in total, a standing figure and the same person seated on the game's throne beside them. Replicate the second row of the style reference in layout, size, proportions, palette and rendering. Omit the captions and background. Each pair is in its own equally wide third of the transparent sheet. Keep generous even clear margins and a clear transparent gap between the standing and seated sprite. Keep all six the exact same scale on a single baseline. Show all feet. No clipping.
+
+From left to right:
+1. Christopher Columbus standing, then Columbus seated. Silver chin-length hair beneath a broad flat black Renaissance cap, small blank pale tan face, deep navy long sailor's coat with a red front and cream neckline, grey hose, brown shoes, small rolled parchment in hand.
+2. Michelangelo standing, then Michelangelo seated. Uncovered short curly brown hair and a dark brown beard in simple square blocks around a blank tan face, dusty russet tunic, muted ochre stonemason's apron with a little stone dust, dark leggings, boots. Holding a tiny stone mallet down at his side when standing.
+3. Suleiman I standing, then Suleiman seated. Tall bulbous white Ottoman turban with a tiny gold pin, small plain warm tan face and neat dark beard, long deep emerald green Ottoman kaftan with a dull gold sash and burgundy lining, dark leather shoes.
+
+Very important: copy the tiny, minimal, authentic 16-bit game sprite style of the existing sprites. Long vertical bodies, small heads, looking to the RIGHT in almost profile view in both poses, still and upright. Work as if the sprites were only 16 by 44 pixels, head only 5 pixels wide, in 12 colours, enlarged nearest neighbour. Blank flat tiny rectangular faces like the original sprites, NO eyes, mouth, nose or expression. No black outlines or stroke, no gradients, no painterly texture or soft shading. Sparse, large regions of solid flat muted color. Each seated person sits facing right, bent knees and flat feet, hand on armrest, on the SAME blocky high-backed dark petrol-teal stepped throne with ochre edging and rust upholstery from the reference. Copy the throne shape, scale and pose exactly. No text, letters, captions, extra figures, floor, shadows, ground, background or borders. True transparent alpha.
+```
+
 ### Muhammad Ali
 
 Ali opens [28 December](../src/data/puzzles/2026-12-28.json). The built-in image generator used both original 16-person sheets to make his [standing](../public/art/figures/ali-standing.png) and [seated](../public/art/figures/ali-seated.png) portraits together. Jack Dempsey’s original sprites remain available for future puzzles.

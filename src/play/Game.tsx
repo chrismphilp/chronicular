@@ -1,24 +1,34 @@
 import type { Dispatch } from "react";
 import { useDrag } from "@/drag/useDrag";
 import { Action, Screen, type GameAction, type GameState } from "@/game/state";
+import type { Scores } from "@/scores/useScores";
 import { Progress } from "./Progress";
+import { Results } from "./Results";
 import { Throne } from "./Throne";
 import { Timeline } from "./Timeline";
 
-type Props = { game: GameState; dispatch: Dispatch<GameAction> };
+type Props = { game: GameState; dispatch: Dispatch<GameAction>; scores: Scores };
 
-export function Game({ game, dispatch }: Props) {
+export function Game({ game, dispatch, scores }: Props) {
   function place(gap: number) {
     dispatch({ type: Action.Place, gap });
   }
 
   const drag = useDrag(game.timeline.length + 1, place);
+  const timeline = <Timeline game={game} drag={drag} onPlace={place} />;
 
   return (
     <>
       <Progress game={game} dispatch={dispatch} />
-      <Timeline game={game} drag={drag} onPlace={place} />
-      {game.screen === Screen.Playing && <Throne game={game} drag={drag} />}
+      {game.screen === Screen.Complete && (
+        <Results game={game} scores={scores}>{timeline}</Results>
+      )}
+      {game.screen === Screen.Playing && (
+        <>
+          {timeline}
+          <Throne game={game} drag={drag} />
+        </>
+      )}
     </>
   );
 }

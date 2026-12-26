@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-27",
+  "lineup": [
+    {
+      "id": "joan",
+      "name": "Joan of Arc",
+      "year": 1412,
+      "approximate": true,
+      "facts": [
+        "Helped lift the siege of Orléans.",
+        "Her victories helped Charles VII take the crown.",
+        "She prized her banner 40 times more than her sword."
+      ],
+      "sprites": {
+        "seated": "/art/figures/joan-seated.png",
+        "standing": "/art/figures/joan-standing.png"
+      }
+    },
+    {
+      "id": "henry",
+      "name": "Henry VIII",
+      "year": 1491,
+      "facts": [
+        "Ruled England and married six times.",
+        "He broke the English Church away from Rome.",
+        "One of his helmets has horns and a pair of glasses."
+      ],
+      "sprites": {
+        "seated": "/art/figures/henry-seated.png",
+        "standing": "/art/figures/henry-standing.png"
+      }
+    },
+    {
+      "id": "michelangelo",
+      "name": "Michelangelo",
+      "year": 1475,
+      "facts": [
+        "Painted the ceiling of the Sistine Chapel.",
+        "His David stood for freedom in Florence.",
+        "Two other sculptors had worked on that marble."
+      ],
+      "sprites": {
+        "seated": "/art/figures/michelangelo-seated.png",
+        "standing": "/art/figures/michelangelo-standing.png"
+      }
+    },
+    {
+      "id": "elizabeth",
+      "name": "Elizabeth I",
+      "year": 1533,
+      "facts": [
+        "Ruled England during the Spanish Armada.",
+        "Her navy helped fend off a Spanish invasion.",
+        "She called a French suitor her “frog”."
+      ],
+      "sprites": {
+        "seated": "/art/figures/elizabeth-seated.png",
+        "standing": "/art/figures/elizabeth-standing.png"
+      }
+    },
+    {
+      "id": "leonardo",
+      "name": "Leonardo da Vinci",
+      "year": 1452,
+      "facts": [
+        "Painted the Mona Lisa.",
+        "He showed how soft shadows could shape a smile.",
+        "He sketched a parachute shaped like a pyramid."
+      ],
+      "sprites": {
+        "seated": "/art/figures/leonardo-seated.png",
+        "standing": "/art/figures/leonardo-standing.png"
+      }
+    },
+    {
+      "id": "suleiman",
+      "name": "Suleiman I",
+      "year": 1494,
+      "facts": [
+        "Ruled the Ottoman Empire for 46 years.",
+        "His reforms earned him the title “Lawgiver”.",
+        "He wrote poems under the name Muhibbi."
+      ],
+      "sprites": {
+        "seated": "/art/figures/suleiman-seated.png",
+        "standing": "/art/figures/suleiman-standing.png"
+      }
+    },
+    {
+      "id": "columbus",
+      "name": "Christopher Columbus",
+      "year": 1451,
+      "facts": [
+        "Sailed west from Spain in search of Asia.",
+        "His voyages led to Spanish colonies in the Caribbean.",
+        "He trained as a wool weaver with his father."
+      ],
+      "sprites": {
+        "seated": "/art/figures/columbus-seated.png",
+        "standing": "/art/figures/columbus-standing.png"
+      }
+    }
+  ]
+}

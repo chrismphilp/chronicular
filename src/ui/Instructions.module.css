@@ -1,7 +1,8 @@
 .dialog {
   padding: 0;
-  width: min(480px, 90vw);
-  max-height: 90dvh;
+  width: min(460px, 92vw);
+  max-width: 94vw;
+  max-height: 94dvh;
   overflow: auto;
   color: var(--ink);
   border: 4px solid;
@@ -18,40 +19,43 @@
 }
 
 .inside {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
   text-align: center;
-  padding: 32px;
-  font: 500 clamp(14px, 2vw, 16px)/1.5 var(--mono);
+  padding: 24px 28px 30px;
+  font: 500 clamp(14px, 3.4vw, 16px)/1.45 var(--mono);
   box-shadow: inset 0 -6px var(--button-shadow), inset 0 0 0 5px var(--shine);
 }
 
 .inside img {
-  width: 58px;
+  width: 1em;
   height: auto;
   image-rendering: pixelated;
 }
 
 .inside h2 {
-  font-size: 2.7em;
-  margin-bottom: .4em;
-}
-
-.inside ol {
-  text-align: left;
-  padding-left: 1.6em;
-}
-
-.inside li {
-  margin-top: 14px;
-  padding-left: .3em;
-}
-
-.inside li::marker {
-  font: 400 1.5em/1 var(--pixel);
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  font-size: clamp(32px, 9vw, 44px);
 }
 
 .inside p {
-  font-size: .87em;
-  margin: 22px 0;
+  text-wrap: balance;
+}
+
+.inside summary {
+  color: var(--accent);
+  font: 400 24px/1 var(--pixel);
+  cursor: pointer;
+}
+
+.inside details p {
+  text-align: left;
+  text-wrap: pretty;
+  font-size: .92em;
+  margin-top: 12px;
   color: var(--ink-soft);
 }
 
@@ -67,7 +71,27 @@
 }
 
 .close svg { width: 16px; }
+.close:focus-visible { outline-offset: -6px; }
 
 @media (max-width: 450px) {
-  .inside { padding: 28px 20px; }
+  .inside { padding: 22px 16px 26px; gap: 14px; }
+  .close { top: 6px; right: 6px; }
+}
+
+@media (max-height: 600px) {
+  .inside { padding-block: 16px 22px; gap: 10px; }
+}
+
+@media (min-width: 540px) and (max-height: 560px) {
+  .dialog { width: min(760px, 94vw); }
+  .inside {
+    grid-template-columns: 1.1fr 1fr;
+    padding: 12px 16px 20px;
+    gap: 8px 16px;
+    font-size: clamp(13px, 2vw, 15px);
+  }
+  .inside h2 { grid-column: 1 / -1; font-size: 32px; }
+  .inside > svg { grid-area: 2 / 1 / 6; align-self: center; }
+  .inside button { font-size: 26px; }
+  .close { top: 0; right: 0; }
 }

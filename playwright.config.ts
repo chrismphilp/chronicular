@@ -1,4 +1,5 @@
 import { defineConfig } from "@playwright/test";
+import { StorageKey } from "./src/game/completion";
 
 const baseURL = "http://127.0.0.1:3185";
 
@@ -19,7 +20,15 @@ export default defineConfig({
       url: baseURL,
     },
   ],
-  use: { baseURL, trace: "retain-on-failure" },
+  use: {
+    baseURL,
+    trace: "retain-on-failure",
+    // Gameplay tests start after the one-time guide.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: baseURL, localStorage: [{ name: StorageKey.Instructions, value: "1" }] }],
+    },
+  },
   projects: [
     { name: "desktop", use: { browserName: "chromium" } },
     {

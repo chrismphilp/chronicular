@@ -9,6 +9,13 @@
   color: var(--ink);
 }
 
+.rail[data-complete="true"] {
+  position: relative;
+  inset: auto;
+  transform: none;
+  align-self: center;
+}
+
 [data-theme="light"] .rail {
   --ink: #0a1c32;
   --ink-soft: var(--ink);

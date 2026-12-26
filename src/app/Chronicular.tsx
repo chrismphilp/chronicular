@@ -10,7 +10,6 @@ import { Landing } from "@/landing/Landing";
 import { Header } from "@/ui/Header";
 import { Theme } from "@/ui/theme";
 import { Game } from "@/play/Game";
-import { Results } from "@/play/Results";
 import { useScores } from "@/scores/useScores";
 
 type Props = { puzzle: Puzzle; parade: ReactNode; scoresUrl?: string };
@@ -39,9 +38,8 @@ export function Chronicular({ puzzle, parade, scoresUrl }: Props) {
         />
       )}
       {game.screen !== Screen.Landing && (
-        <Game key={`${game.screen}-${game.timeouts}`} game={game} dispatch={dispatch} />
+        <Game key={`${game.screen}-${game.timeouts}`} game={game} dispatch={dispatch} scores={scores} />
       )}
-      {game.screen === Screen.Complete && <Results game={game} scores={scores} />}
     </main>
   );
 }
