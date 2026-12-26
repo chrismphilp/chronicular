@@ -1,15 +1,17 @@
 import { chromium } from "@playwright/test";
 import { StorageKey } from "../src/game/completion.ts";
-import { previewImages } from "../src/site.ts";
+import { previewImages, siteUrl } from "../src/site.ts";
 
 // Reuse the landing artwork and fixed cast, independent of today's puzzle.
-// Keep the lettering inside the centre 630px even on the wide card.
+// Keep the wordmark centred and leave the description to the chat app.
 const framing = `
-  main[data-screen] > header, main[data-screen] > :has(> button) { display: none; }
+  main[data-screen] > header, main[data-screen] > :has(> button), main[data-screen] > :has(> h1) p {
+    display: none;
+  }
   main [data-scenery] {
-    --shore: 305px;
-    --beach-height: 192px;
-    --reflection-depth: 210px;
+    --shore: 319px;
+    --beach-height: 112px;
+    --reflection-depth: 248px;
     --foreground-height: 183px;
   }
   main [data-scenery] > div:first-child {
@@ -18,20 +20,12 @@ const framing = `
     --shallows: #364881;
   }
 
-  main[data-screen] > :has(> h1) { top: 28px; width: 540px; }
+  main[data-screen] > :has(> h1) { top: 36px; width: 540px; }
   main[data-screen] > :has(> h1) > div { gap: 18px; margin-bottom: 4px; }
   main[data-screen] > :has(> h1) > div img { width: 72px; }
   main[data-screen] > :has(> h1) > div::before, main[data-screen] > :has(> h1) > div::after { width: 165px; }
-  main[data-screen] > :has(> h1) p {
-    position: absolute;
-    inset: 509px 0 auto;
-    margin: 0;
-    color: #fff2c9;
-    font-size: 49px;
-    text-shadow: 0 3px #131d3e;
-  }
 
-  main > :has(> [data-person]) { bottom: 138px; width: 896px; --figure: 138px; }
+  main > :has(> [data-person]) { bottom: 86px; width: 896px; --figure: 160px; }
   main [data-person]::after { width: 13px; border-width: 3px; }
   main[data-screen] [aria-hidden] > [data-person] > div { height: var(--figure); bottom: 18px; }
   main [data-person] img {
@@ -40,12 +34,11 @@ const framing = `
 
   @media (orientation: portrait) {
     main [data-scenery] {
-      --foreground-height: 108px;
-      --shore: 329px;
+      --foreground-height: 78px;
+      --shore: 343px;
     }
-    main[data-screen] > :has(> h1) { top: 22px; }
-    main[data-screen] > :has(> h1) p { top: 522px; font-size: 44px; }
-    main > :has(> [data-person]) { width: 576px; --figure: 112px; }
+    main[data-screen] > :has(> h1) { top: 32px; }
+    main > :has(> [data-person]) { width: 534px; --figure: 124px; }
   }
 `;
 
@@ -65,7 +58,7 @@ try {
     await page.setViewportSize({ width, height: viewportHeight });
     await card.evaluate((element, h) => { element.style.height = `${h}px`; }, height);
     await page.evaluate(() => document.fonts.ready);
-    await card.screenshot({ path: `public${url}` });
+    await card.screenshot({ path: `public${new URL(url, siteUrl).pathname}` });
   }
 } finally {
   await browser.close();

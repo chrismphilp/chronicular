@@ -9,7 +9,9 @@ for (const userAgent of ["facebookexternalhit/1.1", "WhatsApp/2.22.20.72 A"]) {
       await page.goto("/");
       const meta = (property: string) => page.locator(`head meta[property="${property}"]`);
       await expect(meta("og:title")).toHaveAttribute("content", /Chronicular/);
-      await expect(meta("og:description")).toHaveAttribute("content", /\S/);
+      const description = "Place seven historical figures on a timeline.";
+      await expect(meta("og:description")).toHaveAttribute("content", description);
+      await expect(page.locator('head meta[name="twitter:description"]')).toHaveAttribute("content", description);
       await expect(meta("og:url")).toHaveAttribute("content", siteUrl);
       await expect(meta("og:image")).toHaveCount(2);
       for (const [index, image] of previewImages.entries()) {

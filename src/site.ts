@@ -8,6 +8,6 @@ const artwork = {
 
 // Some apps use only the first image and crop it for smaller previews.
 export const previewImages = [
-  { ...artwork, url: "/share/chronicular.png", width: 1200 },
-  { ...artwork, url: "/share/chronicular-square.png", width: 630 },
+  { ...artwork, url: "/share/chronicular.png?v=2", width: 1200 },
+  { ...artwork, url: "/share/chronicular-square.png?v=2", width: 630 },
 ];

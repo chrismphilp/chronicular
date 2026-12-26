@@ -8,7 +8,7 @@ The built-in image generator made the original standing sheet using the person b
 
 ## Link previews
 
-The [wide](../public/share/chronicular.png) and [square](../public/share/chronicular-square.png) cards use the moonlit harbour and the landing page’s fixed cast to avoid revealing the daily puzzle. Keep the wordmark and tagline within the centre square of the wide card for apps that crop the first image.
+The [wide](../public/share/chronicular.png) and [square](../public/share/chronicular-square.png) cards use the moonlit harbour and the landing page’s fixed cast to avoid revealing the daily puzzle. Keep the wordmark within the centre square of the wide card for apps that crop the first image. The description appears in the link preview, so leave it off the artwork.
 
 To refresh the cards after an art change, run `npm run build && npm run start`. With Playwright Chromium installed, run `node --experimental-transform-types scripts/renderSharePreviews.ts 3000` in a second terminal. Review both PNGs before committing them.
 

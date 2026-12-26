@@ -11,7 +11,7 @@ const jersey = localFont({
 });
 
 const title = "Chronicular — Daily History Game";
-const description = "Seven figures. One timeline. Can you put them in birth order and score 100?";
+const description = "Place seven historical figures on a timeline.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
