@@ -6,6 +6,12 @@ Use the original 16 figures as the style reference for every new cast. Match the
 
 The built-in image generator made the original standing sheet using the person beside the cabin in the supplied reference. The seated sheet uses the standing one as its source. Each original sheet has two rows of eight. Both served as references for [seven more figures](#nineteenth-century-figures) with standing poses in the top row and seated poses in the bottom row. The game ships individual low-resolution indexed PNG files in [public/art/figures/](../public/art/figures/) named `{id}-standing.png` and `{id}-seated.png`. The browser scales them with nearest-neighbour rendering.
 
+## Sprite library
+
+Open [the sprite library](sprites/index.html) from a checkout to find a figure by name or ID. It reads the [original files](../public/art/figures/) directly, including retired figures. Select a pose to open its PNG, or replay an animation and inspect the complete WebP strip. The gallery works offline.
+
+Reuse the existing files for later puzzles. Keep both PNGs and any placement strip when a figure leaves a lineup. After adding artwork, run `npm run sprites` and commit the refreshed [index](sprites/catalogue.js) with the assets. Run `npm run sprites:export` to package the committed files as `chronicular-sprites.zip` at the repository root.
+
 ## Link previews
 
 The [wide](../public/share/chronicular.png) and [square](../public/share/chronicular-square.png) cards use the moonlit harbour and the landing page’s fixed cast to avoid revealing the daily puzzle. Keep the wordmark within the centre square of the wide card for apps that crop the first image. The description appears in the link preview, so leave it off the artwork.

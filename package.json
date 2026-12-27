@@ -9,6 +9,8 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "puzzle:new": "node --experimental-transform-types scripts/createPuzzle.ts",
+    "sprites": "node --experimental-transform-types scripts/indexSprites.ts",
+    "sprites:export": "git archive --format=zip --output=chronicular-sprites.zip HEAD:public/art/figures",
     "test": "node --experimental-transform-types --test tests/*.test.ts",
     "test:e2e": "next build && playwright test",
     "scores:dev": "wrangler d1 migrations apply chronicular-scores --local -c worker/wrangler.jsonc && wrangler dev --local -c worker/wrangler.jsonc --port 8787",

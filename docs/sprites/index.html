@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chronicular | Sprite library</title>
+  <link rel="icon" href="../../src/app/icon.svg">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="catalogue.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="../../src/app/icon.svg" alt="">Sprite library</h1>
+    <input type="search" aria-label="Find a figure" placeholder="Find a figure">
+    <button id="theme">Night</button>
+    <button id="replay">Replay all</button>
+  </header>
+  <main>
+    <p role="status"></p>
+    <ul></ul>
+  </main>
+  <template>
+    <li>
+      <h2></h2>
+      <code></code>
+      <div class="poses">
+        <a class="standing"><img alt="">Standing</a>
+        <a class="seated"><img alt="">Seated</a>
+        <button class="gesture"><span><img alt=""></span>Replay</button>
+      </div>
+      <a class="strip">Open frame strip</a>
+    </li>
+  </template>
+</body>
+</html>

@@ -121,6 +121,8 @@ The browser suite builds the production app and launches it on port 3185 with an
 
 ## Growing the catalogue
 
+Open the [sprite library](docs/sprites/index.html) locally to search the full cast, compare standing and seated poses and replay available animations. The [artwork guide](docs/artwork.md#sprite-library) covers reuse and export.
+
 Automatic draws alternate between the 11 people born in the 1800s and the 12 from other eras. This keeps the harder rounds in rotation and changes all seven people on consecutive dates. People can return on later days. The featured 24 December 2026 lineup spans just 69 birth years.
 
 The server builds the pools once and reads seven entries per draw. It sends those records with the page and renders the fixed title illustration. The browser loads at most 21 distinct sprite files per fresh page load, covering seven title poses and both poses for each person in the round. An open tab requests another draw only after the London date changes.
