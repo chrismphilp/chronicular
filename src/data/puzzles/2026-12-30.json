@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-30",
+  "lineup": [
+    {
+      "id": "marley",
+      "name": "Bob Marley",
+      "year": 1945,
+      "deathYear": 1981,
+      "facts": [
+        "Fronted the Jamaican band the Wailers.",
+        "He brought reggae to audiences around the world.",
+        "He got two rival political leaders to shake hands on stage."
+      ],
+      "sprites": {
+        "seated": "/art/figures/marley-seated.png",
+        "standing": "/art/figures/marley-standing.png"
+      }
+    },
+    {
+      "id": "josephine",
+      "name": "Empress Joséphine",
+      "year": 1763,
+      "deathYear": 1814,
+      "facts": [
+        "Born in Martinique, she became Napoleon’s first wife.",
+        "He crowned her Empress of the French at Notre-Dame.",
+        "She kept kangaroos and black swans at Malmaison."
+      ],
+      "sprites": {
+        "seated": "/art/figures/josephine-seated.png",
+        "standing": "/art/figures/josephine-standing.png"
+      }
+    },
+    {
+      "id": "castro",
+      "name": "Fidel Castro",
+      "year": 1926,
+      "deathYear": 2016,
+      "facts": [
+        "Led the Cuban Revolution against Batista.",
+        "He agreed to host Soviet nuclear missiles in Cuba.",
+        "He once spoke at the UN for four hours and 29 minutes."
+      ],
+      "sprites": {
+        "seated": "/art/figures/castro-seated.png",
+        "standing": "/art/figures/castro-standing.png"
+      }
+    },
+    {
+      "id": "pissarro",
+      "name": "Camille Pissarro",
+      "year": 1830,
+      "deathYear": 1903,
+      "facts": [
+        "Born on St Thomas, he painted French streets and farms.",
+        "He was the only artist in all eight Impressionist shows.",
+        "He painted one Paris street 14 times from a hotel window."
+      ],
+      "sprites": {
+        "seated": "/art/figures/pissarro-seated.png",
+        "standing": "/art/figures/pissarro-standing.png"
+      }
+    },
+    {
+      "id": "hamilton",
+      "name": "Alexander Hamilton",
+      "year": 1755,
+      "approximate": true,
+      "deathYear": 1804,
+      "facts": [
+        "Born on Nevis, he became the first US Treasury secretary.",
+        "He helped establish America’s first national bank.",
+        "The US vice president shot him in a duel."
+      ],
+      "sprites": {
+        "seated": "/art/figures/hamilton-seated.png",
+        "standing": "/art/figures/hamilton-standing.png"
+      }
+    },
+    {
+      "id": "seacole",
+      "name": "Mary Seacole",
+      "year": 1805,
+      "deathYear": 1881,
+      "facts": [
+        "Learned herbal medicine from her mother in Jamaica.",
+        "She treated wounded soldiers in the Crimean War.",
+        "She built a hotel from driftwood and packing cases."
+      ],
+      "sprites": {
+        "seated": "/art/figures/seacole-seated.png",
+        "standing": "/art/figures/seacole-standing.png"
+      }
+    },
+    {
+      "id": "garvey",
+      "name": "Marcus Garvey",
+      "year": 1887,
+      "deathYear": 1940,
+      "facts": [
+        "Founded a movement for Black unity in Jamaica.",
+        "His Harlem newspaper reached readers in Africa and Europe.",
+        "His steamship company sold shares for $5 each."
+      ],
+      "sprites": {
+        "seated": "/art/figures/garvey-seated.png",
+        "standing": "/art/figures/garvey-standing.png"
+      }
+    }
+  ]
+}

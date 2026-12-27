@@ -54,9 +54,9 @@ The Worker uses the London date to select today's counts. It returns at most 21 
 | `sprites.seated` | Path from the site root to the figure on the throne |
 | `sprites.standing` | Path for dragging and the timeline |
 
-The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill, [27 December](src/data/puzzles/2026-12-27.json) with Joan of Arc and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. [29 December](src/data/puzzles/2026-12-29.json) opens with Freddie Mercury and Elizabeth II. Their [sources](docs/clues.md) cover birth dates and clues.
+The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill, [27 December](src/data/puzzles/2026-12-27.json) with Joan of Arc and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. [29 December](src/data/puzzles/2026-12-29.json) opens with Freddie Mercury and Elizabeth II. [30 December](src/data/puzzles/2026-12-30.json) opens with Bob Marley and Empress Joséphine. The seven Caribbean figures span about 190 birth years. Their [sources](docs/clues.md) cover birth dates and clues.
 
-To prepare a particular day, run `npm run puzzle:new -- 2026-12-30`. This saves the automatic draw to `src/data/puzzles/2026-12-30.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
+To prepare a particular day, run `npm run puzzle:new -- 2026-12-31`. This saves the automatic draw to `src/data/puzzles/2026-12-31.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
 
 The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to the reusable catalogue.
 

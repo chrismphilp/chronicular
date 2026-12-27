@@ -245,6 +245,41 @@ From left to right
 Match the original tiny minimalist 16-bit pixel art exactly. Tall narrow bodies, small heads, still upright poses looking to the RIGHT in near profile just like the supplied sprites. Work as if each standing person were 16 by 46 pixels with a head five pixels wide in 12 colours, enlarged nearest neighbour. Tiny blank flat rectangular faces without eyes, ears, nose, mouth or expression. Broad clean regions of solid muted flat colour. No outlines, gradients, painterly texture, dithering or soft shading. Seated people face right on the same high-backed, stepped dark petrol-teal throne with dull gold trim, rust upholstery and square armrest as the reference. Preserve its shape and scale. Each sits upright with bent knees, flat feet and a hand on the armrest. No lettering, logos, borders, shadows, floor, extra figures, captions or background. True transparent alpha.
 ```
 
+### 30 December
+
+The [Caribbean lineup](caribbean-lineup.png) shows the seven people in birth order. The built-in image generator made two sheets using the [original catalogue](figures.png) as a style reference. Mary Seacole, Camille Pissarro and Bob Marley came from the first sheet. The second supplied the four other portraits. Each person has a standing PNG and a seated PNG in [the figures directory](../public/art/figures/), both 46 pixels high with indexed colour and binary transparency.
+
+<details>
+<summary>First sheet using the 29 December portraits as a template</summary>
+
+```text
+Use case: style-transfer. Edit the supplied Chronicular history quiz catalogue. Image 1 is the exact 7 column template to edit. Image 2 is the style reference for the period clothing. Replace the cast in image 1 with these seven Caribbean-born people. Keep its very wide 2.6:1 composition, same positions, colours and upright poses. These are static portraits. Render on transparent alpha. Top row has SEVEN full-length standing people. Bottom row has the same SEVEN people seated in the SAME order on the original seven identical thrones. All face RIGHT in almost side profile. Keep each standing and seated pair in its own equally wide column, aligned top to bottom. Provide clear gutters all around, a wide gap between rows and absolutely no touching or clipping. Show all feet and the whole throne.
+From left to right in BOTH rows
+1. Joseph Bologne, warm dark brown skin, white powdered hair tied back in a low ponytail, elegant 18th-century deep mulberry long tailcoat with muted gold trim, white cravat and knee breeches, white stockings, black shoes. A little amber wooden violin held by his side when standing.
+2. Mary Seacole, older Jamaican woman with warm medium brown skin and dark hair under a little white lace bonnet, full bell-shaped long Victorian midnight-blue dress with white lace collar, red scarf at neck and tiny gold medals on chest, small leather doctor's bag when standing.
+3. Camille Pissarro, elderly pale man, long full silver-white beard, tan wide brimmed straw hat, olive painter’s jacket and dark trousers. A small oval artist's palette with three flecks of paint in one hand when standing.
+4. Arthur Lewis, older Black man with dark brown skin and a balding head with short silver hair on the sides, neat medium grey suit and burgundy tie, white shirt, black shoes. A closed brown book under his arm when standing.
+5. Celia Cruz, dark brown skin, striking high swept-up bright blue wig, gold earring, vivid coral-red floor-length stage gown with two tiers of gold-edged ruffles. A small dark microphone in her hand when standing.
+6. Roberto Clemente, brown-skinned Puerto Rican baseball player wearing a black baseball cap with yellow brim, plain cream vintage baseball jersey with black and gold cuffs, matching cream knee breeches, black knee socks with a yellow stripe, black cleats, holding a small tan baseball mitt when standing.
+7. Bob Marley, Jamaican reggae singer, warm medium brown skin, long thick black dreadlocks flowing to his shoulders, short dark beard, faded blue denim shirt with sleeves rolled up, dark jeans, brown boots, a small red gold and green wristband. An amber electric guitar by his side when standing.
+Match the original extremely sparse minimalist 16-bit pixel art exactly. Tall slim bodies, small heads, as if the standing portraits are just 16 by 46 pixels with heads only 6 pixels wide. Nearest neighbour, chunky square pixels in broad areas of solid flat colour. Absolutely blank flat rectangular faces with NO eyes, ears, nose, mouth or expression. Seated portraits have bent knees, hands on armrests and flat feet on the original high-backed stepped dark petrol-teal thrones with ochre edging, rust cushions and square armrests. Preserve the thrones and their proportions exactly. No lettering or labels, logos, borders, ground, shadows, outlines, gradients, extra people, texture or lighting effects. True transparent background.
+```
+</details>
+
+<details>
+<summary>Hamilton, Joséphine, Garvey and Castro</summary>
+
+```text
+Use case: style-transfer. Edit image 1, the Caribbean sheet for the Chronicular history quiz. Keep the pixel style and same right-facing poses. Replace the seven columns with FOUR equally spaced columns, one for each of the following four historical figures. Image 2 is the original sprite catalogue for clothing and throne reference. The output must be a landscape transparent sheet, 3:2 aspect ratio. These are static portraits. Exactly eight separate cutouts, in two rows of four. TOP row has all four people STANDING upright facing right, head to toe. BOTTOM row has the SAME four people in the SAME order each seated on the original throne facing right. Show all feet and the whole throne in every case. Leave generous clear transparent margins around each and clear gaps between the rows.
+Columns from left to right in BOTH rows
+1. Alexander Hamilton. Slender young American statesman with fair skin, swept back reddish brown hair tied in a short low ponytail with a black ribbon, navy blue American Revolutionary officer’s long tailcoat with buff gold lapels and cuffs, white neck cloth and cream knee breeches, tall black boots. Holds a little folded ivory parchment when standing.
+2. Empress Joséphine. Elegant French empress with warm fair skin, dark brown hair swept up with a high sparkling gold tiara. Long ivory high-waisted empire gown, gold belt and gold hem, a dramatic deep crimson velvet imperial mantle edged with white ermine at her shoulders down to the floor. Slim gold necklace. Her long ivory skirt is clearly visible in front of the dark red mantle. Bare hands.
+3. Marcus Garvey. Stocky Jamaican leader with very dark warm brown skin and a small moustache. Iconic black ceremonial bicorne hat with prominent upward sweeping red and white feather plume, magnificent dark navy formal military-style jacket with broad gold epaulettes, red diagonal sash and a few gold medals, dark trousers, black shoes.
+4. Fidel Castro. Adult Cuban leader with warm tan skin, a distinctive full blocky dark beard and olive green field cap with short peak. Plain olive-green military fatigue jacket with chest pockets, black belt, matching green trousers, dark boots. No weapons or accessories.
+Keep the chunky and minimalist style of the supplied sprites. Bodies tall and slim. Work as if each standing figure is only 16 by 46 square pixels across, head only 6 pixels wide, enlarged nearest neighbour. Blank flat rectangular faces with absolutely NO eyes, ears, nose, mouth or expression. Restrained muted palette, large solid areas of flat colour. No detailed decoration. Every seated person faces to the RIGHT with knees bent, feet flat and a hand on the armrest of the same high-backed stepped dark petrol-teal throne with ochre trim, rust upholstery and square armrests as the first image. Preserve that throne's proportions and colours exactly. No lettering, labels, borders, ground, shadows, outlines, gradients, texture, logos, scenery or extra figures. Transparent alpha background.
+```
+</details>
+
 ## Panorama
 
 ```text

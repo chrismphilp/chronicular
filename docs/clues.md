@@ -76,6 +76,20 @@ Joan of Arc, Leonardo da Vinci, Henry VIII and Elizabeth I use the regular catal
 | Neil Armstrong | 1930 | [NASA biography](https://www.nasa.gov/wp-content/uploads/2016/01/armstrong_neil.pdf#page=1) · [The Apollo 11 reflectors](https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/) · [Measuring the Moon’s orbit](https://www.nasa.gov/missions/apollo/apollo-11/the-apollo-experiment-that-keeps-on-giving/) · [The Wright Flyer](https://www.nasa.gov/history/120-years-ago-the-first-powered-flight-at-kitty-hawk/) |
 | Pelé | 1940 | [FIFA biography](https://publications.fifa.com/en/annual-report-2022/in-memoriam-2022/) · [FIFA on Brazil’s first title](https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/1005-35-days-to-go-226w-2948767) · [Santos on Pelé’s hat-trick and saves](https://www.santosfc.com.br/pele-fez-tres-e-foi-pro-gol/) |
 
+## 30 December
+
+The [Caribbean round](../src/data/puzzles/2026-12-30.json) opens with Bob Marley. The [portraits](caribbean-lineup.png) and the table below follow birth order. The Library of Congress gives 1755 or 1757 for Alexander Hamilton. The game uses the National Park Service estimate of c. 1755. Either year puts him before Joséphine.
+
+| Figure | Lifespan | Birthplace | References |
+| --- | --- | --- | --- |
+| Alexander Hamilton | c. 1755–1804 | Nevis | [Library of Congress](https://www.loc.gov/item/today-in-history/january-11/) · [National Park Service](https://home.nps.gov/articles/000/alexander-hamilton.htm) · [The first national bank](https://www.nps.gov/articles/000/establishing-the-first-bank.htm) |
+| Empress Joséphine | 1763–1814 | Martinique | [Fondation Napoléon](https://napoleon.org/en/young-historians/napodoc/limperatrice-josephine-1763-1814/) · [The coronation](https://www.napoleon.org/en/history-of-the-two-empires/timelines/life-of-josephine-marie-joseph-rose-de-tascher-de-la-pagerie/) · [The animals at Malmaison](https://musees-nationaux-malmaison.fr/chateau-malmaison/en/park-malmaison) |
+| Mary Seacole | 1805–1881 | Jamaica | [London Museum](https://www.londonmuseum.org.uk/collections/london-stories/mary-seacole-doctress-crimean-war/) · [BBC on building the British Hotel](https://downloads.bbc.co.uk/radio4/Homeschool_History/HH_Mary_Seacole.pdf#page=6) |
+| Camille Pissarro | 1830–1903 | St Thomas | [Thyssen-Bornemisza Museum](https://static.museothyssen.org/microsites/exposiciones/2013/pissarro/index_en.html) · [National Gallery of Art](https://www.nga.gov/artists/1791-camille-pissarro) · [The 14 views of Boulevard Montmartre](https://www.nationalgallery.org.uk/paintings/camille-pissarro-the-boulevard-montmartre-at-night) |
+| Marcus Garvey | 1887–1940 | Jamaica | [Jamaica Information Service](https://jis.gov.jm/information/heroes/marcus-mosiah-garvey/) · [PBS on his newspaper](https://www.pbs.org/blackpress/news_bios/newbios/nwsppr/Biogrphs/garvey/marcus.html) · [Smithsonian on Black Star Line shares](https://folklife-media.si.edu/docs/festival/program-book-articles/FESTBK1973_17.pdf#page=1) |
+| Fidel Castro | 1926–2016 | Cuba | [History](https://www.history.com/articles/fidel-castro) · [The missile agreement](https://history.state.gov/milestones/1961-1968/cuban-missile-crisis) · [United Nations on his 269-minute speech](https://www.un.org/en/video/fidel-castros-epic-1960-un-speech) |
+| Bob Marley | 1945–1981 | Jamaica | [Official biography](https://www.bobmarley.com/history/) · [The Wailers and the One Love Peace Concert](https://www.biography.com/musicians/bob-marley) |
+
 ## Dates in the figure dialog
 
 Each link covers the corresponding figure’s death. The estimate for [Jesus of Nazareth](https://www.worldhistory.org/Jesus_Christ/) reflects uncertainty about the date of the crucifixion. The [Library of Congress](https://blogs.loc.gov/headlinesandheroes/2019/10/amelia-earhart-mystery-and-true-heroine/) records when the search for Amelia Earhart ended and she was presumed dead. The [legal declaration](https://www.history.com/articles/what-happened-to-amelia-earhart) came later.

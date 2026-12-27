@@ -51,6 +51,16 @@ test("29 December opens with Queen’s singer and the Queen in the modern round"
   assert.ok(lineup.every(({ year }) => year >= 1900 && year < 2020));
 });
 
+test("30 December opens with Marley and Joséphine and keeps Caribbean births within 200 years", async () => {
+  const { lineup } = await dailyPuzzle("2026-12-30");
+  assert.deepEqual(lineup.map(({ id }) => id), [
+    "marley", "josephine", "castro", "pissarro", "hamilton", "seacole", "garvey",
+  ]);
+  assert.equal(lineup[4].approximate, true);
+  const years = lineup.map(({ year }) => year);
+  assert.ok(Math.max(...years) - Math.min(...years) <= 200);
+});
+
 test("scheduled days use the whole JSON file in its original order, with real sprites", async () => {
   const catalogue = new Map(figures.map((person) => [person.id, person]));
   for (const file of readdirSync("src/data/puzzles")) {
