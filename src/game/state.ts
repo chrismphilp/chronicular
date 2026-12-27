@@ -45,6 +45,7 @@ export type GameAction =
 export type GameState = {
   screen: Screen;
   status: RoundStatus;
+  restored: boolean;
   puzzle: Puzzle;
   timeline: Figure[];
   turns: Turn[];
@@ -61,6 +62,7 @@ export function initialState(puzzle: Puzzle): GameState {
     puzzle,
     screen: Screen.Landing,
     status: RoundStatus.Ready,
+    restored: false,
     timeline: [],
     turns: [],
     guesses: 0,
@@ -172,6 +174,7 @@ export function gameReducer(game: GameState, action: GameAction & { at: number }
         ...initialState(game.puzzle),
         screen: Screen.Complete,
         status: RoundStatus.Finished,
+        restored: true,
         timeline: game.puzzle.lineup.toSorted((a, b) => a.year - b.year),
         turns: action.result.turns ?? [],
         guesses,

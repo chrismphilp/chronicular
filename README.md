@@ -14,6 +14,8 @@ Use the question mark at the top right to reopen the guide and the button beside
 
 The speaker turns on optional sounds for placements, misses and completion. Sound starts off. The browser remembers your theme and sound choices between visits. A correct placement sends a ripple across the water and the castle flag celebrates a finished timeline. Both effects respect reduced motion. Score 100 to turn all seven progress diamonds gold.
 
+When you place a figure correctly, their gesture plays once and holds its [final pose](docs/placement-poses.png). Select the figure on the results screen to replay the gesture in their profile. Reduced motion keeps the standing sprite in both views.
+
 ## One game a day
 
 Seven new people arrive at midnight in London. The game uses the `Europe/London` calendar, so the two clock-change days last 23 and 25 hours. Open tabs close the old puzzle at midnight, even during a turn. If the next draw cannot load, the game retries on reconnection and every minute.
@@ -53,6 +55,7 @@ The Worker uses the London date to select today's counts. It returns at most 21 
 | `facts` | Three strings in order of work, impact and a surprising detail related to their work |
 | `sprites.seated` | Path from the site root to the figure on the throne |
 | `sprites.standing` | Path for dragging and the timeline |
+| `sprites.placement` | Optional path to the [16-frame WebP strip](docs/artwork.md#placement-animations) for a correct placement and the facts dialog |
 
 The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill, [27 December](src/data/puzzles/2026-12-27.json) with Joan of Arc and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. [29 December](src/data/puzzles/2026-12-29.json) opens with Freddie Mercury and Elizabeth II. [30 December](src/data/puzzles/2026-12-30.json) opens with Bob Marley and Empress Joséphine. The seven Caribbean figures span about 190 birth years. Their [sources](docs/clues.md) cover birth dates and clues.
 
@@ -125,9 +128,9 @@ Open the [sprite library](docs/sprites/index.html) locally to search the full ca
 
 Automatic draws alternate between the 11 people born in the 1800s and the 12 from other eras. This keeps the harder rounds in rotation and changes all seven people on consecutive dates. People can return on later days. The featured 24 December 2026 lineup spans just 69 birth years.
 
-The server builds the pools once and reads seven entries per draw. It sends those records with the page and renders the fixed title illustration. The browser loads at most 21 distinct sprite files per fresh page load, covering seven title poses and both poses for each person in the round. An open tab requests another draw only after the London date changes.
+The server builds the pools once and reads seven entries per draw. It sends those records with the page and renders the fixed title illustration. The browser loads at most 21 distinct sprite files per fresh page load, covering seven title poses and both poses for each person in the round. During play, it preloads the current figure’s animation when they reach the throne. An open tab requests another draw only after the London date changes.
 
-To add a figure, add a `Person` enum member and corresponding catalogue entry. Write three short clues in the order of work, impact and a surprising detail related to their work. Use a negative year for BCE, set `approximate` for estimates and avoid duplicate birth years. Add `{id}-seated.png` and `{id}-standing.png` to `public/art/figures/`. Publish roster changes at London midnight so that the same lineup is available when a player reopens a completed puzzle.
+To add a figure to the automatic draw, add a `Person` enum member and corresponding catalogue entry. Write three short clues in the order of work, impact and a surprising detail related to their work. Use a negative year for BCE, set `approximate` for estimates and avoid duplicate birth years. Add `{id}-seated.png`, `{id}-standing.png` and `{id}-placement.webp` to `public/art/figures/`. Publish roster changes at London midnight so that the same lineup is available when a player reopens a completed puzzle.
 
 The [artwork notes](docs/artwork.md) describe the landscape layers and include the prompts for the character sheets. Historical references for approximate dates include [Cleopatra](https://www.worldhistory.org/Cleopatra_VII/), [Genghis Khan](https://artsandculture.google.com/story/mQUxDh8p8iesaw) and [Joan of Arc](https://forteressechinon.fr/en/discover-fortress/its-great-characters/joan-of-arc).
 

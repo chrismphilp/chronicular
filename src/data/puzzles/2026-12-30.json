@@ -13,7 +13,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/marley-seated.png",
-        "standing": "/art/figures/marley-standing.png"
+        "standing": "/art/figures/marley-standing.png",
+        "placement": "/art/figures/marley-placement.webp"
       }
     },
     {
@@ -28,7 +29,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/josephine-seated.png",
-        "standing": "/art/figures/josephine-standing.png"
+        "standing": "/art/figures/josephine-standing.png",
+        "placement": "/art/figures/josephine-placement.webp"
       }
     },
     {
@@ -43,7 +45,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/castro-seated.png",
-        "standing": "/art/figures/castro-standing.png"
+        "standing": "/art/figures/castro-standing.png",
+        "placement": "/art/figures/castro-placement.webp"
       }
     },
     {
@@ -58,7 +61,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/pissarro-seated.png",
-        "standing": "/art/figures/pissarro-standing.png"
+        "standing": "/art/figures/pissarro-standing.png",
+        "placement": "/art/figures/pissarro-placement.webp"
       }
     },
     {
@@ -74,7 +78,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/hamilton-seated.png",
-        "standing": "/art/figures/hamilton-standing.png"
+        "standing": "/art/figures/hamilton-standing.png",
+        "placement": "/art/figures/hamilton-placement.webp"
       }
     },
     {
@@ -89,7 +94,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/seacole-seated.png",
-        "standing": "/art/figures/seacole-standing.png"
+        "standing": "/art/figures/seacole-standing.png",
+        "placement": "/art/figures/seacole-placement.webp"
       }
     },
     {
@@ -104,7 +110,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/garvey-seated.png",
-        "standing": "/art/figures/garvey-standing.png"
+        "standing": "/art/figures/garvey-standing.png",
+        "placement": "/art/figures/garvey-placement.webp"
       }
     }
   ]

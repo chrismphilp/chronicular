@@ -76,5 +76,5 @@ test("a blocked clipboard offers selected text and restores focus to Share Resul
   await activate(dialog.getByRole("button", { name: "Close" }), isMobile);
   await expect(dialog).toBeHidden();
   await expect(share).toBeFocused();
-  await expect(page.getByText("90 / 100 points")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "90 / 100 points" })).toBeVisible();
 });

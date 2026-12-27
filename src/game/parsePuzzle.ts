@@ -7,6 +7,12 @@ function hasText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+function checkSprite(path: unknown, pose: string, name: string) {
+  if (!hasText(path) || !path.startsWith("/art/figures/")) {
+    throw new Error(`${name} needs a local ${pose} sprite`);
+  }
+}
+
 function checkFigure(person: Figure, date: string) {
   if (!hasText(person?.id) || !hasText(person.name) || !Number.isInteger(person.year)) {
     throw new Error(`${date} needs an ID, name and integer birth year for each figure`);
@@ -25,12 +31,8 @@ function checkFigure(person: Figure, date: string) {
   if (!Array.isArray(facts) || facts.length !== 3 || !facts.every(hasText) || new Set(facts).size !== 3) {
     throw new Error(`${person.name} needs three facts`);
   }
-  for (const pose of Object.values(Pose)) {
-    const path = sprites?.[pose];
-    if (!hasText(path) || !path.startsWith("/art/figures/")) {
-      throw new Error(`${person.name} needs a local ${pose} sprite`);
-    }
-  }
+  for (const pose of Object.values(Pose)) checkSprite(sprites?.[pose], pose, person.name);
+  if (sprites.placement !== undefined) checkSprite(sprites.placement, "placement", person.name);
 }
 
 export function parsePuzzle(record: unknown, date: string): Puzzle {

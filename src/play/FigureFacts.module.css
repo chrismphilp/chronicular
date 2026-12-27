@@ -19,6 +19,21 @@
   height: clamp(64px, 15vh, 100px);
 }
 
+/* Keep the name still and clear of Joan's sword throughout the gesture. */
+@media (prefers-reduced-motion: no-preference) {
+  .profile[data-animated="true"] {
+    --height: clamp(64px, min(21vw, 15vh), 100px);
+    --portrait-width: calc(var(--height) * .8);
+  }
+
+  .profile[data-animated="true"] .sprite {
+    flex: none;
+    width: calc(var(--height) * .68);
+    height: var(--height);
+    margin-right: calc(var(--height) * .12);
+  }
+}
+
 .profile h2 {
   padding-right: 28px;
   margin-bottom: 6px;
@@ -46,7 +61,7 @@
 }
 
 @media (width < 320px) {
-  .profile { display: grid; grid-template-columns: 46px 1fr; }
+  .profile { display: grid; grid-template-columns: var(--portrait-width, 46px) 1fr; }
   .details { display: contents; }
   .profile h2 { margin-bottom: 0; }
   .profile p { grid-column: 1 / -1; white-space: normal; }

@@ -3,5 +3,9 @@
   object-position: bottom;
   image-rendering: pixelated;
   pointer-events: none;
-  filter: brightness(.91) saturate(1.1) contrast(1.07);
+  filter: brightness(.91) saturate(1.1) contrast(1.07) var(--sprite-edge, );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sprite:has(+ [data-placement]) { visibility: hidden; }
 }

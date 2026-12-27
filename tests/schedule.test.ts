@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { Pose } from "../src/art/sprites.ts";
 import { drawPuzzle } from "../src/game/draw.ts";
 import { figures } from "../src/game/figures.ts";
 import { parsePuzzle } from "../src/game/parsePuzzle.ts";
 import { dailyPuzzle } from "../src/game/schedule.ts";
+
+test("all figures in the automatic draw have placement artwork", () => {
+  for (const { id, sprites } of figures) {
+    assert.equal(sprites.placement, `/art/figures/${id}-placement.webp`);
+    assert.ok(existsSync("public" + sprites.placement), id);
+  }
+});
 
 test("Christmas opens with Jesus and orders the seven figures across BCE and CE", async () => {
   const { lineup } = await dailyPuzzle("2026-12-25");
@@ -75,8 +81,9 @@ test("scheduled days use the whole JSON file in its original order, with real sp
         assert.equal(person.deathQualifier, previous.deathQualifier, person.name);
       }
       catalogue.set(person.id, person);
-      for (const pose of Object.values(Pose)) {
-        const path = person.sprites[pose];
+      const placement = person.sprites.standing.replace("-standing.png", "-placement.webp");
+      if (existsSync("public" + placement)) assert.equal(person.sprites.placement, placement);
+      for (const path of Object.values(person.sprites)) {
         assert.ok(existsSync("public" + path), `${date} is missing ${path}`);
       }
     }
@@ -107,6 +114,7 @@ test("incomplete daily records identify the problem before play", () => {
   assert.throws(() => load({ ...first, deathQualifier: "unknown" }), /death qualifier/);
   assert.throws(() => load({ ...first, facts: first.facts.slice(1) }), /three facts/);
   assert.throws(() => load({ ...first, sprites: { seated: first.sprites.seated } }), /standing sprite/);
+  assert.throws(() => load({ ...first, sprites: { ...first.sprites, placement: "/bad.webp" } }), /placement sprite/);
   assert.throws(() => load(others[0]), /distinct figures/);
   assert.throws(() => parsePuzzle({ date, lineup: others }, date), /7 figures/);
   assert.throws(() => parsePuzzle({ date, lineup }, "2027-01-01"), /2027-01-01/);

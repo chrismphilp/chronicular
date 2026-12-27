@@ -13,7 +13,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/mercury-seated.png",
-        "standing": "/art/figures/mercury-standing.png"
+        "standing": "/art/figures/mercury-standing.png",
+        "placement": "/art/figures/mercury-placement.webp"
       }
     },
     {
@@ -28,7 +29,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/elizabeth-ii-seated.png",
-        "standing": "/art/figures/elizabeth-ii-standing.png"
+        "standing": "/art/figures/elizabeth-ii-standing.png",
+        "placement": "/art/figures/elizabeth-ii-placement.webp"
       }
     },
     {
@@ -42,7 +44,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/williams-seated.png",
-        "standing": "/art/figures/williams-standing.png"
+        "standing": "/art/figures/williams-standing.png",
+        "placement": "/art/figures/williams-placement.webp"
       }
     },
     {
@@ -57,7 +60,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/jobs-seated.png",
-        "standing": "/art/figures/jobs-standing.png"
+        "standing": "/art/figures/jobs-standing.png",
+        "placement": "/art/figures/jobs-placement.webp"
       }
     },
     {
@@ -72,7 +76,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/mandela-seated.png",
-        "standing": "/art/figures/mandela-standing.png"
+        "standing": "/art/figures/mandela-standing.png",
+        "placement": "/art/figures/mandela-placement.webp"
       }
     },
     {
@@ -87,7 +92,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/armstrong-seated.png",
-        "standing": "/art/figures/armstrong-standing.png"
+        "standing": "/art/figures/armstrong-standing.png",
+        "placement": "/art/figures/armstrong-placement.webp"
       }
     },
     {
@@ -102,7 +108,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/pele-seated.png",
-        "standing": "/art/figures/pele-standing.png"
+        "standing": "/art/figures/pele-standing.png",
+        "placement": "/art/figures/pele-placement.webp"
       }
     }
   ]

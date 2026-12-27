@@ -14,7 +14,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/joan-seated.png",
-        "standing": "/art/figures/joan-standing.png"
+        "standing": "/art/figures/joan-standing.png",
+        "placement": "/art/figures/joan-placement.webp"
       }
     },
     {
@@ -29,7 +30,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/henry-seated.png",
-        "standing": "/art/figures/henry-standing.png"
+        "standing": "/art/figures/henry-standing.png",
+        "placement": "/art/figures/henry-placement.webp"
       }
     },
     {
@@ -44,7 +46,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/michelangelo-seated.png",
-        "standing": "/art/figures/michelangelo-standing.png"
+        "standing": "/art/figures/michelangelo-standing.png",
+        "placement": "/art/figures/michelangelo-placement.webp"
       }
     },
     {
@@ -59,7 +62,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/elizabeth-seated.png",
-        "standing": "/art/figures/elizabeth-standing.png"
+        "standing": "/art/figures/elizabeth-standing.png",
+        "placement": "/art/figures/elizabeth-placement.webp"
       }
     },
     {
@@ -74,7 +78,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/leonardo-seated.png",
-        "standing": "/art/figures/leonardo-standing.png"
+        "standing": "/art/figures/leonardo-standing.png",
+        "placement": "/art/figures/leonardo-placement.webp"
       }
     },
     {
@@ -89,7 +94,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/suleiman-seated.png",
-        "standing": "/art/figures/suleiman-standing.png"
+        "standing": "/art/figures/suleiman-standing.png",
+        "placement": "/art/figures/suleiman-placement.webp"
       }
     },
     {
@@ -104,7 +110,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/columbus-seated.png",
-        "standing": "/art/figures/columbus-standing.png"
+        "standing": "/art/figures/columbus-standing.png",
+        "placement": "/art/figures/columbus-placement.webp"
       }
     }
   ]

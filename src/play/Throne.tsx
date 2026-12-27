@@ -14,6 +14,15 @@ export function Throne({ game, drag }: Props) {
 
   return (
     <section className={styles.turn} aria-label="Current figure">
+      {person.sprites.placement && (
+        <link
+          rel="preload"
+          as="image"
+          href={person.sprites.placement}
+          fetchPriority="low"
+          media="(prefers-reduced-motion: no-preference)"
+        />
+      )}
       <button
         aria-label={`Place ${person.name}`}
         className={styles.throne}

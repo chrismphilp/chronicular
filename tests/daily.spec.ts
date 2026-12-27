@@ -17,7 +17,7 @@ test("a fresh page loads only the title sprites and today's two poses", async ({
   );
   const date = await page.locator("time").getAttribute("datetime");
   if (!date) throw new Error("Missing daily date");
-  const poses = (await dailyPuzzle(date)).lineup.flatMap(({ sprites }) => Object.values(sprites));
+  const poses = (await dailyPuzzle(date)).lineup.flatMap(({ sprites }) => [sprites.standing, sprites.seated]);
 
   expect(title).toHaveLength(7);
   expect(requested).toEqual(new Set([...title, ...poses]));

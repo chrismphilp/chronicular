@@ -12,6 +12,19 @@ Open [the sprite library](sprites/index.html) from a checkout to find a figure b
 
 Reuse the existing files for later puzzles. Keep both PNGs and any placement strip when a figure leaves a lineup. After adding artwork, run `npm run sprites` and commit the refreshed [index](sprites/catalogue.js) with the assets. Run `npm run sprites:export` to package the committed files as `chronicular-sprites.zip` at the repository root.
 
+## Placement animations
+
+The [final poses](placement-poses.png) show the cast in birth order. The [close-up replay](placement-preview.mp4) follows the 27 December round. Both previews live outside the game.
+
+Give each figure one recognisable gesture that reads at phone size. Ali steps into a jab, Einstein raises a finger beneath a light bulb and Kahlo studies her reflection. These are visual clues inspired by each person's life. Match the standing sprite’s colours and proportions, move the limbs on the original pixel grid and leave the silhouette clear in the last frame.
+
+1. Save a single lossless WebP strip as `public/art/figures/{id}-placement.webp`. Arrange 16 square frames from left to right.
+2. Match the standing PNG exactly in the first frame. Align it to the bottom centre with two pixels of headroom. Add one more pixel of headroom for odd widths so the figure stays on whole pixels. A 14 × 46 sprite uses 48 × 48 frames. A 13 × 42 sprite uses 45 × 45 frames.
+3. Finish on the pose you want to keep. Check the silhouette against the water in both themes and leave space for the name in the facts dialog.
+4. Set `sprites.placement` in each scheduled puzzle that uses this figure. The [automatic draw](../src/art/sprites.ts) derives the path from the figure’s ID. A scheduled figure can omit the field until its animation is ready.
+
+The browser preloads one strip when its figure reaches the throne. Correct placement plays the gesture once over 1.1 seconds and holds the final pose through the results screen. Opening the figure’s facts replays it once inside the dialog. A restored score loads standing poses and waits for a dialog to open before requesting a strip. Timeouts, missing artwork and reduced motion keep the standing pose on the timeline.
+
 ## Link previews
 
 The [wide](../public/share/chronicular.png) and [square](../public/share/chronicular-square.png) cards use the moonlit harbour and the landing page’s fixed cast to avoid revealing the daily puzzle. Keep the wordmark within the centre square of the wide card for apps that crop the first image. The description appears in the link preview, so leave it off the artwork.

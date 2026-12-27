@@ -13,7 +13,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/ali-seated.png",
-        "standing": "/art/figures/ali-standing.png"
+        "standing": "/art/figures/ali-standing.png",
+        "placement": "/art/figures/ali-placement.webp"
       }
     },
     {
@@ -28,7 +29,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/picasso-seated.png",
-        "standing": "/art/figures/picasso-standing.png"
+        "standing": "/art/figures/picasso-standing.png",
+        "placement": "/art/figures/picasso-placement.webp"
       }
     },
     {
@@ -44,7 +46,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/earhart-seated.png",
-        "standing": "/art/figures/earhart-standing.png"
+        "standing": "/art/figures/earhart-standing.png",
+        "placement": "/art/figures/earhart-placement.webp"
       }
     },
     {
@@ -59,7 +62,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/christie-seated.png",
-        "standing": "/art/figures/christie-standing.png"
+        "standing": "/art/figures/christie-standing.png",
+        "placement": "/art/figures/christie-placement.webp"
       }
     },
     {
@@ -74,7 +78,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/chanel-seated.png",
-        "standing": "/art/figures/chanel-standing.png"
+        "standing": "/art/figures/chanel-standing.png",
+        "placement": "/art/figures/chanel-placement.webp"
       }
     },
     {
@@ -89,7 +94,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/tolkien-seated.png",
-        "standing": "/art/figures/tolkien-standing.png"
+        "standing": "/art/figures/tolkien-standing.png",
+        "placement": "/art/figures/tolkien-placement.webp"
       }
     },
     {
@@ -104,7 +110,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/chaplin-seated.png",
-        "standing": "/art/figures/chaplin-standing.png"
+        "standing": "/art/figures/chaplin-standing.png",
+        "placement": "/art/figures/chaplin-placement.webp"
       }
     }
   ]

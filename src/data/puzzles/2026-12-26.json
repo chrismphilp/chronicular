@@ -13,7 +13,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/churchill-seated.png",
-        "standing": "/art/figures/churchill-standing.png"
+        "standing": "/art/figures/churchill-standing.png",
+        "placement": "/art/figures/churchill-placement.webp"
       }
     },
     {
@@ -28,7 +29,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/lovelace-seated.png",
-        "standing": "/art/figures/lovelace-standing.png"
+        "standing": "/art/figures/lovelace-standing.png",
+        "placement": "/art/figures/lovelace-placement.webp"
       }
     },
     {
@@ -43,7 +45,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/ford-seated.png",
-        "standing": "/art/figures/ford-standing.png"
+        "standing": "/art/figures/ford-standing.png",
+        "placement": "/art/figures/ford-placement.webp"
       }
     },
     {
@@ -58,7 +61,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/hitler-seated.png",
-        "standing": "/art/figures/hitler-standing.png"
+        "standing": "/art/figures/hitler-standing.png",
+        "placement": "/art/figures/hitler-placement.webp"
       }
     },
     {
@@ -73,7 +77,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/tesla-seated.png",
-        "standing": "/art/figures/tesla-standing.png"
+        "standing": "/art/figures/tesla-standing.png",
+        "placement": "/art/figures/tesla-placement.webp"
       }
     },
     {
@@ -88,7 +93,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/einstein-seated.png",
-        "standing": "/art/figures/einstein-standing.png"
+        "standing": "/art/figures/einstein-standing.png",
+        "placement": "/art/figures/einstein-placement.webp"
       }
     },
     {
@@ -103,7 +109,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/pasteur-seated.png",
-        "standing": "/art/figures/pasteur-standing.png"
+        "standing": "/art/figures/pasteur-standing.png",
+        "placement": "/art/figures/pasteur-placement.webp"
       }
     }
   ]

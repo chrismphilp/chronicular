@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { Sprite } from "@/art/Sprite";
+import { Placement } from "@/art/sprites";
 import { lifespanLabel } from "@/game/dates";
 import type { Figure } from "@/game/figures";
 import { Dialog } from "@/ui/Dialog";
@@ -21,8 +22,8 @@ export function FigureFacts({ person, onClose }: { person: Figure; onClose: () =
   return (
     <Dialog ref={dialog} labelledBy="figure-name" closeLabel="Close facts" onDismiss={dismiss} className={styles.dialog}>
       <div className={styles.card}>
-        <div className={styles.profile}>
-          <div className={styles.sprite}><Sprite paths={person.sprites} /></div>
+        <div className={styles.profile} data-animated={Boolean(person.sprites.placement)}>
+          <div className={styles.sprite}><Sprite paths={person.sprites} placement={Placement.Play} /></div>
           <div className={styles.details}>
             <h2 id="figure-name">{person.name}</h2>
             <p>{lifespanLabel(person)}</p>

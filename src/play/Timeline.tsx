@@ -7,6 +7,7 @@ import { Axis } from "@/ui/Axis";
 import { FigureFacts } from "./FigureFacts";
 import { Gap } from "./Gap";
 import { PlacedFigure } from "./PlacedFigure";
+import { placementFor } from "./placement";
 import styles from "./Timeline.module.css";
 
 type Props = {
@@ -50,7 +51,7 @@ export function Timeline({ game, drag, onPlace }: Props) {
           key={person.id}
           person={person}
           position={figurePosition(index)}
-          highlighted={game.highlight === person}
+          placement={placementFor(game, person)}
           onInspect={inspect}
         />
       ))}

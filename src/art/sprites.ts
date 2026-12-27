@@ -5,12 +5,21 @@ export enum Pose {
   Seated = "seated",
 }
 
-export type SpritePaths = Record<Pose, string>;
+export enum Placement {
+  Play = "play",
+  Hold = "hold",
+}
+
+export type SpritePaths = Record<Pose, string> & {
+  placement?: string;
+};
 
 export function spritePaths(person: Person): SpritePaths {
+  const base = `/art/figures/${person}`;
   return {
-    seated: `/art/figures/${person}-seated.png`,
-    standing: `/art/figures/${person}-standing.png`,
+    seated: `${base}-seated.png`,
+    standing: `${base}-standing.png`,
+    placement: `${base}-placement.webp`,
   };
 }
 

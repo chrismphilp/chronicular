@@ -15,7 +15,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/jesus-seated.png",
-        "standing": "/art/figures/jesus-standing.png"
+        "standing": "/art/figures/jesus-standing.png",
+        "placement": "/art/figures/jesus-placement.webp"
       }
     },
     {
@@ -31,7 +32,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/pliny-seated.png",
-        "standing": "/art/figures/pliny-standing.png"
+        "standing": "/art/figures/pliny-standing.png",
+        "placement": "/art/figures/pliny-placement.webp"
       }
     },
     {
@@ -47,7 +49,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/herod-seated.png",
-        "standing": "/art/figures/herod-standing.png"
+        "standing": "/art/figures/herod-standing.png",
+        "placement": "/art/figures/herod-placement.webp"
       }
     },
     {
@@ -63,7 +66,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/cleopatra-seated.png",
-        "standing": "/art/figures/cleopatra-standing.png"
+        "standing": "/art/figures/cleopatra-standing.png",
+        "placement": "/art/figures/cleopatra-placement.webp"
       }
     },
     {
@@ -78,7 +82,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/claudius-seated.png",
-        "standing": "/art/figures/claudius-standing.png"
+        "standing": "/art/figures/claudius-standing.png",
+        "placement": "/art/figures/claudius-placement.webp"
       }
     },
     {
@@ -93,7 +98,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/aristotle-seated.png",
-        "standing": "/art/figures/aristotle-standing.png"
+        "standing": "/art/figures/aristotle-standing.png",
+        "placement": "/art/figures/aristotle-placement.webp"
       }
     },
     {
@@ -108,7 +114,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/caligula-seated.png",
-        "standing": "/art/figures/caligula-standing.png"
+        "standing": "/art/figures/caligula-standing.png",
+        "placement": "/art/figures/caligula-placement.webp"
       }
     }
   ]

@@ -1,0 +1,176 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { londonDay, nextMidnight } from "../src/game/london";
+import { dailyPuzzle } from "../src/game/schedule";
+import { emptyCounts } from "../src/scores/distribution";
+import { activate } from "./input";
+
+// Load the animated cast through the normal midnight rollover on any test date.
+async function prepareRound(page: Page, sourceDay = "2026-12-27") {
+  const { date } = await (await page.request.get("/api/puzzle")).json();
+  const midnight = nextMidnight(date);
+  const { lineup } = await dailyPuzzle(sourceDay);
+  const puzzle = { date: londonDay(new Date(midnight)), lineup };
+  await page.clock.install({ time: new Date(midnight - 60_000) });
+  await page.route("**/api/puzzle", (route) => route.fulfill({ json: puzzle }));
+  await page.route("**/scores", (route) => route.fulfill({
+    json: { date: puzzle.date, counts: emptyCounts().fill(1) },
+    headers: { "Access-Control-Allow-Origin": "*" },
+  }));
+
+  const strips = new Set<string>();
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith("-placement.webp")) strips.add(path);
+  });
+  await page.goto("/");
+  await page.clock.fastForward(61_000);
+  await expect(page.locator("time")).toHaveAttribute("datetime", puzzle.date);
+  expect(strips.size).toBe(0);
+  await page.getByRole("button", { name: "Play daily" }).press("Enter");
+  return { lineup, strips };
+}
+
+async function expectFinalPose(container: Locator) {
+  const strip = container.locator('[data-placement="hold"] > span');
+  await expect(strip).toBeVisible();
+  await expect(strip).toHaveCSS("animation-name", "none");
+  const remaining = await strip.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const frames = Number(style.getPropertyValue("--frames"));
+    const shift = new DOMMatrixReadOnly(style.transform).m41;
+    return element.getBoundingClientRect().width * (frames - 1) / frames + shift;
+  });
+  expect(Math.abs(remaining)).toBeLessThan(1);
+}
+
+test("each correct placement plays once and holds through the results screen", async ({ page }) => {
+  const { lineup, strips } = await prepareRound(page);
+  const playing = page.locator('figure [data-placement="play"]');
+  const held = page.locator('figure [data-placement="hold"]');
+  const gaps = page.locator("[data-gap]");
+  const years: number[] = [];
+  for (const person of lineup) {
+    const gap = years.filter((year) => year < person.year).length;
+    await expect.poll(() => [...strips]).toEqual(lineup.slice(0, years.length + 1).map((p) => p.sprites.placement));
+    await expect(playing).toHaveCount(0);
+    await expect(held).toHaveCount(years.length);
+    if (years.length === 1) {
+      await gaps.nth(1 - gap).press("Enter");
+      await expect(page.getByRole("status")).toHaveText("−5 points");
+      await expect(playing).toHaveCount(0);
+      await expect(held).toHaveCount(1);
+    }
+    await gaps.nth(gap).press("Enter");
+    years.push(person.year);
+    const placed = page.locator("figure").filter({ hasText: person.name });
+    await expect(placed.locator("[data-placement] > span")).toHaveCSS("animation-name", /play$/);
+    await expect(playing).toHaveCount(1);
+    await expect(placed.locator("img")).toBeHidden();
+    await page.clock.fastForward(1250);
+    await expectFinalPose(placed);
+    await expect(held).toHaveCount(years.length);
+    await expect(placed).toHaveAttribute("data-highlighted", "false");
+  }
+  await page.getByRole("button", { name: "Chronicular home" }).press("Enter");
+  await page.getByRole("button", { name: "View results" }).press("Enter");
+  await expect(held).toHaveCount(7);
+  await expect(playing).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText("95 / 100 points")).toBeVisible();
+  await expect(page.locator("figure [data-placement]")).toHaveCount(0);
+});
+
+test("opening facts replays only that sprite once, including on restored results", async ({ page, isMobile }) => {
+  const { lineup, strips } = await prepareRound(page);
+  const years: number[] = [];
+  for (const { year } of lineup) {
+    const gap = years.filter((placed) => placed < year).length;
+    await page.locator("[data-gap]").nth(gap).press("Enter");
+    years.push(year);
+  }
+  await page.clock.fastForward(1250);
+  const held = page.locator('figure [data-placement="hold"]');
+  await expect(held).toHaveCount(7);
+
+  const person = lineup[0];
+  const figure = page.locator("figure").filter({ hasText: person.name });
+  const dialog = page.getByRole("dialog", { name: person.name });
+  const frames = dialog.locator("[data-placement] > span");
+  await activate(figure.locator("label"), isMobile);
+  await expect(frames).toHaveCSS("animation-name", /play$/);
+  await expect(frames).toHaveCSS("animation-iteration-count", "1");
+  await expect(held).toHaveCount(7);
+  await expectFinalPose(dialog);
+  await expect(dialog.locator("img")).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expectFinalPose(figure);
+
+  strips.clear();
+  await page.reload();
+  await expect(page.getByText("100 / 100 points")).toBeVisible();
+  expect(strips.size).toBe(0);
+  await figure.locator("button").press("Enter");
+  await expect(frames).toBeVisible();
+  expect([...strips]).toEqual([person.sprites.placement]);
+  await page.keyboard.press("Escape");
+  await activate(figure.locator("label"), isMobile);
+  await expect(frames).toHaveCSS("animation-name", /play$/);
+  await expectFinalPose(dialog);
+  await expect(page.locator("figure [data-placement]")).toHaveCount(0);
+});
+
+test("running out of time cannot trigger a new gesture or clear an earlier pose", async ({ page }) => {
+  const { lineup } = await prepareRound(page);
+  await page.locator("[data-gap]").press("Enter");
+  await page.clock.fastForward(30_001);
+  const figures = page.locator("figure");
+  await expectFinalPose(figures.filter({ hasText: lineup[0].name }));
+  await expect(figures.locator("[data-placement]")).toHaveCount(1);
+  await expect(page.locator('[data-placement="play"]')).toHaveCount(0);
+});
+
+for (const day of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026-12-29", "2026-12-30", "2027-01-02"]) {
+  test(`${day} keeps each figure's pose when inserted out of order`, async ({ page }) => {
+    const { lineup } = await prepareRound(page, day);
+    const years: number[] = [];
+    for (const person of lineup) {
+      const gap = years.filter((year) => year < person.year).length;
+      await page.locator("[data-gap]").nth(gap).press("Enter");
+      years.push(person.year);
+      const figure = page.locator("figure").filter({ hasText: person.name });
+      const strip = figure.locator('[data-placement="play"] > span');
+      await expect(strip).toHaveCSS("background-image", new RegExp(person.id + "-placement.webp"));
+      await strip.evaluate((element) => element.getAnimations().forEach((animation) => animation.finish()));
+      await expectFinalPose(figure);
+    }
+    await expect(page.locator('figure [data-placement="hold"]')).toHaveCount(lineup.length);
+  });
+}
+
+test("reduced motion skips the downloads and retains the standing sprite", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const { strips } = await prepareRound(page);
+  await page.locator("[data-gap]").press("Enter");
+  await expect(page.locator('figure[data-highlighted="true"] img')).toBeVisible();
+  await page.clock.fastForward(1250);
+  await expect(page.locator("[data-placement]")).toHaveCount(0);
+  expect(strips.size).toBe(0);
+});
+
+test("missing frames leave the standing sprite visible on the timeline and in its profile", async ({ page, isMobile }) => {
+  await page.route("**/joan-placement.webp", (route) => route.abort());
+  const { lineup } = await prepareRound(page);
+  const joan = page.locator("figure").filter({ hasText: "Joan of Arc" });
+  const years: number[] = [];
+  for (const { year } of lineup) {
+    const gap = years.filter((placed) => placed < year).length;
+    await page.locator("[data-gap]").nth(gap).press("Enter");
+    years.push(year);
+    await expect(joan.locator("img")).toBeVisible();
+    await expect(joan.locator("[data-placement]")).toHaveCount(0);
+  }
+  await activate(joan.locator("label"), isMobile);
+  const dialog = page.getByRole("dialog", { name: "Joan of Arc" });
+  await expect(dialog.locator("img")).toBeVisible();
+  await expect(dialog.locator("[data-placement]")).toHaveCount(0);
+});

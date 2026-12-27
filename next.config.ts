@@ -7,7 +7,7 @@ const config: NextConfig = {
 
     return [
       {
-        source: "/art/figures/:file.png",
+        source: "/art/figures/:file.:format(png|webp)",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
       },
       {
