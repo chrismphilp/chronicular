@@ -6,6 +6,8 @@
       "name": "Jesus of Nazareth",
       "year": -4,
       "approximate": true,
+      "deathYear": 30,
+      "deathQualifier": "approximate",
       "facts": [
         "Taught in Galilee using parables.",
         "His teachings shaped Christianity.",
@@ -21,6 +23,7 @@
       "name": "Pliny the Elder",
       "year": 23,
       "approximate": true,
+      "deathYear": 79,
       "facts": [
         "Wrote the 37 books of Natural History.",
         "He preserved Roman knowledge of nature.",
@@ -36,6 +39,7 @@
       "name": "Herod the Great",
       "year": -73,
       "approximate": true,
+      "deathYear": -4,
       "facts": [
         "Ruled Judaea with Rome’s backing.",
         "He expanded Jerusalem’s Second Temple.",
@@ -51,6 +55,7 @@
       "name": "Cleopatra",
       "year": -69,
       "approximate": true,
+      "deathYear": -30,
       "facts": [
         "Ruled Egypt and allied with Mark Antony.",
         "Her defeat brought Egypt under Roman rule.",
@@ -65,6 +70,7 @@
       "id": "claudius",
       "name": "Claudius",
       "year": -10,
+      "deathYear": 54,
       "facts": [
         "Became emperor after his nephew was killed.",
         "He launched Rome’s conquest of Britain.",
@@ -79,6 +85,7 @@
       "id": "aristotle",
       "name": "Aristotle",
       "year": -384,
+      "deathYear": -322,
       "facts": [
         "Founded the Lyceum in Athens.",
         "His work shaped how we study logic.",
@@ -93,6 +100,7 @@
       "id": "caligula",
       "name": "Caligula",
       "year": 12,
+      "deathYear": 41,
       "facts": [
         "Ruled Rome for just under four years.",
         "He started work on two Roman aqueducts.",

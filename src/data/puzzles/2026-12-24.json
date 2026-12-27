@@ -5,6 +5,7 @@
       "id": "churchill",
       "name": "Winston Churchill",
       "year": 1874,
+      "deathYear": 1965,
       "facts": [
         "Led Britain during the Second World War.",
         "His speeches rallied resistance to Nazi Germany.",
@@ -19,6 +20,7 @@
       "id": "ford",
       "name": "Henry Ford",
       "year": 1863,
+      "deathYear": 1947,
       "facts": [
         "Built the Model T at Ford Motor Company.",
         "His assembly line made cars more affordable.",
@@ -33,6 +35,7 @@
       "id": "hitler",
       "name": "Adolf Hitler",
       "year": 1889,
+      "deathYear": 1945,
       "facts": [
         "Ruled Nazi Germany as a dictator.",
         "His regime carried out the Holocaust.",
@@ -47,6 +50,7 @@
       "id": "tesla",
       "name": "Nikola Tesla",
       "year": 1856,
+      "deathYear": 1943,
       "facts": [
         "Designed a motor that ran on alternating current.",
         "His work helped harness Niagara Falls for power.",
@@ -61,6 +65,7 @@
       "id": "nightingale",
       "name": "Florence Nightingale",
       "year": 1820,
+      "deathYear": 1910,
       "facts": [
         "Nursed soldiers in the Crimean War.",
         "Her school helped make nursing a profession.",
@@ -75,6 +80,7 @@
       "id": "pasteur",
       "name": "Louis Pasteur",
       "year": 1822,
+      "deathYear": 1895,
       "facts": [
         "Studied how microbes spoil drinks.",
         "His heating method made milk safer to drink.",
@@ -89,6 +95,7 @@
       "id": "gandhi",
       "name": "Mahatma Gandhi",
       "year": 1869,
+      "deathYear": 1948,
       "facts": [
         "Led India’s nonviolent independence movement.",
         "His methods inspired Martin Luther King Jr.",

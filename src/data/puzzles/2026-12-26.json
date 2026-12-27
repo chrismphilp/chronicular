@@ -5,6 +5,7 @@
       "id": "churchill",
       "name": "Winston Churchill",
       "year": 1874,
+      "deathYear": 1965,
       "facts": [
         "Led Britain during the Second World War.",
         "His speeches rallied resistance to Nazi Germany.",
@@ -19,6 +20,7 @@
       "id": "lovelace",
       "name": "Ada Lovelace",
       "year": 1815,
+      "deathYear": 1852,
       "facts": [
         "Wrote an algorithm for a mechanical computer.",
         "She saw that computers could make music.",
@@ -33,6 +35,7 @@
       "id": "ford",
       "name": "Henry Ford",
       "year": 1863,
+      "deathYear": 1947,
       "facts": [
         "Built the Model T at Ford Motor Company.",
         "His assembly line made cars more affordable.",
@@ -47,6 +50,7 @@
       "id": "hitler",
       "name": "Adolf Hitler",
       "year": 1889,
+      "deathYear": 1945,
       "facts": [
         "Ruled Nazi Germany as a dictator.",
         "His regime carried out the Holocaust.",
@@ -61,6 +65,7 @@
       "id": "tesla",
       "name": "Nikola Tesla",
       "year": 1856,
+      "deathYear": 1943,
       "facts": [
         "Designed a motor that ran on alternating current.",
         "His work helped harness Niagara Falls for power.",
@@ -75,6 +80,7 @@
       "id": "einstein",
       "name": "Albert Einstein",
       "year": 1879,
+      "deathYear": 1955,
       "facts": [
         "Developed the theory of relativity.",
         "GPS uses his work to keep its clocks in sync.",
@@ -89,6 +95,7 @@
       "id": "pasteur",
       "name": "Louis Pasteur",
       "year": 1822,
+      "deathYear": 1895,
       "facts": [
         "Studied how microbes spoil drinks.",
         "His heating method made milk safer to drink.",

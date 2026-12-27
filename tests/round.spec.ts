@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { dailyPuzzle } from "../src/game/schedule";
-import { birthYear } from "../src/game/dates";
+import { birthYear, lifespanLabel } from "../src/game/dates";
 import { activate, center } from "./input";
 import type { Figure } from "../src/game/figures";
 
@@ -56,6 +56,7 @@ test("a retry counts and the final score survives going home and reloading", asy
   for (const figure of lineup) {
     await expect(page.getByRole("heading", { name: figure.name })).toBeVisible();
     await expect(page.getByRole("listitem")).toHaveText([...figure.facts]);
+    await expect(page.getByText(/^Lived:/)).toHaveCount(0);
     const gap = sorted.filter((placed) => placed.year < figure.year).length;
     if (sorted.length === 1) {
       await choose(1 - gap);
@@ -87,19 +88,27 @@ test("a retry counts and the final score survives going home and reloading", asy
   await expect(page.locator("[data-gap]")).toHaveCount(0);
   await expect(page.locator('figure[data-highlighted="true"]')).toHaveCount(0);
   const person = sorted[0];
-  const button = page.getByRole("button", { name: `Facts about ${person.name}` });
+  const button = page.getByRole("button", { name: `Facts about ${person.name}, ${birthYear(person)}`, exact: true });
   const facts = page.getByRole("dialog", { name: person.name });
   const sprite = page.locator("figure label").first();
+  await expect(page.getByText(/^Lived:/)).toHaveCount(0);
   await expect(sprite).toHaveCSS("-webkit-tap-highlight-color", "rgba(0, 0, 0, 0)");
   await activate(sprite, isMobile);
   await expect(facts.getByRole("listitem")).toHaveText([...person.facts]);
-  await expect(facts).toContainText(`Born ${birthYear(person)}`);
+  const lifespan = facts.locator("p");
+  await expect(lifespan).toHaveText(lifespanLabel(person));
+  const fitsOneLine = await lifespan.evaluate((label) => {
+    const lineHeight = parseFloat(getComputedStyle(label).lineHeight);
+    return label.clientHeight <= Math.ceil(lineHeight) && label.scrollWidth <= label.clientWidth;
+  });
+  expect(fitsOneLine).toBe(true);
   const close = facts.getByRole("button", { name: "Close facts" });
   if (isMobile) {
     await expect(sprite).toHaveCSS("filter", "none");
     await expect(close).toHaveCSS("outline-style", "none");
   }
   await activate(close, isMobile);
+  await expect(page.getByText(/^Lived:/)).toHaveCount(0);
   await button.press("Enter");
   await expect(facts).toBeVisible();
   await page.keyboard.press("Escape");

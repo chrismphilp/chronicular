@@ -6,6 +6,7 @@
       "name": "Joan of Arc",
       "year": 1412,
       "approximate": true,
+      "deathYear": 1431,
       "facts": [
         "Helped lift the siege of Orléans.",
         "Her victories helped Charles VII take the crown.",
@@ -20,6 +21,7 @@
       "id": "henry",
       "name": "Henry VIII",
       "year": 1491,
+      "deathYear": 1547,
       "facts": [
         "Ruled England and married six times.",
         "He broke the English Church away from Rome.",
@@ -34,6 +36,7 @@
       "id": "michelangelo",
       "name": "Michelangelo",
       "year": 1475,
+      "deathYear": 1564,
       "facts": [
         "Painted the ceiling of the Sistine Chapel.",
         "His David stood for freedom in Florence.",
@@ -48,6 +51,7 @@
       "id": "elizabeth",
       "name": "Elizabeth I",
       "year": 1533,
+      "deathYear": 1603,
       "facts": [
         "Ruled England during the Spanish Armada.",
         "Her navy helped fend off a Spanish invasion.",
@@ -62,6 +66,7 @@
       "id": "leonardo",
       "name": "Leonardo da Vinci",
       "year": 1452,
+      "deathYear": 1519,
       "facts": [
         "Painted the Mona Lisa.",
         "He showed how soft shadows could shape a smile.",
@@ -76,6 +81,7 @@
       "id": "suleiman",
       "name": "Suleiman I",
       "year": 1494,
+      "deathYear": 1566,
       "facts": [
         "Ruled the Ottoman Empire for 46 years.",
         "His reforms earned him the title “Lawgiver”.",
@@ -90,6 +96,7 @@
       "id": "columbus",
       "name": "Christopher Columbus",
       "year": 1451,
+      "deathYear": 1506,
       "facts": [
         "Sailed west from Spain in search of Asia.",
         "His voyages led to Spanish colonies in the Caribbean.",

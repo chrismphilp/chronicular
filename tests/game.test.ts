@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { birthYear, closeBirths } from "../src/game/dates.ts";
+import { birthYear, closeBirths, lifespanLabel } from "../src/game/dates.ts";
 import { figures, Person } from "../src/game/figures.ts";
 import { dailyPuzzle } from "../src/game/schedule.ts";
 import { Rules, type Puzzle } from "../src/game/puzzle.ts";
@@ -57,6 +57,31 @@ test("one deterministic draw of seven distinct people per London day", async () 
 test("BCE and approximate dates display without negative signs", () => {
   assert.equal(birthYear(figures[0]), "356 BCE");
   assert.equal(birthYear(figures[2]), "c. 69 BCE");
+});
+
+test("the facts dialog shows a lifespan without changing the timeline label", () => {
+  const leonardo = figures.find(({ id }) => id === Person.Leonardo);
+  assert.ok(leonardo);
+  assert.equal(lifespanLabel(leonardo), "Lived: 1452 - 1519");
+  assert.equal(birthYear(leonardo), "1452");
+});
+
+test("lifespans handle different eras and uncertainties independently", async () => {
+  const { lineup } = await dailyPuzzle("2026-12-25");
+  const [jesus, pliny, , cleopatra, claudius] = lineup;
+  assert.equal(lifespanLabel(jesus), "Lived: c. 4 BCE - c. 30 CE");
+  assert.equal(lifespanLabel(pliny), "Lived: c. 23 - 79 CE");
+  assert.equal(lifespanLabel(cleopatra), "Lived: c. 69 BCE - 30 BCE");
+  assert.equal(lifespanLabel(claudius), "Lived: 10 BCE - 54 CE");
+  const [, , earhart] = (await dailyPuzzle("2026-12-28")).lineup;
+  assert.equal(lifespanLabel(earhart), "Lived: 1897 - 1937 (presumed)");
+});
+
+test("people without a known death year keep only their birth line", async () => {
+  const [mercury, , williams] = (await dailyPuzzle("2026-12-29")).lineup;
+  assert.equal(lifespanLabel(mercury), "Lived: 1946 - 1991");
+  assert.equal(lifespanLabel(williams), "Born 1981");
+  assert.equal(lifespanLabel({ ...mercury, deathYear: undefined }), "Born 1946");
 });
 
 test("close placements compare the new neighbour and account for estimates and the BCE boundary", async () => {

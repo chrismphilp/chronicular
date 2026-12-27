@@ -211,6 +211,40 @@ The original 16 figures define the style exactly. Both people face RIGHT in the 
 Match the extremely sparse, low-resolution, chunky artwork precisely. Render as if the standing man is made of only 14 x 44 large square pixels with a head about 6 pixels wide, the seated man including chair only 25 x 44 pixels. Small head, long limbs, near-flat colours in simple large angular planes, almost no shading. NO anatomical or muscle detail. No eyes, nose, ears, mouth, beard, lettering, text, logos, outlines, gradient, lighting effects, shadows, floor, scene, panel or border. Transparent negative space.
 ```
 
+### 29 December
+
+[The seven figures in birth order](modern-figures.png) include Neil Armstrong’s original two sprites. The built-in image generator used [the original catalogue](figures.png) to make two transparent sheets for the other six figures. Each new pose is a separate 46-pixel-high PNG with 16 palette entries and binary transparency. For both sheets, insert the relevant list between the opening and closing instructions below.
+
+#### Opening instructions
+
+```text
+Edit the supplied Chronicular sprite catalogue to make a single horizontal 3:1 transparent pixel-art sheet for a history quiz. Use only the second row of the catalogue as a template. Preserve the exact poses, rightward orientation, throne artwork, proportions, rendering, negative space and palette. Replace its cast with these three people. Keep one row of THREE pairs. Each pair has the person standing on the left and seated on the game's throne on the right. Show exactly six separate full-body static portraits in one line on the same baseline, each pair in its own equally wide third. Leave clear transparent margins and a gap between every portrait. No other rows or labels. Show all the feet.
+
+From left to right
+```
+
+#### Mandela, Elizabeth II and Pelé
+
+```text
+1. Nelson Mandela standing, then Mandela seated. Elderly, warm deep brown skin, cap of short silvery white hair, a softly patterned Madiba shirt with a few large muted gold and deep green batik shapes, charcoal trousers and black shoes.
+2. Queen Elizabeth II standing, then Elizabeth II seated. Older woman in a pastel lilac knee-length coat with matching lilac brimmed hat, small curls of silvery hair, a pearl necklace, white gloves and black low-heeled pumps. Tiny black handbag on her arm when standing.
+3. Pelé standing, then Pelé seated. Athletic adult Brazilian footballer, dark brown skin, very short dark hair, Brazil's golden yellow short-sleeved shirt with green collar, cobalt blue shorts, white knee socks, black boots. A little black and white football tucked under his arm only when standing.
+```
+
+#### Mercury, Jobs and Williams
+
+```text
+1. Freddie Mercury standing, then Mercury seated. Warm tan complexion, slick short black hair, a single dark bar of moustache on a blank face, his iconic cropped golden yellow military-style stage jacket with buckle bars over a white top, ivory trousers with a single red stripe and white shoes. Holding a little dark microphone in one hand when standing.
+2. Steve Jobs standing, then Jobs seated. Slim adult, balding with grey hair just at the back, tiny patch of grey beard on his jaw, blank tan face, simple black mock turtleneck, mid-blue jeans, light grey trainers. A tiny silver phone in his hand when standing.
+3. Serena Williams standing, then Williams seated. Powerful adult tennis player, warm dark brown skin, curly dark hair tied high behind her head, purple headband, sleeveless violet tennis dress with a flared skirt, white wristband and white tennis shoes. Holding a simple small tennis racket down beside her leg only when standing.
+```
+
+#### Closing instructions
+
+```text
+Match the original tiny minimalist 16-bit pixel art exactly. Tall narrow bodies, small heads, still upright poses looking to the RIGHT in near profile just like the supplied sprites. Work as if each standing person were 16 by 46 pixels with a head five pixels wide in 12 colours, enlarged nearest neighbour. Tiny blank flat rectangular faces without eyes, ears, nose, mouth or expression. Broad clean regions of solid muted flat colour. No outlines, gradients, painterly texture, dithering or soft shading. Seated people face right on the same high-backed, stepped dark petrol-teal throne with dull gold trim, rust upholstery and square armrest as the reference. Preserve its shape and scale. Each sits upright with bent knees, flat feet and a hand on the armrest. No lettering, logos, borders, shadows, floor, extra figures, captions or background. True transparent alpha.
+```
+
 ## Panorama
 
 ```text

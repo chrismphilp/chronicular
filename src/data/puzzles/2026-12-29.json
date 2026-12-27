@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-29",
+  "lineup": [
+    {
+      "id": "mercury",
+      "name": "Freddie Mercury",
+      "year": 1946,
+      "deathYear": 1991,
+      "facts": [
+        "Sang lead for the rock band Queen.",
+        "His duet “Barcelona” became an Olympic anthem.",
+        "He wove each band member’s star sign into Queen’s logo."
+      ],
+      "sprites": {
+        "seated": "/art/figures/mercury-seated.png",
+        "standing": "/art/figures/mercury-standing.png"
+      }
+    },
+    {
+      "id": "elizabeth-ii",
+      "name": "Elizabeth II",
+      "year": 1926,
+      "deathYear": 2022,
+      "facts": [
+        "Reigned longer than any other British monarch.",
+        "Around 27 million people in Britain watched her coronation on TV.",
+        "She trained as an army driver and mechanic."
+      ],
+      "sprites": {
+        "seated": "/art/figures/elizabeth-ii-seated.png",
+        "standing": "/art/figures/elizabeth-ii-standing.png"
+      }
+    },
+    {
+      "id": "williams",
+      "name": "Serena Williams",
+      "year": 1981,
+      "facts": [
+        "Won 23 Grand Slam singles titles in tennis.",
+        "She beat her sister Venus in four straight Grand Slam finals.",
+        "She won the Australian Open while pregnant."
+      ],
+      "sprites": {
+        "seated": "/art/figures/williams-seated.png",
+        "standing": "/art/figures/williams-standing.png"
+      }
+    },
+    {
+      "id": "jobs",
+      "name": "Steve Jobs",
+      "year": 1955,
+      "deathYear": 2011,
+      "facts": [
+        "Co-founded Apple and unveiled the iPhone.",
+        "He kept Pixar afloat until Toy Story became a hit.",
+        "He prank-called Starbucks for 4,000 lattes on stage."
+      ],
+      "sprites": {
+        "seated": "/art/figures/jobs-seated.png",
+        "standing": "/art/figures/jobs-standing.png"
+      }
+    },
+    {
+      "id": "mandela",
+      "name": "Nelson Mandela",
+      "year": 1918,
+      "deathYear": 2013,
+      "facts": [
+        "Became South Africa’s first Black president.",
+        "He helped negotiate an end to apartheid.",
+        "His memoir lay buried in the prison garden, packed in cocoa tubs."
+      ],
+      "sprites": {
+        "seated": "/art/figures/mandela-seated.png",
+        "standing": "/art/figures/mandela-standing.png"
+      }
+    },
+    {
+      "id": "armstrong",
+      "name": "Neil Armstrong",
+      "year": 1930,
+      "deathYear": 2012,
+      "facts": [
+        "Took the first steps on the Moon.",
+        "Mirrors he left behind show the Moon drifts 3.8 cm away each year.",
+        "He took wood from the Wright Flyer to the Moon."
+      ],
+      "sprites": {
+        "seated": "/art/figures/armstrong-seated.png",
+        "standing": "/art/figures/armstrong-standing.png"
+      }
+    },
+    {
+      "id": "pele",
+      "name": "Pelé",
+      "year": 1940,
+      "deathYear": 2022,
+      "facts": [
+        "Won three football World Cups with Brazil.",
+        "At 17, he scored twice to help Brazil win its first World Cup.",
+        "He once scored a hat-trick and finished the match in goal."
+      ],
+      "sprites": {
+        "seated": "/art/figures/pele-seated.png",
+        "standing": "/art/figures/pele-standing.png"
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { Pose } from "../src/art/sprites.ts";
 import { drawPuzzle } from "../src/game/draw.ts";
+import { figures } from "../src/game/figures.ts";
 import { parsePuzzle } from "../src/game/parsePuzzle.ts";
 import { dailyPuzzle } from "../src/game/schedule.ts";
 
@@ -42,13 +43,28 @@ test("28 December opens with Muhammad Ali followed by six figures born from 1881
   assert.notDeepEqual(years, years.toSorted((a, b) => a - b));
 });
 
+test("29 December opens with Queen’s singer and the Queen in the modern round", async () => {
+  const { lineup } = await dailyPuzzle("2026-12-29");
+  assert.deepEqual(lineup.map(({ id }) => id), [
+    "mercury", "elizabeth-ii", "williams", "jobs", "mandela", "armstrong", "pele",
+  ]);
+  assert.ok(lineup.every(({ year }) => year >= 1900 && year < 2020));
+});
+
 test("scheduled days use the whole JSON file in its original order, with real sprites", async () => {
+  const catalogue = new Map(figures.map((person) => [person.id, person]));
   for (const file of readdirSync("src/data/puzzles")) {
     if (!file.endsWith(".json")) continue;
     const date = file.slice(0, -5);
     const puzzle = await dailyPuzzle(date);
     assert.deepEqual(puzzle, JSON.parse(readFileSync(`src/data/puzzles/${file}`, "utf8")));
     for (const person of puzzle.lineup) {
+      const previous = catalogue.get(person.id);
+      if (previous) {
+        assert.equal(person.deathYear, previous.deathYear, person.name);
+        assert.equal(person.deathQualifier, previous.deathQualifier, person.name);
+      }
+      catalogue.set(person.id, person);
       for (const pose of Object.values(Pose)) {
         const path = person.sprites[pose];
         assert.ok(existsSync("public" + path), `${date} is missing ${path}`);
@@ -74,6 +90,11 @@ test("incomplete daily records identify the problem before play", () => {
 
   assert.throws(() => load({ ...first, name: "" }), /name/);
   assert.throws(() => load({ ...first, year: "unknown" }), /birth year/);
+  assert.throws(() => load({ ...first, deathYear: first.year - 1 }), /death year/);
+  assert.throws(() => load({ ...first, deathYear: 0 }), /death year/);
+  assert.throws(() => load({ ...first, deathYear: "unknown" }), /death year/);
+  assert.throws(() => load({ ...first, deathYear: undefined, deathQualifier: "presumed" }), /death qualifier/);
+  assert.throws(() => load({ ...first, deathQualifier: "unknown" }), /death qualifier/);
   assert.throws(() => load({ ...first, facts: first.facts.slice(1) }), /three facts/);
   assert.throws(() => load({ ...first, sprites: { seated: first.sprites.seated } }), /standing sprite/);
   assert.throws(() => load(others[0]), /distinct figures/);

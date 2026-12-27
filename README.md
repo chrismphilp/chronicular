@@ -30,7 +30,7 @@ The bar chart button on the title and results screens opens **Statistics**. It s
 
 The browser keeps one date and score per completed day in `chronicular:history:v1`, starting with the last result it already has. With storage blocked, new scores last until you close or refresh the tab.
 
-The results screen shows first tries, misses and timeouts alongside your daily rank. When two people were born within three years of each other, the game highlights the closest pair. Select any person on the completed timeline to see their birth year and clues again.
+The results screen shows first tries, misses and timeouts alongside your daily rank. When two people were born within three years of each other, the game highlights the closest pair. Select a person on the completed timeline to see their clues and lifespan. The dialog shows just the birth year when no death year is recorded. The timeline always shows birth years only.
 
 Each bar covers one possible score from 0 to 100 in steps of five. Gold marks your score. Hover, tap or use the arrow keys to see how many results landed on a score. Tied scores share the same rank. See the [desktop](docs/result.png) and [phone](docs/result-mobile.png) previews.
 
@@ -48,13 +48,15 @@ The Worker uses the London date to select today's counts. It returns at most 21 
 | --- | --- |
 | `id`, `name` | Unique ID and display name |
 | `year` | Integer birth year, negative for BCE. Add `"approximate": true` for an estimate |
+| `deathYear` | Optional integer year of death, negative for BCE. Omit for living people or unknown dates |
+| `deathQualifier` | Use `"approximate"` for an estimated date or `"presumed"` for a presumed death. Omit for confirmed dates |
 | `facts` | Three strings in order of work, impact and a surprising detail related to their work |
 | `sprites.seated` | Path from the site root to the figure on the throne |
 | `sprites.standing` | Path for dragging and the timeline |
 
-The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill, [27 December](src/data/puzzles/2026-12-27.json) with Joan of Arc and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. Their [sources](docs/clues.md) cover birth dates and clues.
+The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill, [27 December](src/data/puzzles/2026-12-27.json) with Joan of Arc and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. [29 December](src/data/puzzles/2026-12-29.json) opens with Freddie Mercury and Elizabeth II. Their [sources](docs/clues.md) cover birth dates and clues.
 
-To prepare a particular day, run `npm run puzzle:new -- 2026-12-29`. This saves the automatic draw to `src/data/puzzles/2026-12-29.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
+To prepare a particular day, run `npm run puzzle:new -- 2026-12-30`. This saves the automatic draw to `src/data/puzzles/2026-12-30.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
 
 The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to the reusable catalogue.
 
@@ -107,7 +109,7 @@ The browser suite builds the production app and launches it on port 3185 with an
 | `src/game/score.ts` | Shared scoring and result validation |
 | `src/scores/` | Score submission, request state, distribution and ranking |
 | `worker/` | Cloudflare HTTP endpoints, receipt cleanup and D1 migrations |
-| `src/game/dates.ts` | Calendar and birth year formatting |
+| `src/game/dates.ts` | Calendar dates, birth years and dates in the figure dialog |
 | `src/game/puzzle.ts` | Puzzle type and scoring parameters |
 | `src/game/state.ts` | Game reducer, missed positions and placement feedback |
 | `src/game/useGame.ts` | Round lifecycle |

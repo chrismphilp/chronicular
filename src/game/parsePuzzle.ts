@@ -1,4 +1,5 @@
 import { Pose } from "../art/sprites.ts";
+import { DeathQualifier } from "./dates.ts";
 import type { Figure } from "./figures.ts";
 import { Rules, type Puzzle } from "./puzzle.ts";
 
@@ -12,6 +13,13 @@ function checkFigure(person: Figure, date: string) {
   }
   if (person.approximate !== undefined && typeof person.approximate !== "boolean") {
     throw new Error(`${person.name} needs a boolean for approximate`);
+  }
+  const { deathYear, deathQualifier } = person;
+  if (deathYear !== undefined && (!Number.isInteger(deathYear) || deathYear === 0 || deathYear < person.year)) {
+    throw new Error(`${person.name} has an invalid death year`);
+  }
+  if (deathQualifier !== undefined && (deathYear === undefined || !Object.values(DeathQualifier).includes(deathQualifier))) {
+    throw new Error(`${person.name} has an invalid death qualifier`);
   }
   const { facts, sprites } = person;
   if (!Array.isArray(facts) || facts.length !== 3 || !facts.every(hasText) || new Set(facts).size !== 3) {

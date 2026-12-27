@@ -5,6 +5,7 @@
       "id": "ali",
       "name": "Muhammad Ali",
       "year": 1942,
+      "deathYear": 2016,
       "facts": [
         "Won the world heavyweight title three times.",
         "He helped free 15 US hostages in Iraq.",
@@ -19,6 +20,7 @@
       "id": "picasso",
       "name": "Pablo Picasso",
       "year": 1881,
+      "deathYear": 1973,
       "facts": [
         "Painted Guernica in protest against war.",
         "He and Georges Braque pioneered Cubism.",
@@ -33,6 +35,8 @@
       "id": "earhart",
       "name": "Amelia Earhart",
       "year": 1897,
+      "deathYear": 1937,
+      "deathQualifier": "presumed",
       "facts": [
         "First woman to fly solo across the Atlantic.",
         "She helped form a club for women pilots.",
@@ -47,6 +51,7 @@
       "id": "christie",
       "name": "Agatha Christie",
       "year": 1890,
+      "deathYear": 1976,
       "facts": [
         "Wrote mysteries starring Hercule Poirot.",
         "She became the world’s bestselling novelist.",
@@ -61,6 +66,7 @@
       "id": "chanel",
       "name": "Coco Chanel",
       "year": 1883,
+      "deathYear": 1971,
       "facts": [
         "Designed clothes in Paris.",
         "She popularised the little black dress.",
@@ -75,6 +81,7 @@
       "id": "tolkien",
       "name": "J.R.R. Tolkien",
       "year": 1892,
+      "deathYear": 1973,
       "facts": [
         "Wrote The Hobbit and The Lord of the Rings.",
         "He shaped modern fantasy fiction.",
@@ -89,6 +96,7 @@
       "id": "chaplin",
       "name": "Charlie Chaplin",
       "year": 1889,
+      "deathYear": 1977,
       "facts": [
         "Directed and starred in silent comedies.",
         "He helped artists distribute their own films.",

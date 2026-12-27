@@ -1,4 +1,5 @@
 import { spritePaths, type SpritePaths } from "../art/sprites.ts";
+import type { DeathQualifier } from "./dates.ts";
 
 export enum Person {
   Alexander = "alexander",
@@ -31,6 +32,8 @@ export type Figure = {
   name: string;
   year: number;
   approximate?: boolean;
+  deathYear?: number;
+  deathQualifier?: DeathQualifier;
   facts: readonly [work: string, impact: string, trivia: string];
   sprites: SpritePaths;
 };
@@ -39,7 +42,7 @@ type Profile = Omit<Figure, "sprites"> & { id: Person };
 
 const profiles: Profile[] = [
   {
-    id: Person.Alexander, name: "Alexander the Great", year: -356,
+    id: Person.Alexander, name: "Alexander the Great", year: -356, deathYear: -323,
     facts: [
       "Conquered the Persian Empire.",
       "His campaigns spread Greek culture across Asia.",
@@ -47,7 +50,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Caesar, name: "Julius Caesar", year: -100,
+    id: Person.Caesar, name: "Julius Caesar", year: -100, deathYear: -44,
     facts: [
       "Commanded Roman armies in Gaul.",
       "His calendar gave Rome a regular leap year.",
@@ -55,7 +58,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Cleopatra, name: "Cleopatra", year: -69, approximate: true,
+    id: Person.Cleopatra, name: "Cleopatra", year: -69, approximate: true, deathYear: -30,
     facts: [
       "Ruled Egypt and allied with Mark Antony.",
       "Her defeat brought Egypt under Roman rule.",
@@ -63,7 +66,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Khan, name: "Genghis Khan", year: 1162, approximate: true,
+    id: Person.Khan, name: "Genghis Khan", year: 1162, approximate: true, deathYear: 1227,
     facts: [
       "United the Mongol tribes.",
       "His empire linked trade routes across Asia.",
@@ -71,7 +74,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Joan, name: "Joan of Arc", year: 1412, approximate: true,
+    id: Person.Joan, name: "Joan of Arc", year: 1412, approximate: true, deathYear: 1431,
     facts: [
       "Helped lift the siege of Orléans.",
       "Her victories helped Charles VII take the crown.",
@@ -79,7 +82,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Leonardo, name: "Leonardo da Vinci", year: 1452,
+    id: Person.Leonardo, name: "Leonardo da Vinci", year: 1452, deathYear: 1519,
     facts: [
       "Painted the Mona Lisa.",
       "He showed how soft shadows could shape a smile.",
@@ -87,7 +90,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Henry, name: "Henry VIII", year: 1491,
+    id: Person.Henry, name: "Henry VIII", year: 1491, deathYear: 1547,
     facts: [
       "Ruled England and married six times.",
       "He broke the English Church away from Rome.",
@@ -95,7 +98,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Elizabeth, name: "Elizabeth I", year: 1533,
+    id: Person.Elizabeth, name: "Elizabeth I", year: 1533, deathYear: 1603,
     facts: [
       "Ruled England during the Spanish Armada.",
       "Her navy helped fend off a Spanish invasion.",
@@ -103,7 +106,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Shakespeare, name: "William Shakespeare", year: 1564,
+    id: Person.Shakespeare, name: "William Shakespeare", year: 1564, deathYear: 1616,
     facts: [
       "Wrote plays and acted on stage.",
       "We still use phrases from his plays.",
@@ -111,7 +114,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Napoleon, name: "Napoleon Bonaparte", year: 1769,
+    id: Person.Napoleon, name: "Napoleon Bonaparte", year: 1769, deathYear: 1821,
     facts: [
       "Crowned himself emperor of France.",
       "His civil code shaped laws across the world.",
@@ -119,7 +122,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Lincoln, name: "Abraham Lincoln", year: 1809,
+    id: Person.Lincoln, name: "Abraham Lincoln", year: 1809, deathYear: 1865,
     facts: [
       "Led the US during the Civil War.",
       "He declared enslaved people in rebel areas free.",
@@ -127,7 +130,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Lovelace, name: "Ada Lovelace", year: 1815,
+    id: Person.Lovelace, name: "Ada Lovelace", year: 1815, deathYear: 1852,
     facts: [
       "Wrote an algorithm for a mechanical computer.",
       "She saw that computers could make music.",
@@ -135,7 +138,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Nightingale, name: "Florence Nightingale", year: 1820,
+    id: Person.Nightingale, name: "Florence Nightingale", year: 1820, deathYear: 1910,
     facts: [
       "Nursed soldiers in the Crimean War.",
       "Her school helped make nursing a profession.",
@@ -143,7 +146,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Pasteur, name: "Louis Pasteur", year: 1822,
+    id: Person.Pasteur, name: "Louis Pasteur", year: 1822, deathYear: 1895,
     facts: [
       "Studied how microbes spoil drinks.",
       "His heating method made milk safer to drink.",
@@ -151,7 +154,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Tesla, name: "Nikola Tesla", year: 1856,
+    id: Person.Tesla, name: "Nikola Tesla", year: 1856, deathYear: 1943,
     facts: [
       "Designed a motor that ran on alternating current.",
       "His work helped harness Niagara Falls for power.",
@@ -159,7 +162,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Ford, name: "Henry Ford", year: 1863,
+    id: Person.Ford, name: "Henry Ford", year: 1863, deathYear: 1947,
     facts: [
       "Built the Model T at Ford Motor Company.",
       "His assembly line made cars more affordable.",
@@ -167,7 +170,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Curie, name: "Marie Curie", year: 1867,
+    id: Person.Curie, name: "Marie Curie", year: 1867, deathYear: 1934,
     facts: [
       "Co-discovered radium and polonium.",
       "Her mobile X-ray units helped wounded soldiers.",
@@ -175,7 +178,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Gandhi, name: "Mahatma Gandhi", year: 1869,
+    id: Person.Gandhi, name: "Mahatma Gandhi", year: 1869, deathYear: 1948,
     facts: [
       "Led India’s nonviolent independence movement.",
       "His methods inspired Martin Luther King Jr.",
@@ -183,7 +186,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Churchill, name: "Winston Churchill", year: 1874,
+    id: Person.Churchill, name: "Winston Churchill", year: 1874, deathYear: 1965,
     facts: [
       "Led Britain during the Second World War.",
       "His speeches rallied resistance to Nazi Germany.",
@@ -191,7 +194,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Einstein, name: "Albert Einstein", year: 1879,
+    id: Person.Einstein, name: "Albert Einstein", year: 1879, deathYear: 1955,
     facts: [
       "Developed the theory of relativity.",
       "GPS uses his work to keep its clocks in sync.",
@@ -199,7 +202,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Hitler, name: "Adolf Hitler", year: 1889,
+    id: Person.Hitler, name: "Adolf Hitler", year: 1889, deathYear: 1945,
     facts: [
       "Ruled Nazi Germany as a dictator.",
       "His regime carried out the Holocaust.",
@@ -207,7 +210,7 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Kahlo, name: "Frida Kahlo", year: 1907,
+    id: Person.Kahlo, name: "Frida Kahlo", year: 1907, deathYear: 1954,
     facts: [
       "Painted self-portraits in Mexico.",
       "Her art put disability and identity in view.",
@@ -215,10 +218,10 @@ const profiles: Profile[] = [
     ],
   },
   {
-    id: Person.Armstrong, name: "Neil Armstrong", year: 1930,
+    id: Person.Armstrong, name: "Neil Armstrong", year: 1930, deathYear: 2012,
     facts: [
       "Took the first steps on the Moon.",
-      "He brought back Moon rocks for scientists.",
+      "Mirrors he left behind show the Moon drifts 3.8 cm away each year.",
       "He took wood from the Wright Flyer to the Moon.",
     ],
   },
