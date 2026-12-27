@@ -2,7 +2,7 @@ import { useState } from "react";
 import { position } from "@/drag/targets";
 import type { DragControls } from "@/drag/useDrag";
 import type { Figure } from "@/game/figures";
-import { Screen, type GameState } from "@/game/state";
+import { missedGapsFor, Screen, type GameState } from "@/game/state";
 import { Axis } from "@/ui/Axis";
 import { FigureFacts } from "./FigureFacts";
 import { Gap } from "./Gap";
@@ -17,7 +17,8 @@ type Props = {
 
 export function Timeline({ game, drag, onPlace }: Props) {
   const [selected, setSelected] = useState<Figure>();
-  const { timeline, screen, missedGaps } = game;
+  const { timeline, screen } = game;
+  const missedGaps = missedGapsFor(game);
   const { rail, highlight, dragging } = drag;
   const gaps = timeline.length + 1;
   const finished = screen === Screen.Complete;

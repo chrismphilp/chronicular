@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { timeLeft } from "../src/game/clock.ts";
 import { figures } from "../src/game/figures.ts";
-import { Action, gameReducer, Hint, initialState, RoundStatus, score, Screen } from "../src/game/state.ts";
+import { Action, gameReducer, initialState, RoundStatus, score, Screen } from "../src/game/state.ts";
 
 const game = initialState({ date: "2026-12-24", lineup: [figures[1], figures[0], figures[2]] });
 const playing = gameReducer(game, { type: Action.Play, at: 1000 });
@@ -44,7 +44,7 @@ test("a timeout reopens every gap for the next figure", () => {
   assert.deepEqual(miss.missedGaps, [1]);
   const next = gameReducer(miss, { type: Action.Expire, at: 31_000 });
   assert.deepEqual(next.missedGaps, []);
-  assert.equal(next.miss?.hint, Hint.Timeout);
+  assert.equal(next.miss?.timedOut, true);
   const retry = gameReducer(next, { type: Action.Place, gap: 1, at: 32_000 });
   assert.equal(retry.guesses, next.guesses + 1);
 });
@@ -65,7 +65,7 @@ test("a late drop counts as one timeout even when the timer callback is delayed"
   const late = gameReducer(second, { type: Action.Place, gap: 0, at: 31_000 });
   assert.equal(late.timeouts, 1);
   assert.equal(late.guesses, 1);
-  assert.equal(late.miss?.hint, Hint.Timeout);
+  assert.equal(late.miss?.timedOut, true);
   assert.equal(score(late), 95);
   assert.equal(late.timeline.length, 2);
   assert.equal(late.clock.deadline, 61_000);

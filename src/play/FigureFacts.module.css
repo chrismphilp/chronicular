@@ -24,6 +24,12 @@
 .card ul { font-size: clamp(13px, 3.6vw, 15px); line-height: 1.4; }
 .card li + li { margin-top: .6em; }
 
+/* Mobile Safari can give the close button keyboard focus after a tap. */
+@media (hover: none) {
+  .dialog button:focus-visible { outline: none; }
+  .dialog button:focus-visible svg { color: var(--accent); scale: 1.25; }
+}
+
 @media (max-width: 390px), (max-height: 440px) {
   .card { padding: 16px 16px 22px; }
   .profile { padding-bottom: 10px; margin-bottom: 10px; gap: 10px; }

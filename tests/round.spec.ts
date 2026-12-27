@@ -59,9 +59,7 @@ test("a retry counts and the final score survives going home and reloading", asy
     const gap = sorted.filter((placed) => placed.year < figure.year).length;
     if (sorted.length === 1) {
       await choose(1 - gap);
-      let hint = "Earlier than";
-      if (gap === 1) hint = "Later than";
-      await expect(page.getByRole("status")).toHaveText(`${hint} ${sorted[0].name} (${birthYear(sorted[0])}) · −5 points`);
+      await expect(page.getByRole("status")).toHaveText("−5 points");
       await tryMissedGap(page, 1 - gap, isMobile);
       await page.getByRole("button", { name: `Place ${figure.name}` }).press("Enter");
       await expect(page.locator("[data-gap]").nth(gap)).toBeFocused();
@@ -91,10 +89,17 @@ test("a retry counts and the final score survives going home and reloading", asy
   const person = sorted[0];
   const button = page.getByRole("button", { name: `Facts about ${person.name}` });
   const facts = page.getByRole("dialog", { name: person.name });
-  await activate(page.locator("figure label").first(), isMobile);
+  const sprite = page.locator("figure label").first();
+  await expect(sprite).toHaveCSS("-webkit-tap-highlight-color", "rgba(0, 0, 0, 0)");
+  await activate(sprite, isMobile);
   await expect(facts.getByRole("listitem")).toHaveText([...person.facts]);
   await expect(facts).toContainText(`Born ${birthYear(person)}`);
-  await activate(facts.getByRole("button", { name: "Close facts" }), isMobile);
+  const close = facts.getByRole("button", { name: "Close facts" });
+  if (isMobile) {
+    await expect(sprite).toHaveCSS("filter", "none");
+    await expect(close).toHaveCSS("outline-style", "none");
+  }
+  await activate(close, isMobile);
   await button.press("Enter");
   await expect(facts).toBeVisible();
   await page.keyboard.press("Escape");
@@ -128,9 +133,8 @@ test("only the gaps already tried stay grey and disabled until placement", async
   for (const index of [wrong, outer]) {
     await expect(gaps.nth(index).locator("span")).toHaveCSS("background-color", "rgb(189, 195, 201)");
   }
-  const hint = await page.getByRole("status").innerText();
   await tryMissedGap(page, wrong, isMobile);
-  await expect(page.getByRole("status")).toHaveText(hint);
+  await expect(page.getByRole("status")).toHaveText("−5 points");
   await gaps.nth(correct).press("Enter");
   await expect(page.locator("figure")).toHaveCount(5);
   await expect(page.locator("[data-gap]:disabled")).toHaveCount(0);
@@ -160,6 +164,11 @@ test("the placement highlight follows quick guesses and clears without pausing t
   const spark = page.locator('[data-spark="true"]');
   await page.locator("[data-gap]").press("Enter");
   await expect(highlight).toContainText(lineup[0].name);
+  await expect(highlight.locator("div:has(img)")).toHaveCSS("filter", /drop-shadow/);
+  const year = highlight.locator("strong");
+  await expect(year).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(year).toHaveCSS("box-shadow", "none");
+  await expect(year).toHaveCSS("animation-name", "none");
   await expect(spark).toHaveCount(1);
   const gap = Number(lineup[1].year > lineup[0].year);
   await page.locator("[data-gap]").nth(gap).press("Enter");

@@ -109,7 +109,7 @@ The browser suite builds the production app and launches it on port 3185 with an
 | `worker/` | Cloudflare HTTP endpoints, receipt cleanup and D1 migrations |
 | `src/game/dates.ts` | Calendar and birth year formatting |
 | `src/game/puzzle.ts` | Puzzle type and scoring parameters |
-| `src/game/state.ts` | Pure reducer and hints |
+| `src/game/state.ts` | Game reducer, missed positions and placement feedback |
 | `src/game/useGame.ts` | Round lifecycle |
 | `src/game/clock.ts`, `src/game/useCountdown.ts` | Turn deadlines, pause and resume, countdown display |
 | `src/game/rollover.ts`, `src/app/api/puzzle/route.ts` | Replacing the puzzle at midnight and after a tab wakes |

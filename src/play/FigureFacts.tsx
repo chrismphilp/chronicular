@@ -18,7 +18,7 @@ export function FigureFacts({ person, onClose }: { person: Figure; onClose: () =
   }
 
   return (
-    <Dialog ref={dialog} labelledBy="figure-name" closeLabel="Close facts" onDismiss={dismiss}>
+    <Dialog ref={dialog} labelledBy="figure-name" closeLabel="Close facts" onDismiss={dismiss} className={styles.dialog}>
       <div className={styles.card}>
         <div className={styles.profile}>
           <div className={styles.sprite}><Sprite paths={person.sprites} /></div>

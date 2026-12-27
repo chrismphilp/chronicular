@@ -30,15 +30,9 @@ export enum Action {
   ClearPlacement = "clearPlacement",
 }
 
-export enum Hint {
-  Earlier = "Earlier than",
-  Later = "Later than",
-  Timeout = "Time’s up",
-}
-
 type Miss =
-  | { hint: Hint.Timeout; gap?: never }
-  | { hint: Hint.Earlier | Hint.Later; gap: number };
+  | { gap: number; timedOut?: never }
+  | { timedOut: true; gap?: never };
 
 export type GameAction =
   | { type: Action.Play | Action.Home | Action.Midnight }
@@ -57,7 +51,7 @@ export type GameState = {
   guesses: number;
   timeouts: number;
   clock: TurnClock;
-  missedGaps: readonly number[];
+  missedGaps?: readonly number[];
   miss?: Miss;
   highlight?: Figure;
 };
@@ -80,9 +74,16 @@ export function score(game: GameState): number {
   return pointsFor(game, game.timeline.length);
 }
 
+// An older game still in memory may only know the last position tried.
+export function missedGapsFor({ missedGaps, miss }: GameState): readonly number[] {
+  if (Array.isArray(missedGaps)) return missedGaps;
+  if (miss?.gap === undefined) return [];
+  return [miss.gap];
+}
+
 // A final timeout also raises the flag, without rewarding an automatic placement.
 export function placementFeedbackId(game: GameState) {
-  if (game.screen === Screen.Complete && game.miss?.hint === Hint.Timeout) return game.puzzle.lineup.at(-1)?.id;
+  if (game.screen === Screen.Complete && game.miss?.timedOut) return game.puzzle.lineup.at(-1)?.id;
   return game.highlight?.id;
 }
 
@@ -102,15 +103,14 @@ function place(game: GameState, now: number, gap?: number): GameState {
 
   if (gap === undefined) {
     next.timeouts++;
-    next.miss = { hint: Hint.Timeout };
+    next.miss = { timedOut: true };
   } else {
-    if (!Number.isInteger(gap) || gap < 0 || gap > timeline.length || game.missedGaps.includes(gap)) return game;
+    const missedGaps = missedGapsFor(game);
+    if (!Number.isInteger(gap) || gap < 0 || gap > timeline.length || missedGaps.includes(gap)) return game;
     next.guesses++;
     if (gap !== position) {
-      let hint = Hint.Earlier;
-      if (gap < position) hint = Hint.Later;
-      next.missedGaps = [...game.missedGaps, gap];
-      next.miss = { gap, hint };
+      next.missedGaps = [...missedGaps, gap];
+      next.miss = { gap };
       return next;
     }
     next.miss = undefined;
