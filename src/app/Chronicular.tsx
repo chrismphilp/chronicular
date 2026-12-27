@@ -13,9 +13,9 @@ import { Game } from "@/play/Game";
 import { useGameSounds } from "@/play/useGameSounds";
 import { useScores } from "@/scores/useScores";
 
-type Props = { puzzle: Puzzle; parade: ReactNode; scoresUrl?: string };
+type Props = { puzzle: Puzzle; parade: ReactNode; scoresUrl?: string; collectionSize: number };
 
-export function Chronicular({ puzzle, parade, scoresUrl }: Props) {
+export function Chronicular({ puzzle, parade, scoresUrl, collectionSize }: Props) {
   const { game, dispatch } = useGame(puzzle);
   const scores = useScores(game, scoresUrl);
   const preferences = usePreferences();
@@ -33,6 +33,7 @@ export function Chronicular({ puzzle, parade, scoresUrl }: Props) {
       <Scenery />
       <Header
         date={game.puzzle.date}
+        collectionSize={collectionSize}
         screen={game.screen}
         dispatch={dispatch}
         {...preferences}

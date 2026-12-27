@@ -1,10 +1,8 @@
-import { useState } from "react";
 import { position } from "@/drag/targets";
 import type { DragControls } from "@/drag/useDrag";
 import type { Figure } from "@/game/figures";
 import { missedGapsFor, Screen, type GameState } from "@/game/state";
 import { Axis } from "@/ui/Axis";
-import { FigureFacts } from "./FigureFacts";
 import { Gap } from "./Gap";
 import { PlacedFigure } from "./PlacedFigure";
 import { placementFor } from "./placement";
@@ -14,17 +12,15 @@ type Props = {
   game: GameState;
   drag: DragControls;
   onPlace: (gap: number) => void;
+  onInspect?: (person: Figure) => void;
 };
 
-export function Timeline({ game, drag, onPlace }: Props) {
-  const [selected, setSelected] = useState<Figure>();
+export function Timeline({ game, drag, onPlace, onInspect }: Props) {
   const { timeline, screen } = game;
   const missedGaps = missedGapsFor(game);
   const { rail, highlight, dragging } = drag;
   const gaps = timeline.length + 1;
   const finished = screen === Screen.Complete;
-  let inspect: ((person: Figure) => void) | undefined;
-  if (finished) inspect = setSelected;
 
   function figurePosition(index: number) {
     if (finished) return position(index, timeline.length);
@@ -52,10 +48,9 @@ export function Timeline({ game, drag, onPlace }: Props) {
           person={person}
           position={figurePosition(index)}
           placement={placementFor(game, person)}
-          onInspect={inspect}
+          onInspect={onInspect}
         />
       ))}
-      {selected && <FigureFacts person={selected} onClose={() => setSelected(undefined)} />}
       {!finished && Array.from({ length: gaps }, (_, index) => (
         <Gap
           key={index}

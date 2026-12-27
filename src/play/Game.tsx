@@ -22,17 +22,19 @@ export function Game({ game, dispatch, scores }: Props) {
   }
 
   const drag = useDrag(game.timeline.length + 1, missedGapsFor(game), place);
-  const timeline = <Timeline game={game} drag={drag} onPlace={place} />;
+  const timeline = { game, drag, onPlace: place };
 
   return (
     <>
       <Progress game={game} dispatch={dispatch} />
       {game.screen === Screen.Complete && (
-        <Results game={game} scores={scores}>{timeline}</Results>
+        <Results game={game} scores={scores}>
+          {(inspect) => <Timeline {...timeline} onInspect={inspect} />}
+        </Results>
       )}
       {game.screen === Screen.Playing && (
         <>
-          {timeline}
+          <Timeline {...timeline} />
           <Throne game={game} drag={drag} />
         </>
       )}

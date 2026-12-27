@@ -59,6 +59,19 @@
   .track { margin-top: 1vh; }
 }
 
+/* Leave room above the scorecard for the toughest figure on short phones. */
+@media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
+  [data-screen="complete"]:has([data-comparison="true"]) .progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4vw;
+  }
+  [data-screen="complete"]:has([data-comparison="true"]) .status { font-size: min(4.1vh, 6.8vw); }
+  [data-screen="complete"]:has([data-comparison="true"]) .track { margin-top: 0; gap: min(2.7vw, 12px); }
+  [data-screen="complete"]:has([data-comparison="true"]) .track span { width: 10px; }
+}
+
 @media (max-height: 560px) and (orientation: landscape) {
   .progress { top: 3%; }
   .status { font-size: min(4.4vw, 26px); }

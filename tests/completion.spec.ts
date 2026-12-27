@@ -36,7 +36,9 @@ test("only the completed result is stored and it locks other open tabs", async (
   await expect(other.getByRole("main")).toHaveAttribute("data-celebrating", "false");
   await expect(other.locator("[data-gap]")).toHaveCount(0);
   const storage = await page.evaluate(() => ({ ...localStorage }));
-  expect(Object.keys(storage).sort()).toEqual([StorageKey.Completion, StorageKey.History, StorageKey.Instructions]);
+  expect(Object.keys(storage).sort()).toEqual([
+    StorageKey.Collection, StorageKey.Completion, StorageKey.History, StorageKey.Instructions,
+  ]);
   expect(JSON.parse(storage[StorageKey.History])).toEqual({ [today.date]: 100 });
   const saved = JSON.parse(storage[StorageKey.Completion]);
   expect(saved).toMatchObject({ date: today.date, guesses: 7, timeouts: 0 });
@@ -133,6 +135,12 @@ test("unavailable storage still leaves the current tab locked", async ({ page, r
   const dialog = page.getByRole("dialog", { name: "Statistics" });
   await expect(dialog.locator("dd")).toHaveText(["100", "1", "1"]);
   await expect(dialog).toContainText("Browser storage is unavailable");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Collection" }).press("Enter");
+  const collection = page.getByRole("dialog", { name: "Collection" });
+  await expect(collection.locator("li button")).toHaveCount(7);
+  await expect(collection.locator("li button svg")).toHaveCount(7);
+  await expect(collection).toContainText("Storage is unavailable");
 });
 
 test("a malformed saved score cannot lock a new puzzle", async ({ page }) => {

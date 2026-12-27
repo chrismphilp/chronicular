@@ -20,6 +20,7 @@
 }
 
 .panel {
+  position: relative;
   width: min(80vw, 105vh, 1120px);
   display: grid;
   grid-template-columns: 42% 58%;
@@ -64,12 +65,32 @@
   font-size: clamp(22px, min(3vw, 3.6vh), 40px);
 }
 
-.panel button {
+.panel p button {
   text-decoration: underline;
   text-underline-offset: 3px;
   color: var(--accent);
   min-height: 28px;
 }
+
+.toughest {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  padding: .15em .65em;
+  border: 3px solid var(--button-ink);
+  background: var(--gold);
+  color: var(--button-ink);
+  font-size: clamp(18px, min(2.3vw, 3.1vh), 30px);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.toughest span { text-decoration: underline dotted 1px; text-underline-offset: 2px; }
+.toughest:hover span { text-decoration-style: solid; }
+.toughest:focus-visible { outline-offset: 1px; }
 
 @media (max-width: 850px) {
   .panel { width: 88vw; }
@@ -93,6 +114,7 @@
   .rank { font-size: min(5.6vw, 3.1vh); margin-top: .45vh; }
   .panel p { font-size: clamp(11px, 1.7vh, 15px); margin-top: .2vh; }
   .comparison { font-size: clamp(16px, 2.6vh, 22px); margin: 0; }
+  .toughest { font-size: min(4.5vw, 2.6vh); border-width: 2px; }
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
@@ -102,4 +124,5 @@
   .summary h2 { font-size: min(4.4vw, 6vh); }
   .rank { font-size: min(3.4vw, 4.8vh); margin-top: .5vh; }
   .panel p { font-size: clamp(10px, 2.8vh, 14px); }
+  .toughest { font-size: min(2.5vw, 4vh); border-width: 2px; }
 }

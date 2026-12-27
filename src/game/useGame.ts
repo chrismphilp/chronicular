@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useReducer } from "react";
+import { collect } from "./collection";
 import { readCompletion, watchCompletion } from "./completion";
 import { recordScore } from "./history";
 import type { Puzzle } from "./puzzle";
@@ -29,7 +30,10 @@ export function useGame(puzzle: Puzzle) {
     if (!canRestore) return;
     const result = readCompletion();
     // Carry forward the last result from before score history was added.
-    if (result && result.date < date) recordScore(result);
+    if (result && result.date < date) {
+      recordScore(result);
+      collect(result);
+    }
     if (result?.date === date) {
       dispatch({ type: Action.Restore, result });
       return;

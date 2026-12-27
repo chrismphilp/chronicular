@@ -48,6 +48,8 @@
 
 .card ul { font-size: clamp(13px, 3.6vw, 15px); line-height: 1.4; }
 .card li + li { margin-top: .6em; }
+.card [role="status"] { font: 500 14px/1.4 var(--mono); }
+.card [role="status"] button { text-decoration: underline; color: var(--accent); }
 
 /* Mobile Safari can give the close button keyboard focus after a tap. */
 @media (hover: none) {

@@ -1,30 +1,43 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import "../docs/sprites/catalogue.js";
 import { figures } from "../src/game/figures.ts";
+import { portraitLabel } from "../src/game/portraits.ts";
 import type { Puzzle } from "../src/game/puzzle.ts";
 
 type Portrait = { id: string; name: string; year: number };
 
-// Keep names for retired figures even after their puzzle leaves the schedule.
+// Keep retired artwork in the gallery, outside the playable collection.
+const archive = new Map<string, Portrait>(globalThis.chronicularSprites.map((person) => [person.id, person]));
 const people = new Map<string, Portrait>();
-for (const figure of globalThis.chronicularSprites) people.set(figure.id, figure);
 for (const figure of figures) people.set(figure.id, figure);
-for (const file of readdirSync("src/data/puzzles")) {
+const days: string[] = [];
+for (const file of readdirSync("src/data/puzzles").sort()) {
   if (!file.endsWith(".json")) continue;
   const puzzle: Puzzle = JSON.parse(readFileSync(`src/data/puzzles/${file}`, "utf8"));
+  days.push(`    "${puzzle.date}": ${JSON.stringify(puzzle.lineup.map(portraitLabel))}`);
   for (const figure of puzzle.lineup) people.set(figure.id, figure);
 }
+writeFileSync("src/data/collection.json", [
+  "{",
+  `  "size": ${people.size},`,
+  '  "days": {',
+  days.join(",\n"),
+  "  }",
+  "}",
+  "",
+].join("\n"));
 
 const files = new Set(readdirSync("public/art/figures"));
 const catalogue = [];
 for (const filename of files) {
   if (!filename.endsWith("-standing.png")) continue;
   const id = filename.slice(0, -"-standing.png".length);
-  const person = people.get(id);
+  const person = people.get(id) ?? archive.get(id);
   if (!person) throw new Error(`Missing name and birth year for ${id} in the catalogue or puzzles`);
   if (!files.has(`${id}-seated.png`)) throw new Error(`Missing seated sprite for ${id}`);
   const { name, year } = person;
-  catalogue.push({ id, name, year, animated: files.has(`${id}-placement.webp`) });
+  const retired = !people.has(id) || undefined;
+  catalogue.push({ id, name, year, animated: files.has(`${id}-placement.webp`), retired });
 }
 
 // A classic script also works when the gallery is opened directly from disk.

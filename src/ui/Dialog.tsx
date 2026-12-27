@@ -15,7 +15,10 @@ export function Dialog({ ref, labelledBy, closeLabel, onDismiss, className = "",
     <dialog
       aria-labelledby={labelledBy}
       ref={ref}
-      onCancel={onDismiss}
+      onCancel={(event) => {
+        // Escape in a portrait should return to the collection underneath.
+        if (event.target === event.currentTarget) onDismiss();
+      }}
       className={`${styles.dialog} ${className}`}
       onClick={(event) => {
         if (event.target === event.currentTarget) onDismiss();

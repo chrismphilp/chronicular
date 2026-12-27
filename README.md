@@ -28,6 +28,18 @@ On reload, a check before the first paint skips the title and starts loading the
 
 This limit applies to one browser profile. Clearing site data or using another browser allows another play. When storage is blocked, the lock lasts until the tab reloads.
 
+## Collection
+
+The portrait button on the title and results screens opens **Collection**. Finish a puzzle to unlock all seven people. The collection lists portraits alphabetically by display name, followed by silhouettes. Tap a portrait to replay its gesture and revisit its lifespan and three facts. A green square in the results earns a gold star. Once earned, a star survives later appearances.
+
+Use A–Z to filter by the first letter of a display name, or search any part of a name with or without accents. **All** clears the filter. Use the arrow keys to move between portraits and Home or End to jump to the first or last match.
+
+The grid renders only the rows within 64 pixels of the visible area, including locked silhouettes. Opening the collection fetches a small name index for each year with missing labels from `GET /api/collection/index?year=YYYY`. Only tapping a portrait loads its full profile and gesture. Today's puzzle already holds its seven profiles.
+
+The browser saves just the seven IDs and first-try stars for each completed date in `chronicular:collection:v1`. Older saves shrink automatically, preserving unlocks and stars. When only scores remain, the collection requests `GET /api/collection?date=YYYY-MM-DD` for up to four missing London days at a time. Add `&id=...` to request one profile. Both endpoints limit scheduled lineups to past London dates. Scores and stars stay on the device. Old results without turn details can confirm stars only for perfect games. With storage blocked, new portraits last until the tab reloads.
+
+The collection total includes the reusable draw and every scheduled puzzle. Run `npm run sprites` after changing the roster to refresh both the gallery and the collection name index. Retired artwork stays in the gallery.
+
 ## Daily scores
 
 The bar chart button on the title and results screens opens **Statistics**. It shows your average score, current streak, best streak and past scores out of 100, newest first. Every completed puzzle counts, including zero scores and timeouts. The average rounds to the nearest point. Your streak continues until you miss a full London day.
@@ -36,13 +48,17 @@ The browser keeps one date and score per completed day in `chronicular:history:v
 
 The results screen shows first tries, misses and overtime turns alongside your daily rank. When two people were born within three years of each other, the game highlights the closest pair. Select a person on the completed timeline to see their clues and lifespan. The dialog shows just the birth year when no death year is recorded. The timeline always shows birth years only.
 
+**First guesses** shows how many players guessed, the percentage who chose correctly and the most popular incorrect spot on that turn. Each percentage uses only recorded guesses for that person. The opening figure has no choice. A turn with no guess contributes nothing. The first position selected in overtime counts as a guess if the player hadn't picked one yet. A star still requires a correct first try before overtime.
+
+**Toughest today** identifies the lowest success rate among people with at least two recorded guesses and at least one miss. Tied profiles share the label. The result card links to one of them, favouring a person you placed on your first try. Profiles also highlight the toughest person you got right on your first try.
+
 Each bar covers one possible score from 0 to 100 in steps of five. Gold marks your score. Hover, tap or use the arrow keys to see how many results landed on a score. Tied scores share the same rank. See the [desktop](docs/result.png) and [phone](docs/result-mobile.png) previews.
 
-**Share Results** copies the puzzle date, seven squares in play order, your score and a link to [Chronicular](https://chronicular.com). Green means one guess, yellow two, orange three, red four or more and white a turn that reached zero. Older saves share a short summary in place of the squares. The per-turn data stays in your browser. If clipboard access is blocked, the game selects the text for manual copying.
+**Share Results** copies the puzzle date, seven squares in play order, your score and a link to [Chronicular](https://chronicular.com). Green means one guess, yellow two, orange three, red four or more and white a turn that reached zero. Older saves share a short summary in place of the squares. If clipboard access is blocked, the game selects the text for manual copying.
 
-The game contacts the score service only when you open a completed puzzle. It sends the date, scored attempts, automatic placements and daily ID. Each overtime counts as one extra attempt for the score service. The browser keeps the actual guess count separate. The Worker calculates the score using the same rules as the game. D1 counts a given ID once per day, even across retries and reloads. Reopening the results refreshes the graph. If the request fails, the timeline, score and countdown remain available and you can retry.
+The game contacts the score service only when you open a completed puzzle. It sends the date, scored attempts, automatic placements, daily ID and, when recorded, the first gap selected on each of the six turns with a choice. Each overtime counts as one extra attempt for the score service. The browser keeps the full turn history local. The Worker calculates the score using the same rules as the game. D1 counts a given ID once per day, even across retries and reloads. Reopening the results refreshes the graph and first guesses. If the request fails, the timeline, score, collection and countdown remain available and you can retry.
 
-The Worker uses the London date to select today's counts. It returns at most 21 counts, regardless of how many people play. D1 records the UTC insertion time in `created_at` on both submissions and daily totals. Further results in a score bucket leave its original timestamp intact. A scheduled job at 00:05 UTC removes previous days’ submission IDs and individual scores. IP addresses are used for request limits and are never written to D1. As with the one-game rule, someone who clears their browser storage can submit again.
+The Worker uses the London date to select today's counts. GET returns the 21 score counts. POST also returns 27 first-guess counts grouped by turn and gap. D1 keeps only aggregate gap counts. Individual choices are never stored in D1. D1 records the UTC insertion time in `created_at` on both submissions and daily score totals. Further results in a score bucket leave its original timestamp intact. A scheduled job at 00:05 UTC removes previous days’ submission IDs and individual scores. IP addresses are used for request limits and are never written to D1. As with the one-game rule, someone who clears their browser storage can submit again.
 
 ## Daily puzzle JSON
 
@@ -61,7 +77,7 @@ The Worker uses the London date to select today's counts. It returns at most 21 
 
 The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [Boxing Day](src/data/puzzles/2026-12-26.json) starts with Winston Churchill, [27 December](src/data/puzzles/2026-12-27.json) with Joan of Arc and [28 December](src/data/puzzles/2026-12-28.json) with Muhammad Ali. [29 December](src/data/puzzles/2026-12-29.json) opens with Freddie Mercury and Elizabeth II. [30 December](src/data/puzzles/2026-12-30.json) opens with Bob Marley and Empress Joséphine. The seven Caribbean figures span about 190 birth years. Their [sources](docs/clues.md) cover birth dates and clues.
 
-To prepare a particular day, run `npm run puzzle:new -- 2026-12-31`. This saves the automatic draw to `src/data/puzzles/2026-12-31.json` and refuses to overwrite an existing file. Edit the records or reorder the array, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
+To prepare a particular day, run `npm run puzzle:new -- 2026-12-31`. This saves the automatic draw to `src/data/puzzles/2026-12-31.json` and refuses to overwrite an existing file. Edit the records or reorder the array, run `npm run sprites` to refresh the indexes, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
 
 The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to the reusable catalogue.
 
@@ -106,6 +122,8 @@ The browser suite builds the production app and launches it on port 3185 with an
 | --- | --- |
 | `src/game/figures.ts` | Server catalogue of people, birth years and [clues](docs/clues.md) |
 | `src/data/puzzles/` | Hand-picked days, one JSON file per date |
+| `src/data/collection.json`, `src/app/api/collection/` | Generated name index and lookups for past portraits |
+| `src/game/collection.ts`, `src/ui/CollectionGrid.tsx` | Compact unlocks, first-try stars and virtual scrolling |
 | `src/game/schedule.ts`, `src/game/parsePuzzle.ts` | Resolve and validate the current puzzle |
 | `src/game/rounds.ts`, `src/game/draw.ts` | Alternating pools and automatic draws |
 | `src/game/london.ts`, `src/game/useMidnightCountdown.ts` | London dates, midnight and time until the next draw |

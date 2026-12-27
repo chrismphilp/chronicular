@@ -97,7 +97,7 @@ test("overtime keeps the same figure and blocked gaps and only charges once", ()
   assert.equal(score(retry), 85);
   const finished = gameReducer(retry, { type: Action.Place, gap: 2, at: 240_000 });
   assert.equal(finished.screen, Screen.Complete);
-  assert.deepEqual(finished.turns.at(-1), { guesses: 3, timedOut: false, overtime: true });
+  assert.deepEqual(finished.turns.at(-1), { guesses: 3, firstGap: 0, timedOut: false, overtime: true });
   assert.equal(finished.highlight, figures[2]);
   assert.equal(score(finished), 85);
 });

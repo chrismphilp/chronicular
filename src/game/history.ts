@@ -4,7 +4,7 @@ import { pointsFor, type Completion } from "./score.ts";
 
 type DailyScores = Record<string, number>;
 
-function validDate(date: string) {
+export function validDate(date: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date))
     && new Date(date).toISOString().slice(0, 10) === date;
 }

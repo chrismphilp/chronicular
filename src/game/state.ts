@@ -124,6 +124,8 @@ function place(game: GameState, now: number, gap?: number): GameState {
   // The share row follows play order, even when a figure goes at the start.
   const previousGuesses = game.turns.reduce((total, turn) => total + turn.guesses, 0);
   const turn: Turn = { guesses: next.guesses - previousGuesses, timedOut: gap === undefined };
+  const firstGap = missedGapsFor(game)[0] ?? gap;
+  if (timeline.length && firstGap !== undefined) turn.firstGap = firstGap;
   if (inOvertime(game.clock)) turn.overtime = true;
   next.turns = [...game.turns, turn];
   next.timeline = timeline.toSpliced(position, 0, figure);

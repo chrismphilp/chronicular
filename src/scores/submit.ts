@@ -1,6 +1,6 @@
 import { Rules } from "@/game/puzzle";
-import { pointsFor, scoredAttempts, type Submission } from "@/game/score";
-import { validDistribution } from "./distribution";
+import { firstGuesses, pointsFor, scoredAttempts, type Submission } from "@/game/score";
+import { validDistribution, validGapCounts } from "./distribution";
 
 function scoresURL() {
   if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
@@ -15,7 +15,7 @@ export async function submitScore(submission: Submission, signal: AbortSignal, u
   const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ date, guesses, timeouts, submissionId }),
+    body: JSON.stringify({ date, guesses, timeouts, submissionId, firstGuesses: firstGuesses(submission.turns) }),
     credentials: "omit",
     signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
   });
@@ -23,5 +23,6 @@ export async function submitScore(submission: Submission, signal: AbortSignal, u
   const data: unknown = await response.json();
   const points = pointsFor(submission, Rules.Figures);
   if (!validDistribution(data, date, points)) throw new Error("Invalid score distribution");
+  if (!validGapCounts(data.gapCounts)) delete data.gapCounts;
   return data;
 }

@@ -2,6 +2,7 @@ import { Rules } from "./puzzle.ts";
 import { validCompletion, validSubmission, type Completion, type Submission } from "./score.ts";
 
 export enum StorageKey {
+  Collection = "chronicular:collection:v1",
   Completion = "chronicular:completion:v1",
   History = "chronicular:history:v1",
   Instructions = "chronicular:instructions:v1",

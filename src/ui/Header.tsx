@@ -3,6 +3,7 @@ import { Book } from "@/art/Book";
 import { readCompletion, StorageKey } from "@/game/completion";
 import { Action, Screen, type GameAction } from "@/game/state";
 import { Calendar } from "./Calendar";
+import { Collection } from "./Collection";
 import { Instructions } from "./Instructions";
 import { Statistics } from "./Statistics";
 import { ThemeButton } from "./ThemeButton";
@@ -11,6 +12,7 @@ import styles from "./Header.module.css";
 
 type Props = {
   date: string;
+  collectionSize: number;
   screen: Screen;
   dispatch: Dispatch<GameAction>;
   theme: Theme;
@@ -19,9 +21,10 @@ type Props = {
   toggleSound: () => void;
 };
 
-export function Header({ date, screen, dispatch, theme, onTheme, sound, toggleSound }: Props) {
+export function Header({ date, collectionSize, screen, dispatch, theme, onTheme, sound, toggleSound }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [statisticsOpen, setStatisticsOpen] = useState(false);
+  const [collectionOpen, setCollectionOpen] = useState(false);
   let soundLabel = "Enable sound effects";
   if (sound) soundLabel = "Mute sound effects";
 
@@ -51,6 +54,23 @@ export function Header({ date, screen, dispatch, theme, onTheme, sound, toggleSo
         </button>
       )}
       <div className={styles.controls}>
+        {screen !== Screen.Playing && (
+          <button
+            className={`${styles.control} ${styles.collection}`}
+            onClick={() => setCollectionOpen(true)}
+            aria-label="Collection"
+            title="Your collection"
+            aria-haspopup="dialog"
+          >
+            <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+              <path d="M0 0h14v15H0zM2 2v11h10V2z" fillRule="evenodd" />
+              <path fill="var(--gold)" d="M2 2h10v11H2z" />
+              <path fill="var(--button-ink)" d="M5 3h4v1h1v4H9v1H5V8H4V4h1zm-1 7h6v1h1v2H3v-2h1z" />
+              <path d="M16 3h2v15H4v-2h12z" />
+            </svg>
+            <span>Collection</span>
+          </button>
+        )}
         {screen !== Screen.Playing && (
           <button
             className={styles.control}
@@ -88,6 +108,9 @@ export function Header({ date, screen, dispatch, theme, onTheme, sound, toggleSo
       </div>
       <Instructions date={date} ref={dialog} onClose={() => dispatch({ type: Action.Resume })} />
       {statisticsOpen && <Statistics date={date} onClose={() => setStatisticsOpen(false)} />}
+      {collectionOpen && (
+        <Collection key={date} date={date} size={collectionSize} onClose={() => setCollectionOpen(false)} />
+      )}
     </header>
   );
 }

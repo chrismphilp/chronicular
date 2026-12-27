@@ -13,7 +13,7 @@ function checkSprite(path: unknown, pose: string, name: string) {
   }
 }
 
-function checkFigure(person: Figure, date: string) {
+export function checkFigure(person: Figure, date: string) {
   if (!hasText(person?.id) || !hasText(person.name) || !Number.isInteger(person.year)) {
     throw new Error(`${date} needs an ID, name and integer birth year for each figure`);
   }

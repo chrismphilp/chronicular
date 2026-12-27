@@ -19,6 +19,8 @@ test("migrating a populated scoreboard preserves counts and timestamps each new 
   record("b", 90);
   record("c", 95);
   apply("0002_score_timestamps");
+  apply("0003_daily_first_guesses");
+  assert.deepEqual(db.prepare("SELECT * FROM daily_first_guesses").all(), []);
 
   const initial = totals();
   assert.deepEqual(initial.map(({ points, players }) => [points, players]), [[90, 2], [95, 1]]);

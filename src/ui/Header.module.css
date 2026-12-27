@@ -40,6 +40,23 @@
 .control:hover svg path { fill: currentColor; }
 .control:active { transform: translateY(2px); box-shadow: none; }
 
+.collection span { display: none; }
+.collection:hover svg path:nth-child(2) { fill: var(--panel); }
+.collection:hover svg path:nth-child(3) { fill: var(--ink); }
+
+@media (min-width: 700px) and (min-height: 561px) {
+  [data-screen="landing"] .collection {
+    display: flex;
+    width: auto;
+    height: clamp(42px, 3.5vw, 58px);
+    gap: .36em;
+    padding: 0 .5em;
+    aspect-ratio: auto;
+  }
+  .collection svg { width: clamp(20px, 1.7vw, 28px); }
+  [data-screen="landing"] .collection span { display: inline; margin-bottom: 2px; }
+}
+
 .home {
   display: grid;
   place-items: center;
@@ -62,11 +79,15 @@
   .control { width: 33px; border-width: 2px; }
 }
 
+@media (max-width: 460px) {
+  .controls { gap: 5px; }
+  .control { width: min(38px, 9.4vw); }
+  .control::before { inset: -7px -2px; }
+}
+
 @media (max-width: 410px) {
   .calendar { font-size: min(18px, 4.8vw); }
-  .controls { gap: 6px; }
-  .control { width: min(36px, 10vw); }
-  .control::before { inset: -7px -5px; }
+  .calendar svg { display: none; }
 }
 
 @media (max-height: 560px) and (orientation: landscape) and (max-width: 700px) {

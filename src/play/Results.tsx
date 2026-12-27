@@ -1,27 +1,45 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { closeBirths } from "@/game/dates";
+import type { Figure } from "@/game/figures";
 import { Rules } from "@/game/puzzle";
 import { recap } from "@/game/recap";
 import { formatShareText } from "@/game/share";
 import { score, type GameState } from "@/game/state";
 import { standing } from "@/scores/distribution";
+import { firstGuessStats } from "@/scores/firstGuesses";
 import { ScoreStatus, type Scores } from "@/scores/useScores";
+import { FigureFacts } from "./FigureFacts";
 import { NextPuzzle } from "./NextPuzzle";
 import { ScoreChart } from "./ScoreChart";
 import { ShareResults } from "./ShareResults";
 import { useRevealResults } from "./useRevealResults";
 import styles from "./Results.module.css";
 
-type Props = { game: GameState; scores: Scores; children: ReactNode };
+type Props = {
+  game: GameState;
+  scores: Scores;
+  children: (inspect: (person: Figure) => void) => ReactNode;
+};
 
 export function Results({ game, scores, children }: Props) {
   useRevealResults(scores.status === ScoreStatus.Loading);
+  const [selected, setSelected] = useState<Figure>();
   const points = score(game);
   const comparison = closeBirths(game.timeline);
+  let stats = undefined;
+  if (scores.status === ScoreStatus.Ready && scores.gapCounts) {
+    stats = firstGuessStats(game.puzzle, game.turns, scores.gapCounts);
+  }
+  const hardest = stats?.find((row) => row.toughest && row.solved) ?? stats?.find((row) => row.toughest);
 
   return (
     <section className={styles.results} aria-label="Daily results" data-comparison={Boolean(comparison)}>
       <div className={styles.panel}>
+        {hardest && (
+          <button className={styles.toughest} aria-haspopup="dialog" onClick={() => setSelected(hardest.person)}>
+            {hardest.toughest} · <span>{hardest.person.name}</span>
+          </button>
+        )}
         <div className={styles.summary} role="status">
           <h2>{points} / {Rules.MaxScore} points</h2>
           <p>{recap(game)}</p>
@@ -38,7 +56,14 @@ export function Results({ game, scores, children }: Props) {
         )}
         {comparison && <div className={styles.comparison}>{comparison}</div>}
       </div>
-      {children}
+      {children(setSelected)}
+      {selected && (
+        <FigureFacts
+          person={selected}
+          stats={stats?.find((row) => row.person.id === selected.id)}
+          onClose={() => setSelected(undefined)}
+        />
+      )}
       <footer className={styles.footer}>
         <ShareResults text={formatShareText(game)} />
         <NextPuzzle date={game.puzzle.date} />

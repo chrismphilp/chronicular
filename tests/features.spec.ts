@@ -198,6 +198,11 @@ test("overtime waits for a manual placement, including the last figure", async (
   expect(sent).toEqual([expect.objectContaining({ date, guesses: 10, timeouts: 0 })]);
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), StorageKey.Completion);
   expect(saved).toMatchObject({ date, guesses: 8, timeouts: 0, overtimes: 2 });
-  expect(saved.turns[1]).toEqual({ guesses: 2, timedOut: false, overtime: true });
-  expect(saved.turns[6]).toEqual({ guesses: 1, timedOut: false, overtime: true });
+  expect(saved.turns[1]).toEqual({ guesses: 2, firstGap: 1, timedOut: false, overtime: true });
+  const lastGap = lineup.filter((other) => other.year < lineup[6].year).length;
+  expect(saved.turns[6]).toEqual({ guesses: 1, firstGap: lastGap, timedOut: false, overtime: true });
+  await page.getByRole("button", { name: "Collection" }).press("Enter");
+  const album = page.getByRole("dialog", { name: "Collection" });
+  await expect(album.locator("li button svg")).toHaveCount(5);
+  await expect(album.getByRole("button", { name: lineup[6].name })).not.toHaveAccessibleDescription(/Gold star/);
 });

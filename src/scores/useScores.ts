@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "react";
+import { collect } from "@/game/collection";
 import { saveCompletion } from "@/game/completion";
 import { recordScore } from "@/game/history";
 import type { Submission } from "@/game/score";
@@ -14,7 +15,7 @@ export enum ScoreStatus {
 
 export type Scores =
   | { status: ScoreStatus.Loading }
-  | { status: ScoreStatus.Ready; counts: number[] }
+  | { status: ScoreStatus.Ready; counts: number[]; gapCounts?: number[][] }
   | { status: ScoreStatus.Unavailable; retry: () => void };
 
 export function useScores(game: GameState, scoresUrl?: string): Scores {
@@ -29,6 +30,7 @@ export function useScores(game: GameState, scoresUrl?: string): Scores {
     if (saved.current?.date !== date) {
       saved.current = saveCompletion({ date, guesses, timeouts, overtimes, turns });
       recordScore(saved.current);
+      collect(saved.current, game.puzzle);
     }
 
     if (screen !== Screen.Complete) return;
@@ -42,9 +44,9 @@ export function useScores(game: GameState, scoresUrl?: string): Scores {
       },
     );
     return () => request.abort();
-  }, [date, status, screen, guesses, timeouts, overtimes, turns, attempt, scoresUrl]);
+  }, [date, status, screen, guesses, timeouts, overtimes, turns, attempt, scoresUrl, game.puzzle]);
 
   if (response?.date !== date || response.attempt !== attempt) return { status: ScoreStatus.Loading };
   if (!response.data) return { status: ScoreStatus.Unavailable, retry };
-  return { status: ScoreStatus.Ready, counts: response.data.counts };
+  return { status: ScoreStatus.Ready, counts: response.data.counts, gapCounts: response.data.gapCounts };
 }

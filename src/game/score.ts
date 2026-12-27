@@ -1,6 +1,10 @@
 import { Rules } from "./puzzle.ts";
 
-export type Turn = { guesses: number; timedOut: boolean; overtime?: true };
+export type Turn = { guesses: number; timedOut: boolean; overtime?: true; firstGap?: number };
+
+export function firstTry(turn: Turn) {
+  return turn.guesses === 1 && !turn.timedOut && !turn.overtime;
+}
 
 export type Completion = {
   date: string;
@@ -8,11 +12,28 @@ export type Completion = {
   // Timeouts were automatic placements. Overtime still requires a correct guess.
   timeouts: number;
   overtimes?: number;
-  // Only saved locally. Older completions have totals alone.
+  // The full recap stays local. Older completions have totals alone.
   turns?: Turn[];
 };
 
-export type Submission = Completion & { submissionId: string };
+// The opener has no choice. Null means the timer placed a figure before any guess.
+type FirstGuesses = (number | null)[];
+export type Submission = Completion & { submissionId: string; firstGuesses?: FirstGuesses };
+
+function validGuesses(value: unknown): value is FirstGuesses {
+  return Array.isArray(value) && value.length === Rules.Figures - 1
+    && value.every((gap, i) => gap === null || (Number.isInteger(gap) && gap >= 0 && gap <= i + 1));
+}
+
+export function firstGuesses(turns?: Turn[]) {
+  if (turns?.length !== Rules.Figures) return;
+  // Never reconstruct a player's first choice from a final score or a retry.
+  const choices = turns.slice(1).map((turn) => {
+    if (turn.timedOut && !turn.guesses) return null;
+    return turn.firstGap;
+  });
+  if (validGuesses(choices)) return choices;
+}
 
 // The scores Worker counts each extra attempt as one penalty. Keep actual
 // guesses separate on the device so the recap can distinguish misses from overtime.
@@ -41,6 +62,7 @@ export function validCompletion(value: unknown): value is Completion {
 
 export function validSubmission(value: unknown): value is Submission {
   if (!validCompletion(value) || !("submissionId" in value)) return false;
+  if ("firstGuesses" in value && !validGuesses(value.firstGuesses)) return false;
   return typeof value.submissionId === "string"
     && /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(value.submissionId);
 }

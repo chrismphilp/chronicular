@@ -3,7 +3,19 @@ import { Rules } from "../game/puzzle.ts";
 export type Distribution = {
   date: string;
   counts: number[];
+  gapCounts?: number[][];
 };
+
+// Row zero is the first real choice, with one person already on the timeline.
+export function emptyGapCounts(): number[][] {
+  return Array.from({ length: Rules.Figures - 1 }, (_, i) => Array(i + 2).fill(0));
+}
+
+export function validGapCounts(value: unknown): value is number[][] {
+  return Array.isArray(value) && value.length === Rules.Figures - 1
+    && value.every((row, i) => Array.isArray(row) && row.length === i + 2
+      && row.every((n) => Number.isSafeInteger(n) && n >= 0));
+}
 
 export function emptyCounts(): number[] {
   return Array(Rules.MaxScore / Rules.MissCost + 1).fill(0);
