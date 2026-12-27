@@ -3,6 +3,9 @@ import { activate } from "./input";
 import { figures } from "../src/game/figures";
 import { Rules } from "../src/game/puzzle";
 import { dailyPuzzle } from "../src/game/schedule";
+import { loadOvertimeRound } from "./overtime";
+import { emptyCounts } from "../src/scores/distribution";
+import { StorageKey } from "../src/game/completion";
 
 test("homepage figures run left to right by birth year", async ({ page }) => {
   await page.goto("/");
@@ -131,9 +134,15 @@ test("sound is opt-in, remembered, and only plays for new feedback", async ({ pa
   ]);
 });
 
-test("rules pause the countdown and timeouts place each person just once", async ({ page }) => {
-  await page.clock.install();
-  await page.goto("/");
+test("overtime waits for a manual placement, including the last figure", async ({ page, isMobile }) => {
+  const { date, lineup } = await loadOvertimeRound(page);
+  const counts = emptyCounts();
+  counts[17] = 1;
+  const sent: unknown[] = [];
+  await page.route("**/scores", (route) => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({ json: { date, counts }, headers: { "Access-Control-Allow-Origin": "*" } });
+  });
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
   const timer = page.getByRole("timer", { name: "Time left" });
   await page.clock.fastForward(90_000);
@@ -145,28 +154,50 @@ test("rules pause the countdown and timeouts place each person just once", async
   await expect(timer).toHaveText("18s");
   await page.getByRole("button", { name: "How to play" }).press("Enter");
   await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByText("More rules").click();
+  await expect(page.getByRole("dialog")).toContainText("Keep trying without a timer");
   await page.clock.fastForward(36_000);
   await page.keyboard.press("Escape");
   await expect(timer).toHaveAttribute("data-paused", "false");
   await expect(timer).toHaveText("18s");
   await page.clock.fastForward(18_000);
-  await expect(page.locator("figure")).toHaveCount(2);
-  await expect(page.getByText(/Time’s up/)).toBeVisible();
+  await expect(timer).toHaveText("OVERTIME");
+  await expect(page.getByText(/Time’s up! −5 points/)).toBeInViewport({ ratio: 1 });
+  await page.clock.fastForward(180_000);
+  await expect(page.locator("figure")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: lineup[1].name })).toBeVisible();
+  const gaps = page.locator("[data-gap]");
+  await activate(gaps.nth(1), isMobile);
+  await expect(gaps.nth(1)).toBeDisabled();
+  await expect(page.getByRole("status")).toHaveText("−5 points");
+  await page.getByRole("button", { name: "Chronicular home" }).press("Enter");
+  await page.getByRole("button", { name: "Resume game" }).press("Enter");
+  await expect(timer).toHaveText("OVERTIME");
+  await expect(gaps.nth(1)).toBeDisabled();
+  await activate(gaps.first(), isMobile);
   await expect(timer).toHaveText("30s");
 
-  for (let count = 3; count <= 7; count++) {
-    await page.clock.fastForward(30_000);
-    await expect(page.locator("figure")).toHaveCount(count);
+  for (let i = 2; i < lineup.length; i++) {
+    const person = lineup[i];
+    await expect(page.getByRole("heading", { name: person.name })).toBeVisible();
+    if (i === lineup.length - 1) {
+      await page.clock.fastForward(90_000);
+      await expect(timer).toHaveText("OVERTIME");
+      await expect(page.locator("figure")).toHaveCount(6);
+      expect(sent).toHaveLength(0);
+      expect(await page.evaluate(key => localStorage.getItem(key), StorageKey.Completion)).toBeNull();
+    }
+    const gap = lineup.slice(0, i).filter((other) => other.year < person.year).length;
+    await gaps.nth(gap).press("Enter");
   }
   await expect(timer).toHaveCount(0);
-  await expect(page.getByText("70 / 100 points")).toBeVisible();
-  await expect(page.getByText(/6 timed out/)).toBeVisible();
-  await expect(page.locator('figure[data-highlighted="true"]')).toHaveCount(0);
+  await expect(page.getByText("85 / 100 points")).toBeVisible();
+  await expect(page.getByText("5 on the first try · 1 miss · 2 in overtime")).toBeVisible();
   await expect(page.getByRole("main")).toHaveAttribute("data-celebrating", "true");
-  await page.clock.fastForward(1250);
-  await expect(page.getByRole("main")).toHaveAttribute("data-celebrating", "false");
-  await page.reload();
-  await expect(page.getByText("70 / 100 points")).toBeVisible();
-  await expect(page.getByText(/6 timed out/)).toBeVisible();
-  await expect(timer).toHaveCount(0);
+  await expect(page.getByRole("slider")).toHaveValue("85");
+  expect(sent).toEqual([expect.objectContaining({ date, guesses: 10, timeouts: 0 })]);
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), StorageKey.Completion);
+  expect(saved).toMatchObject({ date, guesses: 8, timeouts: 0, overtimes: 2 });
+  expect(saved.turns[1]).toEqual({ guesses: 2, timedOut: false, overtime: true });
+  expect(saved.turns[6]).toEqual({ guesses: 1, timedOut: false, overtime: true });
 });

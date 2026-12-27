@@ -10,3 +10,12 @@
 .timer svg { width: .64em; }
 .timer span { text-align: left; min-width: 1.12em; }
 .timer[data-urgent="true"] { color: var(--alert); }
+
+.timer[data-overtime="true"] span {
+  background: var(--gold);
+  color: var(--button-ink);
+  box-shadow: 0 0 0 2px var(--button-ink);
+  text-shadow: none;
+  padding: .04em .26em;
+  font-size: .8em;
+}

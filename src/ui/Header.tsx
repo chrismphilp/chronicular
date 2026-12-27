@@ -86,7 +86,7 @@ export function Header({ date, screen, dispatch, theme, onTheme, sound, toggleSo
           </svg>
         </button>
       </div>
-      <Instructions ref={dialog} onClose={() => dispatch({ type: Action.Resume })} />
+      <Instructions date={date} ref={dialog} onClose={() => dispatch({ type: Action.Resume })} />
       {statisticsOpen && <Statistics date={date} onClose={() => setStatisticsOpen(false)} />}
     </header>
   );

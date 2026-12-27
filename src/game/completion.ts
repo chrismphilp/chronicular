@@ -9,12 +9,14 @@ export enum StorageKey {
   Sound = "chronicular:sound:v1",
 }
 
-function validTurns({ turns, guesses, timeouts }: Completion) {
+function validTurns({ turns, guesses, timeouts, overtimes = 0 }: Completion) {
   return Array.isArray(turns) && turns.length === Rules.Figures
     && turns.every((turn) => typeof turn?.timedOut === "boolean" && Number.isSafeInteger(turn.guesses)
-      && turn.guesses >= 0 && (turn.timedOut || turn.guesses > 0))
+      && turn.guesses >= 0 && (turn.timedOut || turn.guesses > 0)
+      && (turn.overtime === undefined || turn.overtime === true))
     && turns.reduce((sum, turn) => sum + turn.guesses, 0) === guesses
-    && turns.filter((turn) => turn.timedOut).length === timeouts;
+    && turns.filter((turn) => turn.timedOut).length === timeouts
+    && turns.filter((turn) => turn.overtime).length === overtimes;
 }
 
 export function readCompletion(): Completion | undefined {

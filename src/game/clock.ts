@@ -3,7 +3,7 @@ import { Rules } from "./puzzle.ts";
 export type TurnClock = {
   remainingMs: number;
   deadline?: number;
-  // Only the active opening turn accepts input without a deadline.
+  // The opening turn and overtime accept input without a deadline until paused.
   untimed?: true;
 };
 
@@ -11,8 +11,14 @@ export function freshClock(): TurnClock {
   return { remainingMs: Rules.SecondsPerFigure * 1000 };
 }
 
+// A stopped clock at zero stays in overtime through help and home.
+export function inOvertime(clock: TurnClock) {
+  return clock.remainingMs === 0;
+}
+
 export function resume(clock: TurnClock, now: number): TurnClock {
   if (clock.deadline !== undefined) return clock;
+  if (inOvertime(clock)) return { ...clock, untimed: true };
   return { ...clock, deadline: now + clock.remainingMs };
 }
 

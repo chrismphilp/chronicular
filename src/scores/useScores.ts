@@ -18,7 +18,7 @@ export type Scores =
   | { status: ScoreStatus.Unavailable; retry: () => void };
 
 export function useScores(game: GameState, scoresUrl?: string): Scores {
-  const { status, screen, puzzle: { date }, guesses, timeouts, turns } = game;
+  const { status, screen, puzzle: { date }, guesses, timeouts, overtimes, turns } = game;
   const saved = useRef<Submission | undefined>(undefined);
   const [attempt, retry] = useReducer((n: number) => n + 1, 0);
   const [response, setResponse] = useState<{ date: string; attempt: number; data?: Distribution }>();
@@ -27,7 +27,7 @@ export function useScores(game: GameState, scoresUrl?: string): Scores {
     if (status !== RoundStatus.Finished) return;
     // Keep the same receipt on retries even when local storage is blocked.
     if (saved.current?.date !== date) {
-      saved.current = saveCompletion({ date, guesses, timeouts, turns });
+      saved.current = saveCompletion({ date, guesses, timeouts, overtimes, turns });
       recordScore(saved.current);
     }
 
@@ -42,7 +42,7 @@ export function useScores(game: GameState, scoresUrl?: string): Scores {
       },
     );
     return () => request.abort();
-  }, [date, status, screen, guesses, timeouts, turns, attempt, scoresUrl]);
+  }, [date, status, screen, guesses, timeouts, overtimes, turns, attempt, scoresUrl]);
 
   if (response?.date !== date || response.attempt !== attempt) return { status: ScoreStatus.Loading };
   if (!response.data) return { status: ScoreStatus.Unavailable, retry };

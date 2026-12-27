@@ -6,7 +6,9 @@ A daily pixel art game built with Next.js, TypeScript and CSS modules. Put seven
 
 Use a mouse or touch to drag from the throne. Tap a plus sign to place the current figure directly, or use Tab and Enter. Press Escape or drop away from the timeline to cancel a drag.
 
-Take as long as you like to place the first person. From the second person on, you have 30 seconds per turn. The three clues beside the throne describe their work, their impact and a surprising detail about what made them famous. Each wrong guess turns that spot into a grey × until the person is placed. The clock keeps running. At zero the game places that person and starts the next turn. Both a wrong guess and a timeout cost 5 points. A perfect game takes seven guesses and scores 100 points.
+Take as long as you like to place the first person. Each subsequent turn starts with 30 seconds. Every wrong guess costs 5 points and turns that spot into a grey × until you place the person. A perfect game takes seven guesses and scores 100 points.
+
+Starting with the 28 December 2026 puzzle, reaching zero costs 5 points once and starts overtime. Keep trying without a timer. Misses still cost 5 points each. Only a correct placement advances the round. Earlier puzzles automatically placed a figure at zero.
 
 The first visit opens an [illustrated guide](docs/how-to-play.png). Players with a saved result skip it. The browser records the first visit in `chronicular:instructions:v1`.
 
@@ -20,7 +22,7 @@ When you place a figure correctly, their gesture plays once and holds its [final
 
 Seven new people arrive at midnight in London. The game uses the `Europe/London` calendar, so the two clock-change days last 23 and 25 hours. Open tabs close the old puzzle at midnight, even during a turn. If the next draw cannot load, the game retries on reconnection and every minute.
 
-Going home keeps an unfinished round in memory. Refreshing clears it. Finishing saves the London date, total guesses and timeouts, each turn’s guess count and timeout status, and a random daily ID in one local storage entry called `chronicular:completion:v1`. Other tabs on the same origin pick up the result too.
+Going home keeps an unfinished round in memory. Refreshing clears it. Finishing saves the London date, the totals and per-turn details for guesses, overtime and legacy timeouts, and a random daily ID in one local storage entry called `chronicular:completion:v1`. Other tabs on the same origin pick up the result too.
 
 On reload, a check before the first paint skips the title and starts loading the seven standing figures. The score, timeline and countdown appear together once the images and fonts are ready, with a timeout for stalled downloads. The chart can follow if the score service is slow.
 
@@ -32,13 +34,13 @@ The bar chart button on the title and results screens opens **Statistics**. It s
 
 The browser keeps one date and score per completed day in `chronicular:history:v1`, starting with the last result it already has. With storage blocked, new scores last until you close or refresh the tab.
 
-The results screen shows first tries, misses and timeouts alongside your daily rank. When two people were born within three years of each other, the game highlights the closest pair. Select a person on the completed timeline to see their clues and lifespan. The dialog shows just the birth year when no death year is recorded. The timeline always shows birth years only.
+The results screen shows first tries, misses and overtime turns alongside your daily rank. When two people were born within three years of each other, the game highlights the closest pair. Select a person on the completed timeline to see their clues and lifespan. The dialog shows just the birth year when no death year is recorded. The timeline always shows birth years only.
 
 Each bar covers one possible score from 0 to 100 in steps of five. Gold marks your score. Hover, tap or use the arrow keys to see how many results landed on a score. Tied scores share the same rank. See the [desktop](docs/result.png) and [phone](docs/result-mobile.png) previews.
 
-**Share Results** copies the puzzle date, seven squares in play order, your score and a link to [Chronicular](https://chronicular.com). Green means one guess, yellow two, orange three, red four or more and white a timeout. Older saves share a short summary in place of the squares. The per-turn data stays in your browser. If clipboard access is blocked, the game selects the text for manual copying.
+**Share Results** copies the puzzle date, seven squares in play order, your score and a link to [Chronicular](https://chronicular.com). Green means one guess, yellow two, orange three, red four or more and white a turn that reached zero. Older saves share a short summary in place of the squares. The per-turn data stays in your browser. If clipboard access is blocked, the game selects the text for manual copying.
 
-The game contacts the score service only when you open a completed puzzle. It sends the date, guess count, timeout count and daily ID. The Worker calculates the score using the same rules as the game. D1 counts a given ID once per day, even across retries and reloads. Reopening the results refreshes the graph. If the request fails, the timeline, score and countdown remain available and you can retry.
+The game contacts the score service only when you open a completed puzzle. It sends the date, scored attempts, automatic placements and daily ID. Each overtime counts as one extra attempt for the score service. The browser keeps the actual guess count separate. The Worker calculates the score using the same rules as the game. D1 counts a given ID once per day, even across retries and reloads. Reopening the results refreshes the graph. If the request fails, the timeline, score and countdown remain available and you can retry.
 
 The Worker uses the London date to select today's counts. It returns at most 21 counts, regardless of how many people play. D1 records the UTC insertion time in `created_at` on both submissions and daily totals. Further results in a score bucket leave its original timestamp intact. A scheduled job at 00:05 UTC removes previous days’ submission IDs and individual scores. IP addresses are used for request limits and are never written to D1. As with the one-game rule, someone who clears their browser storage can submit again.
 
@@ -52,7 +54,7 @@ The Worker uses the London date to select today's counts. It returns at most 21 
 | `year` | Integer birth year, negative for BCE. Add `"approximate": true` for an estimate |
 | `deathYear` | Optional integer year of death, negative for BCE. Omit for living people or unknown dates |
 | `deathQualifier` | Use `"approximate"` for an estimated date or `"presumed"` for a presumed death. Omit for confirmed dates |
-| `facts` | Three strings in order of work, impact and a surprising detail related to their work |
+| `facts` | Three date-free clues in order of work, impact and a surprising detail related to their work |
 | `sprites.seated` | Path from the site root to the figure on the throne |
 | `sprites.standing` | Path for dragging and the timeline |
 | `sprites.placement` | Optional path to the [16-frame WebP strip](docs/artwork.md#placement-animations) for a correct placement and the facts dialog |

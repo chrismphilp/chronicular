@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { dailyPuzzle } from "../src/game/schedule";
 import { londonDay, nextMidnight } from "../src/game/london";
-import type { Puzzle } from "../src/game/puzzle";
+import { usesOvertime, type Puzzle } from "../src/game/puzzle";
 import { activate } from "./input";
 
 test("a fresh page loads only the title sprites and today's two poses", async ({ page }) => {
@@ -107,6 +107,10 @@ for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Honolulu"]) {
         if (years.length === 1) await gaps.nth(1 - gap).press("Enter");
         if (years.length === 2) {
           await page.clock.fastForward(30_001);
+          if (usesOvertime(puzzle.date)) {
+            await expect(page.getByRole("timer").getByText("OVERTIME")).toBeVisible();
+            await gaps.nth(gap).press("Enter");
+          }
         } else {
           await gaps.nth(gap).press("Enter");
         }
@@ -114,7 +118,9 @@ for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Honolulu"]) {
       }
 
       await expect(page.getByText("90 / 100 points")).toBeVisible();
-      await expect(page.getByText("5 on the first try · 1 miss · 1 timed out")).toBeVisible();
+      let expiry = "timed out";
+      if (usesOvertime(puzzle.date)) expiry = "in overtime";
+      await expect(page.getByText(`5 on the first try · 1 miss · 1 ${expiry}`)).toBeVisible();
       await expect(page.getByRole("slider", { name: "Daily score distribution" })).toHaveValue("90");
     });
   });

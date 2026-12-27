@@ -119,14 +119,20 @@ test("opening facts replays only that sprite once, including on restored results
   await expect(page.locator("figure [data-placement]")).toHaveCount(0);
 });
 
-test("running out of time cannot trigger a new gesture or clear an earlier pose", async ({ page }) => {
+test("overtime keeps the earlier pose and waits for a correct placement", async ({ page }) => {
   const { lineup } = await prepareRound(page);
   await page.locator("[data-gap]").press("Enter");
   await page.clock.fastForward(30_001);
   const figures = page.locator("figure");
+  await expect(page.getByRole("timer")).toHaveAttribute("data-overtime", "true");
+  await expect(figures).toHaveCount(1);
   await expectFinalPose(figures.filter({ hasText: lineup[0].name }));
-  await expect(figures.locator("[data-placement]")).toHaveCount(1);
   await expect(page.locator('[data-placement="play"]')).toHaveCount(0);
+  const gap = Number(lineup[0].year < lineup[1].year);
+  await page.locator("[data-gap]").nth(gap).press("Enter");
+  const second = figures.filter({ hasText: lineup[1].name });
+  await expect(second.locator('[data-placement="play"]')).toBeVisible();
+  await expectFinalPose(second);
 });
 
 for (const day of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026-12-29", "2026-12-30", "2027-01-02"]) {

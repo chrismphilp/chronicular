@@ -73,7 +73,8 @@ test("lifespans handle different eras and uncertainties independently", async ()
   assert.equal(lifespanLabel(pliny), "Lived: c. 23 - 79 CE");
   assert.equal(lifespanLabel(cleopatra), "Lived: c. 69 BCE - 30 BCE");
   assert.equal(lifespanLabel(claudius), "Lived: 10 BCE - 54 CE");
-  const [, , earhart] = (await dailyPuzzle("2026-12-28")).lineup;
+  const earhart = (await dailyPuzzle("2026-12-28")).lineup.find(({ id }) => id === "earhart");
+  assert.ok(earhart);
   assert.equal(lifespanLabel(earhart), "Lived: 1897 - 1937 (presumed)");
 });
 

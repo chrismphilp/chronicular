@@ -4,13 +4,14 @@ import { Rules } from "./puzzle.ts";
 import type { Turn } from "./score.ts";
 import { score, type GameState } from "./state.ts";
 
-export function resultSummary({ guesses, timeouts }: GameState) {
+export function resultSummary({ guesses, timeouts, overtimes }: GameState) {
   if (timeouts) return `${Rules.Figures - timeouts} placed by you · ${timeouts} timed out`;
+  if (overtimes) return `${Rules.Figures} placed by you · ${overtimes} in overtime`;
   return `${Rules.Figures} figures in ${guesses} guesses`;
 }
 
-function square({ guesses, timedOut }: Turn) {
-  if (timedOut) return "⬜";
+function square({ guesses, timedOut, overtime }: Turn) {
+  if (timedOut || overtime) return "⬜";
   if (guesses === 1) return "🟩";
   if (guesses === 2) return "🟨";
   if (guesses === 3) return "🟧";

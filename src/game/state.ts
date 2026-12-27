@@ -1,7 +1,7 @@
-import { freshClock, pause, resume, timeLeft, type TurnClock } from "./clock.ts";
+import { freshClock, inOvertime, pause, resume, timeLeft, type TurnClock } from "./clock.ts";
 import { pointsFor, type Completion, type Turn } from "./score.ts";
 import type { Figure } from "./figures.ts";
-import type { Puzzle } from "./puzzle.ts";
+import { usesOvertime, type Puzzle } from "./puzzle.ts";
 
 export enum Screen {
   Landing = "landing",
@@ -51,6 +51,7 @@ export type GameState = {
   turns: Turn[];
   guesses: number;
   timeouts: number;
+  overtimes: number;
   clock: TurnClock;
   missedGaps?: readonly number[];
   miss?: Miss;
@@ -67,6 +68,7 @@ export function initialState(puzzle: Puzzle): GameState {
     turns: [],
     guesses: 0,
     timeouts: 0,
+    overtimes: 0,
     clock: freshClock(),
     missedGaps: [],
   };
@@ -95,7 +97,7 @@ function play(game: GameState, now: number): GameState {
   return { ...game, screen: Screen.Playing, status: RoundStatus.Started, clock };
 }
 
-// Only a timeout supplies the correct position without a player guess.
+// Only puzzles before overtime can supply a position without a guess.
 function place(game: GameState, now: number, gap?: number): GameState {
   const { timeline, puzzle } = game;
   const figure = puzzle.lineup[timeline.length];
@@ -121,7 +123,9 @@ function place(game: GameState, now: number, gap?: number): GameState {
 
   // The share row follows play order, even when a figure goes at the start.
   const previousGuesses = game.turns.reduce((total, turn) => total + turn.guesses, 0);
-  next.turns = [...game.turns, { guesses: next.guesses - previousGuesses, timedOut: gap === undefined }];
+  const turn: Turn = { guesses: next.guesses - previousGuesses, timedOut: gap === undefined };
+  if (inOvertime(game.clock)) turn.overtime = true;
+  next.turns = [...game.turns, turn];
   next.timeline = timeline.toSpliced(position, 0, figure);
   next.missedGaps = [];
   next.clock = freshClock();
@@ -148,10 +152,20 @@ export function gameReducer(game: GameState, action: GameAction & { at: number }
   }
 
   const now = action.at;
-  // A delayed browser timer must not allow a late drop to count for either turn.
-  if (timeLeft(game.clock, now) === 0) {
-    game = place(game, now);
-    if (action.type === Action.Place) return game;
+  // Settle the deadline first, even if a drop beats the browser's timer callback.
+  if (game.clock.deadline !== undefined && timeLeft(game.clock, now) === 0) {
+    if (usesOvertime(game.puzzle.date)) {
+      game = {
+        ...game,
+        clock: { remainingMs: 0, untimed: true },
+        overtimes: game.overtimes + 1,
+        miss: { timedOut: true },
+        highlight: undefined,
+      };
+    } else {
+      game = place(game, now);
+      if (action.type === Action.Place) return game;
+    }
   }
   switch (action.type) {
     case Action.Play:
@@ -179,6 +193,7 @@ export function gameReducer(game: GameState, action: GameAction & { at: number }
         turns: action.result.turns ?? [],
         guesses,
         timeouts,
+        overtimes: action.result.overtimes ?? 0,
       };
     }
     case Action.Place:

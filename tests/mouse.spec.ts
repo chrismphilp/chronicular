@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { center } from "./input";
+import { loadOvertimeRound } from "./overtime";
 
 test("dropping outside and Escape cancel the drag", async ({ page }) => {
   await page.goto("/");
@@ -21,9 +22,8 @@ test("dropping outside and Escape cancel the drag", async ({ page }) => {
   await expect(page.locator("figure")).toHaveCount(1);
 });
 
-test("a timeout releases a held sprite without dropping the next one", async ({ page }) => {
-  await page.clock.install();
-  await page.goto("/");
+test("a drag can start before the deadline and finish in overtime", async ({ page }) => {
+  await loadOvertimeRound(page);
   await page.getByRole("button", { name: "Play daily" }).click();
   await page.getByRole("button", { name: "Start the timeline" }).click();
   await page.getByRole("region").getByRole("button").hover();
@@ -33,8 +33,11 @@ test("a timeout releases a held sprite without dropping the next one", async ({ 
   await page.mouse.move(gap.x + gap.width / 2, gap.y + gap.height / 2);
   await expect(page.locator('[data-active="true"]')).toHaveCount(1);
   await page.clock.fastForward(30_000);
-  await expect(page.locator("figure")).toHaveCount(2);
+  await expect(page.getByRole("timer").getByText("OVERTIME")).toBeVisible();
+  await expect(page.locator("figure")).toHaveCount(1);
+  await expect(page.locator('[data-active="true"]')).toHaveCount(1);
   await page.mouse.up();
+  await expect(page.locator("figure")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Figure 3 of 7" })).toBeVisible();
   await expect(page.locator('[data-active="true"]')).toHaveCount(0);
 });

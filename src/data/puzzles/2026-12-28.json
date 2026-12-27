@@ -34,6 +34,38 @@
       }
     },
     {
+      "id": "kahlo",
+      "name": "Frida Kahlo",
+      "year": 1907,
+      "deathYear": 1954,
+      "facts": [
+        "Painted self-portraits in Mexico.",
+        "She took up painting after a bus crash in her teens.",
+        "She attended her own art show in a hospital bed."
+      ],
+      "sprites": {
+        "seated": "/art/figures/kahlo-seated.png",
+        "standing": "/art/figures/kahlo-standing.png",
+        "placement": "/art/figures/kahlo-placement.webp"
+      }
+    },
+    {
+      "id": "christie",
+      "name": "Agatha Christie",
+      "year": 1890,
+      "deathYear": 1976,
+      "facts": [
+        "Wrote mysteries starring Hercule Poirot.",
+        "She began her first mystery during the First World War.",
+        "She plotted murders in the bath while eating apples."
+      ],
+      "sprites": {
+        "seated": "/art/figures/christie-seated.png",
+        "standing": "/art/figures/christie-standing.png",
+        "placement": "/art/figures/christie-placement.webp"
+      }
+    },
+    {
       "id": "earhart",
       "name": "Amelia Earhart",
       "year": 1897,
@@ -51,51 +83,19 @@
       }
     },
     {
-      "id": "christie",
-      "name": "Agatha Christie",
-      "year": 1890,
-      "deathYear": 1976,
+      "id": "curie",
+      "name": "Marie Curie",
+      "year": 1867,
+      "deathYear": 1934,
       "facts": [
-        "Wrote mysteries starring Hercule Poirot.",
-        "She became the world’s bestselling novelist.",
-        "She plotted murders in the bath while eating apples."
+        "Co-discovered radium and polonium.",
+        "She won two Nobel Prizes before the First World War.",
+        "Her notebooks are still radioactive."
       ],
       "sprites": {
-        "seated": "/art/figures/christie-seated.png",
-        "standing": "/art/figures/christie-standing.png",
-        "placement": "/art/figures/christie-placement.webp"
-      }
-    },
-    {
-      "id": "chanel",
-      "name": "Coco Chanel",
-      "year": 1883,
-      "deathYear": 1971,
-      "facts": [
-        "Designed clothes in Paris.",
-        "She popularised the little black dress.",
-        "Her bag’s secret pocket was said to hide love letters."
-      ],
-      "sprites": {
-        "seated": "/art/figures/chanel-seated.png",
-        "standing": "/art/figures/chanel-standing.png",
-        "placement": "/art/figures/chanel-placement.webp"
-      }
-    },
-    {
-      "id": "tolkien",
-      "name": "J.R.R. Tolkien",
-      "year": 1892,
-      "deathYear": 1973,
-      "facts": [
-        "Wrote The Hobbit and The Lord of the Rings.",
-        "He shaped modern fantasy fiction.",
-        "He began The Hobbit while marking student essays."
-      ],
-      "sprites": {
-        "seated": "/art/figures/tolkien-seated.png",
-        "standing": "/art/figures/tolkien-standing.png",
-        "placement": "/art/figures/tolkien-placement.webp"
+        "seated": "/art/figures/curie-seated.png",
+        "standing": "/art/figures/curie-standing.png",
+        "placement": "/art/figures/curie-placement.webp"
       }
     },
     {

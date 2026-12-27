@@ -40,13 +40,33 @@ test("27 December starts with Joan of Arc and keeps all seven births within 150 
   assert.notDeepEqual(years, years.toSorted((a, b) => a - b));
 });
 
-test("28 December opens with Muhammad Ali followed by six figures born from 1881 to 1897", async () => {
-  const [ali, ...others] = (await dailyPuzzle("2026-12-28")).lineup;
-  assert.equal(ali.id, "ali");
-  assert.equal(ali.year, 1942);
-  assert.ok(others.every(({ year }) => year >= 1881 && year <= 1897));
-  const years = others.map(({ year }) => year);
-  assert.notDeepEqual(years, years.toSorted((a, b) => a - b));
+test("28 December saves the only close pair for Chaplin at the end", async () => {
+  const { lineup } = await dailyPuzzle("2026-12-28");
+  assert.deepEqual(lineup.map(({ id }) => id), [
+    "ali", "picasso", "kahlo", "christie", "earhart", "curie", "chaplin",
+  ]);
+  const distances = lineup.slice(1).map(({ year }, index) =>
+    Math.min(...lineup.slice(0, index + 1).map((other) => Math.abs(year - other.year))),
+  );
+  assert.deepEqual(distances, [61, 26, 9, 7, 14, 1]);
+});
+
+test("scheduled and automatic clues leave calendar dates and years off the throne", async () => {
+  const people = [...figures];
+  for (const file of readdirSync("src/data/puzzles")) {
+    if (file.endsWith(".json")) people.push(...(await dailyPuzzle(file.slice(0, -5))).lineup);
+  }
+  // Allow quantities, ages and named events such as the First World War.
+  const year = /\b(?:\d{4}s?|\d+\s*(?:BCE?|CE|AD)|AD\s*\d+|(?:in|since|from|until) \d{3})\b/i;
+  const numericDate = /\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b/;
+  const month = "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
+  const day = "\\d{1,2}(?:st|nd|rd|th)?";
+  const namedDate = new RegExp("\\b(?:" + month + "\\.? " + day + "|" + day + " (?:of )?" + month + ")\\b", "i");
+  for (const { name, facts } of people) {
+    for (const fact of facts) {
+      for (const pattern of [year, numericDate, namedDate]) assert.doesNotMatch(fact, pattern, name + " — " + fact);
+    }
+  }
 });
 
 test("29 December opens with Queen’s singer and the Queen in the modern round", async () => {

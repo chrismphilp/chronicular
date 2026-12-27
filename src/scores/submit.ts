@@ -1,5 +1,5 @@
 import { Rules } from "@/game/puzzle";
-import { pointsFor, type Submission } from "@/game/score";
+import { pointsFor, scoredAttempts, type Submission } from "@/game/score";
 import { validDistribution } from "./distribution";
 
 function scoresURL() {
@@ -10,7 +10,8 @@ function scoresURL() {
 }
 
 export async function submitScore(submission: Submission, signal: AbortSignal, url = scoresURL()) {
-  const { date, guesses, timeouts, submissionId } = submission;
+  const { date, timeouts, submissionId } = submission;
+  const guesses = scoredAttempts(submission);
   const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

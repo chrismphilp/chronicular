@@ -1,4 +1,5 @@
 import { closeBirths } from "@/game/dates";
+import { inOvertime } from "@/game/clock";
 import type { Figure } from "@/game/figures";
 import { Rules } from "@/game/puzzle";
 import type { GameState } from "@/game/state";
@@ -12,8 +13,9 @@ export function gapLabel(timeline: Figure[], index: number) {
   return `Place between ${before.name} and ${after.name}`;
 }
 
-export function turnPrompt({ timeline, miss, puzzle }: GameState, target: number | null) {
+export function turnPrompt({ timeline, miss, puzzle, clock }: GameState, target: number | null) {
   if (target !== null) return gapLabel(timeline, target);
+  if (miss?.timedOut && inOvertime(clock)) return `Time’s up! −${Rules.MissCost} points. Take your time and finish placing me.`;
   if (miss?.timedOut) return `Time’s up! −${Rules.MissCost} points`;
   if (miss) return `−${Rules.MissCost} points`;
   if (!timeline.length) return `Tap + or drag ${puzzle.lineup[0].name} to it.`;

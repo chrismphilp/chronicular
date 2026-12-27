@@ -1,6 +1,6 @@
 # Sources for the clues
 
-Each figure has three clues covering their work, their influence and a surprising detail about what made them famous. For the third clue, pick a moment or an object players can picture. Frame beliefs and reported stories as such. Keep it short enough to read during a turn, and label legends as such. Birth years stay off the clue list so the player can guess. The game serves the text with the puzzle and never contacts these sites during play.
+Each figure has three clues covering their work, their influence and a surprising detail about what made them famous. For the third clue, pick a moment or an object players can picture. Frame beliefs and reported stories as such. Keep it short enough to read during a turn, and label legends as such. Keep every clue free of dates, including years and decades. Named events can help players work out the era. The game serves the text with the puzzle and never contacts these sites during play.
 
 | Figure | References |
 | --- | --- |
@@ -58,11 +58,18 @@ Joan of Arc, Leonardo da Vinci, Henry VIII and Elizabeth I use the regular catal
 | --- | --- | --- |
 | Muhammad Ali | 1942 | [Muhammad Ali Center](https://alicenter.org/meet-ali/) · [United Nations](https://www.un.org/en/rememberslavery/observance/2009) · [His stolen bicycle](https://alicenter.org/boxing-timeline/) |
 | Pablo Picasso | 1881 | [Metropolitan Museum of Art](https://www.metmuseum.org/es/essays/cubism) · [Museo Reina Sofía](https://www.museoreinasofia.es/en/collections/artwork/guernica-0/) · [Museu Picasso](https://museupicassobcn.cat/microsite/picasso-retrats/es/personatge/paloma-picasso/) · [Bull’s Head](https://www.museepicassoparis.fr/sites/default/files/2020-03/DP-CalderPicasso_web_ENG.pdf#page=10) |
+| Frida Kahlo | 1907 | [Museo Frida Kahlo](https://www.museofridakahlo.org.mx/frida/?lang=en) · [Taking up painting](https://www.smithsonianmag.com/travel/frida-kahlo-mexico-city-180959634/) · [Her exhibition in Mexico](https://www.museofridakahlo.org.mx/wp/wp-content/uploads/2022/08/Biografias-Frida-Kahlo-ingles.pdf#page=10) |
+| Agatha Christie | 1890 | [Agatha Christie estate](https://www.agathachristie.com/about-christie) · [Hercule Poirot](https://www.agathachristie.com/characters/hercule-poirot) · [First mystery](https://www.agathachristie.com/en/stories/the-mysterious-affair-at-styles) · [How she devised plots](https://quoteinvestigator.com/2017/07/31/plots/) |
 | Amelia Earhart | 1897 | [Museum of Flight](https://digitalcollections.museumofflight.org/nodes/view/26726) · [Federal Aviation Administration](https://www.faa.gov/blog/clearedfortakeoff/pilot-many-firsts-amelia-earharts-enduring-legacy) · [The solo flight](https://womenshistory.si.edu/blog/amelia-earharts-trailblazing-life-aviation) |
-| Agatha Christie | 1890 | [Agatha Christie estate](https://www.agathachristie.com/about-christie) · [Hercule Poirot](https://www.agathachristie.com/characters/hercule-poirot) · [How she devised plots](https://quoteinvestigator.com/2017/07/31/plots/) |
+| Marie Curie | 1867 | [Science History Institute](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) · [Her notebooks](https://www.smithsonianmag.com/smart-news/three-quirky-facts-about-marie-curie-180967075/) |
+| Charlie Chaplin | 1889 | [Chaplin biography](https://www.charliechaplin.com/en/biography/articles/21-Biography) · [United Artists](https://www.charliechaplin.com/en/biography/articles/21-Overview) · [Filming The Gold Rush](https://www.tcm.com/articles/afi-top-100/29955/the-gold-rush-1925) |
+
+### Other figures in the sprite library
+
+| Figure | Birth year | References |
+| --- | --- | --- |
 | Coco Chanel | 1883 | [Chanel archives](https://www.chanel.com/us/about-chanel/the-house-of-chanel/1883/) · [Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/83616) · [The hidden pocket](https://www.christies.com/en/stories/why-collectors-love-chanel-handbags-38f1f4a9d01444b0a25e4bcc5e9bcccd) |
 | J.R.R. Tolkien | 1892 | [Tolkien Estate](https://www.tolkienestate.com/life/biography/) · [Oxford University](https://www.lmh.ox.ac.uk/news/tolkien-and-origins-fantasy-literature) · [The first line of The Hobbit](https://www.tolkienestate.com/writing/john-d-rateliff-the-hobbit/) |
-| Charlie Chaplin | 1889 | [Chaplin biography](https://www.charliechaplin.com/en/biography/articles/21-Biography) · [United Artists](https://www.charliechaplin.com/en/biography/articles/21-Overview) · [Filming The Gold Rush](https://www.tcm.com/articles/afi-top-100/29955/the-gold-rush-1925) |
 
 ## 29 December
 
