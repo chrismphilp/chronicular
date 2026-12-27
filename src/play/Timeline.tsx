@@ -17,7 +17,7 @@ type Props = {
 
 export function Timeline({ game, drag, onPlace }: Props) {
   const [selected, setSelected] = useState<Figure>();
-  const { timeline, screen, miss } = game;
+  const { timeline, screen, missedGaps } = game;
   const { rail, highlight, dragging } = drag;
   const gaps = timeline.length + 1;
   const finished = screen === Screen.Complete;
@@ -61,7 +61,7 @@ export function Timeline({ game, drag, onPlace }: Props) {
           index={index}
           position={position(index, gaps)}
           selected={highlight === index}
-          missed={miss?.gap === index}
+          missed={missedGaps.includes(index)}
           onPlace={onPlace}
         />
       ))}

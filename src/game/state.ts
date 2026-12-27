@@ -57,6 +57,7 @@ export type GameState = {
   guesses: number;
   timeouts: number;
   clock: TurnClock;
+  missedGaps: readonly number[];
   miss?: Miss;
   highlight?: Figure;
 };
@@ -71,6 +72,7 @@ export function initialState(puzzle: Puzzle): GameState {
     guesses: 0,
     timeouts: 0,
     clock: freshClock(),
+    missedGaps: [],
   };
 }
 
@@ -102,11 +104,12 @@ function place(game: GameState, now: number, gap?: number): GameState {
     next.timeouts++;
     next.miss = { hint: Hint.Timeout };
   } else {
-    if (!Number.isInteger(gap) || gap < 0 || gap > timeline.length || gap === game.miss?.gap) return game;
+    if (!Number.isInteger(gap) || gap < 0 || gap > timeline.length || game.missedGaps.includes(gap)) return game;
     next.guesses++;
     if (gap !== position) {
       let hint = Hint.Earlier;
       if (gap < position) hint = Hint.Later;
+      next.missedGaps = [...game.missedGaps, gap];
       next.miss = { gap, hint };
       return next;
     }
@@ -118,6 +121,7 @@ function place(game: GameState, now: number, gap?: number): GameState {
   const previousGuesses = game.turns.reduce((total, turn) => total + turn.guesses, 0);
   next.turns = [...game.turns, { guesses: next.guesses - previousGuesses, timedOut: gap === undefined }];
   next.timeline = timeline.toSpliced(position, 0, figure);
+  next.missedGaps = [];
   next.clock = freshClock();
   if (next.timeline.length === puzzle.lineup.length) {
     next.screen = Screen.Complete;

@@ -181,9 +181,9 @@ test("a returning player never sees the title while the game downloads", async (
   await expect(page.getByRole("button", { name: "View results" })).toBeVisible();
 });
 
-test("a refresh reveals the score and timeline together when the last figure loads", async ({ page, request }) => {
+test("a saved game reveals the score and timeline together when the last figure loads", async ({ page, request }) => {
   const { date, lineup }: Puzzle = await (await request.get("/api/puzzle")).json();
-  await page.goto("/");
+  // Start with a cold cache. The first daily figure can also appear on the homepage.
   await page.addInitScript(({ key, date }) => {
     localStorage.setItem(key, JSON.stringify({ date, guesses: 9, timeouts: 0 }));
   }, { key: StorageKey.Completion, date });
@@ -198,7 +198,7 @@ test("a refresh reveals the score and timeline together when the last figure loa
   const chart = page.locator('input[aria-label="Daily score distribution"]');
   const figures = page.locator("figure img");
   try {
-    await page.reload({ waitUntil: "commit" });
+    await page.goto("/", { waitUntil: "commit" });
     await expect(chart).toBeAttached();
     await expect(figures).toHaveCount(lineup.length);
     await expect(score).toBeHidden();

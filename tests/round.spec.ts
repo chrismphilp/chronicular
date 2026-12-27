@@ -27,6 +27,23 @@ async function dragTo(page: Page, gap: number) {
   await page.mouse.up();
 }
 
+async function tryMissedGap(page: Page, index: number, touch: boolean) {
+  const target = page.locator("[data-gap]").nth(index);
+  await expect(target).toBeDisabled();
+  const box = await target.boundingBox();
+  if (!box) throw new Error("Missing crossed-out gap");
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  if (touch) return page.touchscreen.tap(x, y);
+
+  const from = await center(page.getByRole("region", { name: "Current figure" }).getByRole("button"));
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(x, y, { steps: 6 });
+  await expect(page.locator('[data-active="true"]')).toHaveCount(0);
+  await page.mouse.up();
+}
+
 test("a retry counts and the final score survives going home and reloading", async ({ page, isMobile }) => {
   const lineup = await play(page, isMobile);
   const sorted: Figure[] = [];
@@ -45,22 +62,7 @@ test("a retry counts and the final score survives going home and reloading", asy
       let hint = "Earlier than";
       if (gap === 1) hint = "Later than";
       await expect(page.getByRole("status")).toHaveText(`${hint} ${sorted[0].name} (${birthYear(sorted[0])}) · −5 points`);
-      const wrong = page.locator("[data-gap]").nth(1 - gap);
-      await expect(wrong).toBeDisabled();
-      const box = await wrong.boundingBox();
-      if (!box) throw new Error("Missing crossed-out gap");
-      const x = box.x + box.width / 2;
-      const y = box.y + box.height / 2;
-      if (isMobile) {
-        await page.touchscreen.tap(x, y);
-      } else {
-        const from = await center(page.getByRole("region", { name: "Current figure" }).getByRole("button"));
-        await page.mouse.move(from.x, from.y);
-        await page.mouse.down();
-        await page.mouse.move(x, y, { steps: 6 });
-        await expect(page.locator('[data-active="true"]')).toHaveCount(0);
-        await page.mouse.up();
-      }
+      await tryMissedGap(page, 1 - gap, isMobile);
       await page.getByRole("button", { name: `Place ${figure.name}` }).press("Enter");
       await expect(page.locator("[data-gap]").nth(gap)).toBeFocused();
       await expect(page.locator("figure")).toHaveCount(1);
@@ -100,7 +102,7 @@ test("a retry counts and the final score survives going home and reloading", asy
   await expect(page.getByText("95 / 100 points")).toBeVisible();
 });
 
-test("a miss leaves the gaps on both sides selectable", async ({ page, isMobile }) => {
+test("only the gaps already tried stay grey and disabled until placement", async ({ page, isMobile }) => {
   const lineup = await play(page, isMobile);
   const gaps = page.locator("[data-gap]");
   const placed: number[] = [];
@@ -122,8 +124,13 @@ test("a miss leaves the gaps on both sides selectable", async ({ page, isMobile 
   await expect(page.locator("[data-gap]:disabled")).toHaveCount(1);
   await choose(outer);
   await expect(gaps.nth(outer)).toBeDisabled();
-  await expect(page.locator("[data-gap]:disabled")).toHaveCount(1);
-  await expect(gaps.nth(wrong)).toBeEnabled();
+  await expect(page.locator("[data-gap]:disabled")).toHaveCount(2);
+  for (const index of [wrong, outer]) {
+    await expect(gaps.nth(index).locator("span")).toHaveCSS("background-color", "rgb(189, 195, 201)");
+  }
+  const hint = await page.getByRole("status").innerText();
+  await tryMissedGap(page, wrong, isMobile);
+  await expect(page.getByRole("status")).toHaveText(hint);
   await gaps.nth(correct).press("Enter");
   await expect(page.locator("figure")).toHaveCount(5);
   await expect(page.locator("[data-gap]:disabled")).toHaveCount(0);

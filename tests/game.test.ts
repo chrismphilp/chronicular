@@ -115,7 +115,7 @@ test("misses give directional hints, count guesses and keep the same person", ()
   assert.equal(result.screen, Screen.Complete);
 });
 
-test("only the last missed gap is blocked, even after going home", () => {
+test("all tried gaps stay blocked for the current figure, even after going home", () => {
   const [a, b, c, d, e, f] = figures;
   let game = start({ date: daily.date, lineup: [a, b, d, e, c, f] });
   for (const gap of [0, 1, 2, 3]) game = place(game, gap);
@@ -131,10 +131,12 @@ test("only the last missed gap is blocked, even after going home", () => {
   assert.equal(place(game, 3), game);
   game = place(game, 4);
   assert.deepEqual(game.miss, { gap: 4, hint: Hint.Earlier });
-  assert.equal(place(game, 4), game);
+  game = reduce(reduce(game, { type: Action.Home }), { type: Action.Play });
+  for (const gap of [1, 0, 3, 4]) assert.equal(place(game, gap), game);
   assert.equal(game.clock.deadline, deadline);
   game = place(game, 2);
   assert.equal(game.miss, undefined);
+  assert.deepEqual(game.missedGaps, []);
   assert.equal(game.turns.at(-1)?.guesses, 5);
   assert.equal(score(game), 80);
 });

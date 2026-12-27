@@ -39,6 +39,16 @@ test("a correct placement restarts the clock and a wrong guess keeps its deadlin
   assert.equal(gameReducer(expired, { type: Action.Resume, at: 100_000 }), expired);
 });
 
+test("a timeout reopens every gap for the next figure", () => {
+  const miss = gameReducer(second, { type: Action.Place, gap: 1, at: 2000 });
+  assert.deepEqual(miss.missedGaps, [1]);
+  const next = gameReducer(miss, { type: Action.Expire, at: 31_000 });
+  assert.deepEqual(next.missedGaps, []);
+  assert.equal(next.miss?.hint, Hint.Timeout);
+  const retry = gameReducer(next, { type: Action.Place, gap: 1, at: 32_000 });
+  assert.equal(retry.guesses, next.guesses + 1);
+});
+
 test("help and home preserve a partly used timed turn", () => {
   const paused = gameReducer(second, { type: Action.Pause, at: 13_456 });
   assert.equal(timeLeft(paused.clock, 90_000), 17_544);

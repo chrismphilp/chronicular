@@ -21,7 +21,7 @@ export function Game({ game, dispatch, scores }: Props) {
     dispatch({ type: Action.Place, gap });
   }
 
-  const drag = useDrag(game.timeline.length + 1, game.miss?.gap, place);
+  const drag = useDrag(game.timeline.length + 1, game.missedGaps, place);
   const timeline = <Timeline game={game} drag={drag} onPlace={place} />;
 
   return (
