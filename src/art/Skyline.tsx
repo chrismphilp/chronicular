@@ -5,7 +5,7 @@ import { HarbourLights } from "./harbour/HarbourLights";
 import styles from "./Skyline.module.css";
 
 export function Skyline() {
-  preload("/art/harbour.svg", { as: "image", fetchPriority: "high" });
+  preload("/art/harbour.svg?v=2", { as: "image", fetchPriority: "high" });
 
   return (
     <div className={styles.skyline}>

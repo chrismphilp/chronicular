@@ -16,23 +16,21 @@
   --high: .66;
 }
 
-.flame {
-  transform-origin: 48px 20px;
-  animation: flicker 2.7s steps(3) infinite;
+.tip {
+  animation: flicker 2.7s steps(1) infinite;
 }
 
 .glow {
-  transform-origin: 49px 16px;
+  transform-origin: 48.5px 17px;
   opacity: var(--low);
   animation: shimmer 2.7s ease-in-out infinite;
 }
 
 @keyframes flicker {
-  0%, 100% { transform: skewX(-4deg) scaleY(.95); }
-  16%, 54% { transform: skewX(-12deg) scaleY(.82); }
-  23%, 62% { transform: skewX(-6deg); }
-  37%, 85% { transform: skewX(5deg) scaleY(.92); }
-  75% { transform: skewX(-15deg) scaleY(.76); }
+  0%, 23%, 47%, 62%, 85%, 100% { transform: none; }
+  16%, 75% { transform: translate(1px, 1px); }
+  37% { transform: translateX(-1px); }
+  54% { transform: translateY(1px); }
 }
 
 @keyframes shimmer {

@@ -4,9 +4,9 @@
   --horizon: #ffebce;
   --shallows: #477eb1;
   --lake: #689ccb;
-  --bay: url("/art/harbour.svg#day");
-  --strait: url("/art/harbour.svg#wide-day");
-  --cove: url("/art/harbour.svg#portrait-day");
+  --bay: url("/art/harbour.svg?v=2#day");
+  --strait: url("/art/harbour.svg?v=2#wide-day");
+  --cove: url("/art/harbour.svg?v=2#portrait-day");
   position: absolute;
   inset: 0;
   translate: 0 calc(var(--shore) - 100%);
@@ -24,9 +24,9 @@
   --horizon: #b9828d;
   --shallows: #354675;
   --lake: #1b3054;
-  --bay: url("/art/harbour.svg#night");
-  --strait: url("/art/harbour.svg#wide-night");
-  --cove: url("/art/harbour.svg#portrait-night");
+  --bay: url("/art/harbour.svg?v=2#night");
+  --strait: url("/art/harbour.svg?v=2#wide-night");
+  --cove: url("/art/harbour.svg?v=2#portrait-night");
   --reflection: url("/art/moonlight.svg") top / 100% var(--reflection-depth) no-repeat;
 }
 

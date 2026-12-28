@@ -228,23 +228,41 @@
       <path fill="var(--roof)" d="M-10-30L-1-45H1L2-30Z"/>
       <path fill="var(--ice)" d="M-10-31H5L10-32V-30L5-29H-10Z"/>
       <path fill="var(--snow)" d="M-11-32H-1V-31H5V-30H-11ZM-5-38L-1-46H1V-43H-1V-40H-2V-38Z"/>
-      <path fill="var(--window)" d="M-4-21H-3V-22H-2V-21H-1V-16H-4ZM5-21H7V-17H5Z"/>
       <path fill="var(--shade)" d="M-8-26H4V-25H-8ZM-7-13H-3V-12H-7ZM-5-10H-1V-9H-5Z"/>
+    </g>
+    <g id="turret">
+      <use href="#tower"/>
+      <path fill="var(--window)" d="M-4-21H-3V-22H-2V-21H-1V-16H-4ZM5-21H7V-17H5Z"/>
+    </g>
+    <g id="castle-bulb">
+      <path fill="#ffad50" d="M-1 0H1V2H-1Z"/>
+      <path fill="#fff5b1" d="M-1 0H1V1H-1Z"/>
+    </g>
+    <!-- Mirror one string from the gatehouse to the inside edge of each turret. -->
+    <g id="castle-garland">
+      <path fill="#192d40" d="M0-18H4V-17H8V-16H17V-17H20V-18H24V-17H21V-16H18V-15H7V-16H3V-17H0Z"/>
+      <use href="#castle-bulb" x="5" y="-16"/>
+      <use href="#castle-bulb" x="10" y="-15"/>
+      <use href="#castle-bulb" x="16" y="-15"/>
+      <use href="#castle-bulb" x="21" y="-17"/>
     </g>
     <g id="castle">
       <use href="#tower" transform="translate(0 -4) scale(1.45 .88)"/>
+      <path fill="var(--window)" d="M-9-25H-7V-23H-9ZM-4-25H-2V-23H-4ZM1-25H3V-23H1ZM8-25H10V-23H8Z"/>
       <path fill="var(--shade)" d="M-31-21H31V0H-31Z"/>
       <path fill="var(--stone)" d="M-31-20H23V-4H-31Z"/>
       <path fill="var(--slate)" d="M-31-17H31V-15H-31ZM-6 0V-10H-4V-12H-2V-13H2V-12H4V-10H6V0Z"/>
       <path fill="var(--ink)" d="M-4 0V-9H-2V-11H2V-10H4V0Z"/>
       <path fill="var(--window)" d="M-19-12H-17V-8H-19ZM-13-12H-11V-8H-13ZM11-12H13V-8H11ZM17-12H19V-8H17Z"/>
       <path fill="var(--snow)" d="M-30-22h6v2h3v-2h6v2h3v-2h6v2h3v-2h6v2h3v-2h6v2h3v-2h6v2h3v-2h6v4h-60Z"/>
-      <use href="#tower" transform="translate(-31) scale(-.92 .83)"/>
-      <use href="#tower" transform="translate(31) scale(.92 .83)"/>
       <g opacity="var(--lights)">
-        <use href="#lights" transform="translate(-30 -19) scale(1.5 1)"/>
-        <use href="#lights" transform="translate(0 -19) scale(1.5 1)"/>
+        <path fill="var(--shade)" d="M-24-18H24V-15H-24Z"/>
+        <use href="#castle-garland"/>
+        <use href="#castle-garland" transform="scale(-1 1)"/>
+        <use href="#castle-bulb" y="-17"/>
       </g>
+      <use href="#turret" transform="translate(-31) scale(-.92 .83)"/>
+      <use href="#turret" transform="translate(31) scale(.92 .83)"/>
       <use href="#home" transform="translate(-45) scale(-.72 .72)"/>
       <use href="#home" transform="translate(48) scale(.86)"/>
       <use href="#west-fir" transform="translate(-59) scale(.87)"/>
