@@ -3,6 +3,15 @@ import { Rules } from "../src/game/puzzle.ts";
 import { pointsFor, type Submission } from "../src/game/score.ts";
 import { emptyCounts, emptyGapCounts, type Distribution } from "../src/scores/distribution.ts";
 
+// D1 sends a single row of small tuples across the binding. The primary keys
+// limit each day's lookups to 21 score buckets and 27 possible first choices.
+const scoreBuckets = `
+  SELECT json_group_array(json_array(points, players)) FROM daily_scores WHERE day = ?
+`;
+const guessBuckets = `
+  SELECT json_group_array(json_array(turn, gap, players)) FROM daily_first_guesses WHERE day = ?
+`;
+
 export async function dailyScores(db: D1Database, date: string, result?: Submission): Promise<Distribution> {
   const statements = [];
   if (result) {
@@ -21,18 +30,21 @@ export async function dailyScores(db: D1Database, date: string, result?: Submiss
       INSERT INTO receipts (day, id, points) VALUES (?, ?, ?)
       ON CONFLICT (day, id) DO NOTHING
     `).bind(date, id, pointsFor(result, Rules.Figures)));
-    statements.push(db.prepare("SELECT turn, gap, players FROM daily_first_guesses WHERE day = ?").bind(date));
+    statements.push(db.prepare(`SELECT (${scoreBuckets}) AS scores, (${guessBuckets}) AS guesses`).bind(date, date));
+  } else {
+    // The public scoreboard does not read or expose any first guesses.
+    statements.push(db.prepare(`SELECT (${scoreBuckets}) AS scores`).bind(date));
   }
 
-  statements.push(db.prepare("SELECT points, players FROM daily_scores WHERE day = ?").bind(date));
-  const rows = await db.batch<Record<string, number>>(statements);
+  const rows = await db.batch<{ scores: string; guesses?: string }>(statements);
+  const totals = rows[rows.length - 1].results[0];
   const counts = emptyCounts();
-  for (const { points, players } of rows[rows.length - 1].results) {
+  for (const [points, players] of JSON.parse(totals.scores)) {
     counts[points / Rules.MissCost] = players;
   }
-  if (!result) return { date, counts };
+  if (!totals.guesses) return { date, counts };
   const gapCounts = emptyGapCounts();
-  for (const { turn, gap, players } of rows[rows.length - 2].results) {
+  for (const [turn, gap, players] of JSON.parse(totals.guesses)) {
     gapCounts[turn - 1][gap] = players;
   }
   return { date, counts, gapCounts };

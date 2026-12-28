@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { closeBirths } from "@/game/dates";
 import type { Figure } from "@/game/figures";
 import { Rules } from "@/game/puzzle";
@@ -26,10 +26,10 @@ export function Results({ game, scores, children }: Props) {
   const [selected, setSelected] = useState<Figure>();
   const points = score(game);
   const comparison = closeBirths(game.timeline);
-  let stats = undefined;
-  if (scores.status === ScoreStatus.Ready && scores.gapCounts) {
-    stats = firstGuessStats(game.puzzle, game.turns, scores.gapCounts);
-  }
+  const gapCounts = scores.status === ScoreStatus.Ready && scores.gapCounts;
+  const stats = useMemo(() => {
+    if (gapCounts) return firstGuessStats(game.puzzle, game.turns, gapCounts);
+  }, [game.puzzle, game.turns, gapCounts]);
   const hardest = stats?.find((row) => row.toughest && row.solved) ?? stats?.find((row) => row.toughest);
 
   return (

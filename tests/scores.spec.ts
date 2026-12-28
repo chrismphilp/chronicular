@@ -1,9 +1,37 @@
 import { expect, test } from "@playwright/test";
 import { activate } from "./input";
-import { emptyCounts } from "../src/scores/distribution";
+import { emptyCounts, emptyGapCounts } from "../src/scores/distribution";
 import type { Submission } from "../src/game/score";
 import type { Puzzle } from "../src/game/puzzle";
 import { StorageKey } from "../src/game/completion";
+
+test("all six first-guess profiles share one score response at a million players", async ({ page, request }) => {
+  const { date, lineup }: Puzzle = await (await request.get("/api/puzzle")).json();
+  await page.addInitScript(({ key, date }) => {
+    localStorage.setItem(key, JSON.stringify({ date, guesses: 7, timeouts: 0 }));
+  }, { key: StorageKey.Completion, date });
+  const players = 1_000_000;
+  const counts = emptyCounts();
+  counts[counts.length - 1] = players;
+  const gapCounts = emptyGapCounts();
+  for (const row of gapCounts) {
+    row.fill(Math.floor(players / row.length));
+    row[0] += players % row.length;
+  }
+  let requests = 0;
+  await page.route("**/scores", (route) => {
+    requests++;
+    return route.fulfill({ json: { date, counts, gapCounts }, headers: { "Access-Control-Allow-Origin": "*" } });
+  });
+  await page.goto("/");
+  await expect(page.getByRole("slider", { name: "Daily score distribution" })).toBeVisible();
+  for (const person of lineup.slice(1)) {
+    await page.getByRole("button", { name: `Facts about ${person.name},` }).press("Enter");
+    await expect(page.getByRole("region", { name: "First guesses" })).toContainText("1,000,000 players");
+    await page.keyboard.press("Escape");
+  }
+  expect(requests).toBe(1);
+});
 
 test("a slow score service and a missing image cannot hide a saved result", async ({ page, request }) => {
   const { date, lineup }: Puzzle = await (await request.get("/api/puzzle")).json();
