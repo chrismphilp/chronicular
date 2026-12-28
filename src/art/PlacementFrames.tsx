@@ -13,21 +13,35 @@ export function PlacementFrames({ src, placement }: Props) {
   const [style, setStyle] = useState<FrameStyle>();
 
   useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
     const strip = new Image();
+
     function showFrames() {
       setStyle(frameStyle(strip));
     }
+
     // The results screen remounts the timeline. Show cached poses before
     // paint, keeping the standing sprite as the fallback for missing art.
     strip.src = src;
-    if (strip.complete) return showFrames();
+
+    if (strip.complete) {
+      return showFrames();
+    }
+
     strip.onload = showFrames;
-    return () => { strip.onload = null; };
+
+    return () => {
+      strip.onload = null;
+    };
   }, [src]);
 
-  if (!style) return null;
+  if (!style) {
+    return null;
+  }
+
   return (
     <span aria-hidden="true" className={styles.frame} style={style} data-placement={playback}>
       <span style={{ backgroundImage: `url("${src}")` }} onAnimationEnd={() => setPlayback(Placement.Hold)} />

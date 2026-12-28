@@ -1,4 +1,5 @@
-import type { Figure, Person } from "@/game/figures";
+import { spriteKey } from "../game/figureId.ts";
+import type { Figure } from "@/game/figures";
 
 export enum Pose {
   Standing = "standing",
@@ -14,19 +15,29 @@ export type SpritePaths = Record<Pose, string> & {
   placement?: string;
 };
 
-export function spritePaths(person: Person): SpritePaths {
-  const base = `/art/figures/${person}`;
+function spriteBase(id: string) {
+  return `/art/figures/${spriteKey(id)}`;
+}
+
+export function standingPath(id: string) {
+  return `${spriteBase(id)}-standing.png`;
+}
+
+export function spritePaths(id: string): SpritePaths {
+  const base = spriteBase(id);
+
   return {
     seated: `${base}-seated.png`,
-    standing: `${base}-standing.png`,
+    standing: standingPath(id),
     placement: `${base}-placement.webp`,
   };
 }
 
-export function preloadSprites(lineup: readonly Figure[]) {
-  for (const { sprites } of lineup) {
+export function preloadSprites(cast: readonly Figure[]) {
+  for (const { sprites } of cast) {
     for (const pose of Object.values(Pose)) {
       const image = new Image();
+
       image.fetchPriority = "low";
       image.src = sprites[pose];
     }

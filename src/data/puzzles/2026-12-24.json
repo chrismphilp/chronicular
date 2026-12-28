@@ -2,7 +2,7 @@
   "date": "2026-12-24",
   "lineup": [
     {
-      "id": "churchill",
+      "id": "winston-churchill",
       "name": "Winston Churchill",
       "yearOfBirth": 1874,
       "yearOfDeath": 1965,
@@ -18,7 +18,7 @@
       }
     },
     {
-      "id": "ford",
+      "id": "henry-ford",
       "name": "Henry Ford",
       "yearOfBirth": 1863,
       "yearOfDeath": 1947,
@@ -34,7 +34,7 @@
       }
     },
     {
-      "id": "hitler",
+      "id": "adolf-hitler",
       "name": "Adolf Hitler",
       "yearOfBirth": 1889,
       "yearOfDeath": 1945,
@@ -50,7 +50,7 @@
       }
     },
     {
-      "id": "tesla",
+      "id": "nikola-tesla",
       "name": "Nikola Tesla",
       "yearOfBirth": 1856,
       "yearOfDeath": 1943,
@@ -66,7 +66,7 @@
       }
     },
     {
-      "id": "nightingale",
+      "id": "florence-nightingale",
       "name": "Florence Nightingale",
       "yearOfBirth": 1820,
       "yearOfDeath": 1910,
@@ -82,7 +82,7 @@
       }
     },
     {
-      "id": "pasteur",
+      "id": "louis-pasteur",
       "name": "Louis Pasteur",
       "yearOfBirth": 1822,
       "yearOfDeath": 1895,
@@ -98,7 +98,7 @@
       }
     },
     {
-      "id": "gandhi",
+      "id": "mahatma-gandhi",
       "name": "Mahatma Gandhi",
       "yearOfBirth": 1869,
       "yearOfDeath": 1948,

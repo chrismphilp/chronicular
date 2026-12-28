@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useReducer } from "react";
-import { collect } from "./collection";
+import { collect } from "@/collection/library";
 import { readCompletion, watchCompletion } from "./completion";
 import { recordScore } from "./history";
 import type { Puzzle } from "./puzzle";
 import { scheduleRollover } from "./rollover";
-import { Action, gameReducer, initialState, RoundStatus, type GameAction } from "./state";
+import { gameReducer } from "./reducer";
+import { Action, initialState, RoundStatus, type GameAction } from "./state";
 
 export function useGame(puzzle: Puzzle) {
   const [game, send] = useReducer(gameReducer, puzzle, initialState);
@@ -27,19 +28,27 @@ export function useGame(puzzle: Puzzle) {
   }, [date, dispatch]);
 
   useLayoutEffect(() => {
-    if (!canRestore) return;
+    if (!canRestore) {
+      return;
+    }
+
     const result = readCompletion();
+
     // Carry forward the last result from before score history was added.
     if (result && result.date < date) {
       recordScore(result);
       collect(result);
     }
+
     if (result?.date === date) {
       dispatch({ type: Action.Restore, result });
+
       return;
     }
+
     // A stale or malformed save must not leave the title hidden.
     delete document.documentElement.dataset.restoring;
+
     return watchCompletion((result) => dispatch({ type: Action.Restore, result }));
   }, [date, dispatch, canRestore]);
 

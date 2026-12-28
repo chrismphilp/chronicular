@@ -1,18 +1,18 @@
 import { Sprite } from "@/art/Sprite";
 import { spritePaths } from "@/art/sprites";
-import { Person } from "@/game/figures";
+import type { CatalogueId } from "@/game/figures";
 import { Axis } from "@/ui/Axis";
 import styles from "./Parade.module.css";
 
 // The homepage follows birth order independently of the daily puzzle.
-const cast: readonly Person[] = [
-  Person.Cleopatra,
-  Person.Joan,
-  Person.Leonardo,
-  Person.Elizabeth,
-  Person.Napoleon,
-  Person.Lincoln,
-  Person.Einstein,
+const cast: readonly CatalogueId[] = [
+  "cleopatra-vii",
+  "joan-of-arc",
+  "leonardo-da-vinci",
+  "elizabeth-i-of-england",
+  "napoleon-bonaparte",
+  "abraham-lincoln",
+  "albert-einstein",
 ];
 
 export function Parade() {

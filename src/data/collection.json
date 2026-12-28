@@ -1,12 +1,12 @@
 {
   "size": 50,
   "days": {
-    "2026-12-24": [["churchill","Winston Churchill"],["ford","Henry Ford"],["hitler","Adolf Hitler"],["tesla","Nikola Tesla"],["nightingale","Florence Nightingale"],["pasteur","Louis Pasteur"],["gandhi","Mahatma Gandhi"]],
-    "2026-12-25": [["jesus","Jesus of Nazareth"],["pliny","Pliny the Elder"],["herod","Herod the Great"],["cleopatra","Cleopatra"],["claudius","Claudius"],["aristotle","Aristotle"],["caligula","Caligula"]],
-    "2026-12-26": [["churchill","Winston Churchill"],["lovelace","Ada Lovelace"],["ford","Henry Ford"],["hitler","Adolf Hitler"],["tesla","Nikola Tesla"],["einstein","Albert Einstein"],["pasteur","Louis Pasteur"]],
-    "2026-12-27": [["joan","Joan of Arc"],["henry","Henry VIII"],["michelangelo","Michelangelo"],["elizabeth","Elizabeth I"],["leonardo","Leonardo da Vinci"],["suleiman","Suleiman I"],["columbus","Christopher Columbus"]],
-    "2026-12-28": [["ali","Muhammad Ali"],["picasso","Pablo Picasso"],["kahlo","Frida Kahlo"],["christie","Agatha Christie"],["earhart","Amelia Earhart"],["curie","Marie Curie"],["chaplin","Charlie Chaplin"]],
-    "2026-12-29": [["mercury","Freddie Mercury"],["elizabeth-ii","Elizabeth II"],["williams","Serena Williams"],["jobs","Steve Jobs"],["mandela","Nelson Mandela"],["armstrong","Neil Armstrong"],["pele","Pelé"]],
-    "2026-12-30": [["marley","Bob Marley"],["josephine","Empress Joséphine"],["castro","Fidel Castro"],["pissarro","Camille Pissarro"],["hamilton","Alexander Hamilton"],["seacole","Mary Seacole"],["garvey","Marcus Garvey"]]
+    "2026-12-24": [["winston-churchill","Winston Churchill"],["henry-ford","Henry Ford"],["adolf-hitler","Adolf Hitler"],["nikola-tesla","Nikola Tesla"],["florence-nightingale","Florence Nightingale"],["louis-pasteur","Louis Pasteur"],["mahatma-gandhi","Mahatma Gandhi"]],
+    "2026-12-25": [["jesus-of-nazareth","Jesus of Nazareth"],["pliny-the-elder","Pliny the Elder"],["herod-the-great","Herod the Great"],["cleopatra-vii","Cleopatra"],["claudius-of-rome","Claudius"],["aristotle-of-stagira","Aristotle"],["caligula-of-rome","Caligula"]],
+    "2026-12-26": [["winston-churchill","Winston Churchill"],["ada-lovelace","Ada Lovelace"],["henry-ford","Henry Ford"],["adolf-hitler","Adolf Hitler"],["nikola-tesla","Nikola Tesla"],["albert-einstein","Albert Einstein"],["louis-pasteur","Louis Pasteur"]],
+    "2026-12-27": [["joan-of-arc","Joan of Arc"],["henry-viii-of-england","Henry VIII"],["michelangelo-buonarroti","Michelangelo"],["elizabeth-i-of-england","Elizabeth I"],["leonardo-da-vinci","Leonardo da Vinci"],["suleiman-i","Suleiman I"],["christopher-columbus","Christopher Columbus"]],
+    "2026-12-28": [["muhammad-ali","Muhammad Ali"],["pablo-picasso","Pablo Picasso"],["frida-kahlo","Frida Kahlo"],["agatha-christie","Agatha Christie"],["amelia-earhart","Amelia Earhart"],["marie-curie","Marie Curie"],["charlie-chaplin","Charlie Chaplin"]],
+    "2026-12-29": [["freddie-mercury","Freddie Mercury"],["elizabeth-ii-of-the-united-kingdom","Elizabeth II"],["serena-williams","Serena Williams"],["steve-jobs","Steve Jobs"],["nelson-mandela","Nelson Mandela"],["neil-armstrong","Neil Armstrong"],["pele-footballer","Pelé"]],
+    "2026-12-30": [["bob-marley","Bob Marley"],["josephine-de-beauharnais","Empress Joséphine"],["fidel-castro","Fidel Castro"],["camille-pissarro","Camille Pissarro"],["alexander-hamilton","Alexander Hamilton"],["mary-seacole","Mary Seacole"],["marcus-garvey","Marcus Garvey"]]
   }
 }

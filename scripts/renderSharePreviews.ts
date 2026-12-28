@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test";
-import { StorageKey } from "../src/game/completion.ts";
+import { StorageKey } from "../src/storageKey.ts";
 import { previewImages, siteUrl } from "../src/site.ts";
 
 // Reuse the landing artwork and fixed cast, independent of today's puzzle.
@@ -44,19 +44,28 @@ const framing = `
 
 const port = process.argv[2] ?? "3000";
 const browser = await chromium.launch();
+
 try {
   const page = await browser.newPage({ reducedMotion: "reduce", colorScheme: "light" });
+
   await page.addInitScript((key) => localStorage.setItem(key, "1"), StorageKey.Instructions);
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await page.addStyleTag({ content: framing });
   const card = page.locator('main[data-screen="landing"][data-theme="dark"]');
+
   for (const { url, width, height } of previewImages) {
     // Select the existing desktop and portrait harbour layouts, then frame the card.
     let viewportHeight = 675;
-    if (width === height) viewportHeight = 1050;
+
+    if (width === height) {
+      viewportHeight = 1050;
+    }
+
     await page.setViewportSize({ width, height: viewportHeight });
-    await card.evaluate((element, h) => { element.style.height = `${h}px`; }, height);
+    await card.evaluate((element, h) => {
+      element.style.height = `${h}px`;
+    }, height);
     await page.evaluate(() => document.fonts.ready);
     await card.screenshot({ path: `public${new URL(url, siteUrl).pathname}` });
   }

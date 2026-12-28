@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "lineup": [
     {
-      "id": "marley",
+      "id": "bob-marley",
       "name": "Bob Marley",
       "yearOfBirth": 1945,
       "yearOfDeath": 1981,
@@ -18,7 +18,7 @@
       }
     },
     {
-      "id": "josephine",
+      "id": "josephine-de-beauharnais",
       "name": "Empress Joséphine",
       "yearOfBirth": 1763,
       "yearOfDeath": 1814,
@@ -34,7 +34,7 @@
       }
     },
     {
-      "id": "castro",
+      "id": "fidel-castro",
       "name": "Fidel Castro",
       "yearOfBirth": 1926,
       "yearOfDeath": 2016,
@@ -50,7 +50,7 @@
       }
     },
     {
-      "id": "pissarro",
+      "id": "camille-pissarro",
       "name": "Camille Pissarro",
       "yearOfBirth": 1830,
       "yearOfDeath": 1903,
@@ -66,7 +66,7 @@
       }
     },
     {
-      "id": "hamilton",
+      "id": "alexander-hamilton",
       "name": "Alexander Hamilton",
       "yearOfBirth": 1755,
       "approximate": true,
@@ -83,7 +83,7 @@
       }
     },
     {
-      "id": "seacole",
+      "id": "mary-seacole",
       "name": "Mary Seacole",
       "yearOfBirth": 1805,
       "yearOfDeath": 1881,
@@ -99,7 +99,7 @@
       }
     },
     {
-      "id": "garvey",
+      "id": "marcus-garvey",
       "name": "Marcus Garvey",
       "yearOfBirth": 1887,
       "yearOfDeath": 1940,

@@ -2,7 +2,7 @@
   "date": "2026-12-25",
   "lineup": [
     {
-      "id": "jesus",
+      "id": "jesus-of-nazareth",
       "name": "Jesus of Nazareth",
       "yearOfBirth": -4,
       "approximate": true,
@@ -20,7 +20,7 @@
       }
     },
     {
-      "id": "pliny",
+      "id": "pliny-the-elder",
       "name": "Pliny the Elder",
       "yearOfBirth": 23,
       "approximate": true,
@@ -37,7 +37,7 @@
       }
     },
     {
-      "id": "herod",
+      "id": "herod-the-great",
       "name": "Herod the Great",
       "yearOfBirth": -73,
       "approximate": true,
@@ -54,7 +54,7 @@
       }
     },
     {
-      "id": "cleopatra",
+      "id": "cleopatra-vii",
       "name": "Cleopatra",
       "yearOfBirth": -69,
       "approximate": true,
@@ -71,7 +71,7 @@
       }
     },
     {
-      "id": "claudius",
+      "id": "claudius-of-rome",
       "name": "Claudius",
       "yearOfBirth": -10,
       "yearOfDeath": 54,
@@ -87,7 +87,7 @@
       }
     },
     {
-      "id": "aristotle",
+      "id": "aristotle-of-stagira",
       "name": "Aristotle",
       "yearOfBirth": -384,
       "yearOfDeath": -322,
@@ -103,7 +103,7 @@
       }
     },
     {
-      "id": "caligula",
+      "id": "caligula-of-rome",
       "name": "Caligula",
       "yearOfBirth": 12,
       "yearOfDeath": 41,

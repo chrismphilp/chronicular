@@ -1,19 +1,39 @@
 import { useEffect, useRef } from "react";
 import { RoundStatus, type GameState } from "@/game/state";
 
+enum Sound {
+  Place = "place",
+  Miss = "miss",
+  Finish = "finish",
+}
+
+function createClips() {
+  const clips = new Map<Sound, HTMLAudioElement>();
+
+  for (const sound of Object.values(Sound)) {
+    clips.set(sound, new Audio(`/sounds/${sound}.wav`));
+  }
+
+  return clips;
+}
+
 export function useGameSounds({ highlight, miss, status }: GameState, enabled: boolean) {
-  const clips = useRef<Record<"place" | "miss" | "finish", HTMLAudioElement>>(null);
+  const clips = useRef<Map<Sound, HTMLAudioElement>>(null);
 
   useEffect(() => {
-    if (!enabled) return;
-    const sounds = {
-      place: new Audio("/sounds/place.wav"),
-      miss: new Audio("/sounds/miss.wav"),
-      finish: new Audio("/sounds/finish.wav"),
-    };
+    if (!enabled) {
+      return;
+    }
+
+    const sounds = createClips();
+
     clips.current = sounds;
+
     return () => {
-      for (const clip of Object.values(sounds)) clip.pause();
+      for (const clip of sounds.values()) {
+        clip.pause();
+      }
+
       clips.current = null;
     };
   }, [enabled]);
@@ -21,10 +41,26 @@ export function useGameSounds({ highlight, miss, status }: GameState, enabled: b
   // Only new guesses and timeouts produce feedback. Restored results have
   // neither marker, and enabling sound midway through a turn stays silent.
   useEffect(() => {
-    if (!clips.current || (!highlight && !miss)) return;
-    let clip = clips.current.place;
-    if (miss) clip = clips.current.miss;
-    if (status === RoundStatus.Finished) clip = clips.current.finish;
+    if (!clips.current || (!highlight && !miss)) {
+      return;
+    }
+
+    let sound = Sound.Place;
+
+    if (miss) {
+      sound = Sound.Miss;
+    }
+
+    if (status === RoundStatus.Finished) {
+      sound = Sound.Finish;
+    }
+
+    const clip = clips.current.get(sound);
+
+    if (!clip) {
+      return;
+    }
+
     clip.currentTime = 0;
     clip.play().catch(() => {
       // The browser may block playback, particularly on a timeout.

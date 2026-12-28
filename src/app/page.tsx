@@ -8,6 +8,7 @@ import { Chronicular } from "./Chronicular";
 export default async function Page() {
   await connection();
   const puzzle = await dailyPuzzle();
+
   return (
     <>
       <RestoreGuard puzzle={puzzle} />

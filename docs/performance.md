@@ -26,7 +26,7 @@ Lighthouse still identified unused code in the shared Next.js and React bundles,
 
 The Worker records a completion and reads the updated totals in one D1 batch. The score and first-guess queries use the London day at the start of each primary key. They cover up to 21 score buckets and 27 first-choice counters, regardless of the number of players. A repeat submission checks the receipt by day and ID and leaves the counts unchanged. Opening a profile reuses the results already in the browser.
 
-On 28 December 2026, a local Miniflare run used one million synthetic receipts, five years of prior totals and all 48 buckets populated. Combining the two summary reads reduced the serialized D1 result arrays from 1,607 to 615 bytes. The game received the same 373-byte response. Both versions took about 0.8 ms at the median over 900 fresh submissions each. This measures local Worker and database processing without internet latency or production traffic.
+On 28 December 2026, a local Miniflare run used one million synthetic receipts, five years of prior totals and all 48 buckets populated. Combining the two summary reads reduced the serialised D1 result arrays from 1,607 to 615 bytes. The game received the same 373-byte response. Both versions took about 0.8 ms at the median over 900 fresh submissions each. This measures local Worker and database processing without internet latency or production traffic.
 
 The [query test](../tests/scoreQueries.test.ts) checks the query plans, result size, batch count and duplicate handling. The [browser test](../tests/scores.spec.ts) opens all six first-guess profiles from one response.
 

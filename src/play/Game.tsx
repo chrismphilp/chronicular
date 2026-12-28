@@ -1,19 +1,36 @@
 import { useEffect, type Dispatch } from "react";
 import { useDrag } from "@/drag/useDrag";
-import { Action, missedGapsFor, placementFeedbackId, Screen, type GameAction, type GameState } from "@/game/state";
+import {
+  Action,
+  missedGapsFor,
+  placementFeedbackId,
+  Screen,
+  type GameAction,
+  type GameState,
+} from "@/game/state";
 import type { Scores } from "@/scores/useScores";
 import { Progress } from "./Progress";
 import { Results } from "./Results";
 import { Throne } from "./Throne";
 import { Timeline } from "./Timeline";
 
+const placementFeedbackMs = 1_200;
+
 type Props = { game: GameState; dispatch: Dispatch<GameAction>; scores: Scores };
 
 export function Game({ game, dispatch, scores }: Props) {
   const feedbackId = placementFeedbackId(game);
+
   useEffect(() => {
-    if (!feedbackId) return;
-    const timer = window.setTimeout(() => dispatch({ type: Action.ClearPlacement, id: feedbackId }), 1200);
+    if (!feedbackId) {
+      return;
+    }
+
+    const timer = window.setTimeout(
+      () => dispatch({ type: Action.ClearPlacement, id: feedbackId }),
+      placementFeedbackMs
+    );
+
     return () => window.clearTimeout(timer);
   }, [feedbackId, dispatch]);
 

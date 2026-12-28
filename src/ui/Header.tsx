@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type Dispatch } from "react";
 import { Book } from "@/art/Book";
-import { readCompletion, StorageKey } from "@/game/completion";
+import { readCompletion } from "@/game/completion";
+import { StorageKey } from "@/storageKey";
 import { Action, Screen, type GameAction } from "@/game/state";
 import { Calendar } from "./Calendar";
 import { HeaderMenu } from "./HeaderMenu";
@@ -21,18 +22,34 @@ type Props = {
   toggleSound: () => void;
 };
 
-export function Header({ date, collectionSize, screen, dispatch, theme, onTheme, sound, toggleSound }: Props) {
+export function Header({
+  date,
+  collectionSize,
+  screen,
+  dispatch,
+  theme,
+  onTheme,
+  sound,
+  toggleSound,
+}: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useLayoutEffect(() => {
     // A saved result also identifies players from before the guide was added.
-    if (readCompletion()) return;
+    if (readCompletion()) {
+      return;
+    }
+
     try {
-      if (localStorage.getItem(StorageKey.Instructions)) return;
+      if (localStorage.getItem(StorageKey.Instructions)) {
+        return;
+      }
+
       localStorage.setItem(StorageKey.Instructions, "1");
     } catch {
       // With storage blocked the guide can only be remembered for this page.
     }
+
     dialog.current?.showModal();
   }, []);
 
@@ -45,13 +62,23 @@ export function Header({ date, collectionSize, screen, dispatch, theme, onTheme,
     <header className={styles.header}>
       {screen === Screen.Landing && <Calendar date={date} />}
       {screen !== Screen.Landing && (
-        <button onClick={() => dispatch({ type: Action.Home })} className={styles.home} aria-label="Chronicular home">
+        <button
+          onClick={() => dispatch({ type: Action.Home })}
+          className={styles.home}
+          aria-label="Chronicular home"
+        >
           <Book />
         </button>
       )}
       <div className={styles.controls} role="group" aria-label="Game controls">
         <ThemeButton theme={theme} onTheme={onTheme} />
-        <button className={styles.control} onClick={showRules} aria-label="How to play" title="How to play" aria-haspopup="dialog">
+        <button
+          className={styles.control}
+          onClick={showRules}
+          aria-label="How to play"
+          title="How to play"
+          aria-haspopup="dialog"
+        >
           <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
             <path d="M5 1h8v1h2v6h-2v1h-2v1h-1v2H7V8h2V7h2V6h1V4H6v2H3V2h2zm2 13h3v3H7z" />
           </svg>

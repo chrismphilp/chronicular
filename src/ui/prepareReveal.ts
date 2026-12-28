@@ -23,13 +23,21 @@ export function prepareReveal({ images, decorations = [], onReady, timeoutMs }: 
     active = false;
     window.clearTimeout(fallback);
   }
+
   function reveal() {
-    if (!active) return;
+    if (!active) {
+      return;
+    }
+
     cancel();
     onReady();
   }
 
-  if (timeoutMs) fallback = window.setTimeout(reveal, timeoutMs);
+  if (timeoutMs) {
+    fallback = window.setTimeout(reveal, timeoutMs);
+  }
+
   Promise.allSettled(assets).then(reveal);
+
   return cancel;
 }

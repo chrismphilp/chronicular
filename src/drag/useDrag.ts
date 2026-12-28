@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { measureTargets, targetAt, type DropArea, type Point } from "./targets";
 
+const dragThresholdPx = 5;
+
 type Gesture = {
   pointer: number;
   start: Point;
@@ -20,12 +22,19 @@ export function useDrag(gaps: number, missedGaps: readonly number[], onPlace: (g
   function availableTarget(point: Point, area: DropArea) {
     // Ignore a drop on the cross without snapping to a neighbouring plus.
     const index = targetAt(point, area);
-    if (index === null || missedGaps.includes(index)) return null;
+
+    if (index === null || missedGaps.includes(index)) {
+      return null;
+    }
+
     return index;
   }
 
   function cancel() {
-    if (!gesture.current) return;
+    if (!gesture.current) {
+      return;
+    }
+
     cancelAnimationFrame(gesture.current.frame);
     gesture.current = null;
     setDragging(false);
@@ -34,21 +43,31 @@ export function useDrag(gaps: number, missedGaps: readonly number[], onPlace: (g
 
   useEffect(() => {
     function escape(event: KeyboardEvent) {
-      if (event.key === "Escape") cancel();
+      if (event.key === "Escape") {
+        cancel();
+      }
     }
+
     window.addEventListener("keydown", escape);
     window.addEventListener("resize", cancel);
     window.addEventListener("blur", cancel);
+
     return () => {
       window.removeEventListener("keydown", escape);
       window.removeEventListener("resize", cancel);
       window.removeEventListener("blur", cancel);
-      if (gesture.current) cancelAnimationFrame(gesture.current.frame);
+
+      if (gesture.current) {
+        cancelAnimationFrame(gesture.current.frame);
+      }
     };
   }, []);
 
   function start(event: PointerEvent<HTMLButtonElement>) {
-    if (!rail.current || !event.isPrimary || event.button !== 0) return;
+    if (!rail.current || !event.isPrimary || event.button !== 0) {
+      return;
+    }
+
     event.currentTarget.setPointerCapture(event.pointerId);
     gesture.current = {
       pointer: event.pointerId,
@@ -62,22 +81,38 @@ export function useDrag(gaps: number, missedGaps: readonly number[], onPlace: (g
 
   function move(event: PointerEvent<HTMLButtonElement>) {
     const drag = gesture.current;
-    if (!drag || drag.pointer !== event.pointerId) return;
+
+    if (!drag || drag.pointer !== event.pointerId) {
+      return;
+    }
+
     const x = event.clientX;
     const y = event.clientY;
-    if (!drag.dragging && Math.hypot(x - drag.start.x, y - drag.start.y) < 5) return;
+
+    if (!drag.dragging && Math.hypot(x - drag.start.x, y - drag.start.y) < dragThresholdPx) {
+      return;
+    }
 
     cancelAnimationFrame(drag.frame);
     drag.frame = requestAnimationFrame(() => {
-      if (!preview.current) return;
+      if (!preview.current) {
+        return;
+      }
+
       // Keep pointer coordinates off the React render path and read no layout here.
       preview.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
       if (!drag.dragging) {
         drag.dragging = true;
         setDragging(true);
       }
+
       const target = availableTarget({ x, y }, drag.area);
-      if (target === drag.target) return;
+
+      if (target === drag.target) {
+        return;
+      }
+
       drag.target = target;
       setHighlight(target);
     });
@@ -85,10 +120,18 @@ export function useDrag(gaps: number, missedGaps: readonly number[], onPlace: (g
 
   function end(event: PointerEvent<HTMLButtonElement>) {
     const drag = gesture.current;
-    if (!drag || drag.pointer !== event.pointerId) return;
+
+    if (!drag || drag.pointer !== event.pointerId) {
+      return;
+    }
+
     const gap = availableTarget({ x: event.clientX, y: event.clientY }, drag.area);
+
     cancel();
-    if (gap !== null) onPlace(gap);
+
+    if (gap !== null) {
+      onPlace(gap);
+    }
   }
 
   function focusTimeline() {
@@ -107,7 +150,9 @@ export function useDrag(gaps: number, missedGaps: readonly number[], onPlace: (g
       onLostPointerCapture: cancel,
       onPointerCancel: cancel,
       onClick: (event: React.MouseEvent) => {
-        if (event.detail === 0) focusTimeline();
+        if (event.detail === 0) {
+          focusTimeline();
+        }
       },
     },
   };

@@ -3,7 +3,9 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   devIndicators: false,
   async headers() {
-    if (process.env.NODE_ENV === "development") return [];
+    if (process.env.NODE_ENV === "development") {
+      return [];
+    }
 
     return [
       {

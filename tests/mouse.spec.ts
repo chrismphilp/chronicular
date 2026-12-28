@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { center } from "./input";
+import { centre } from "./input";
 import { loadOvertimeRound } from "./overtime";
 
 test("dropping outside and Escape cancel the drag", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Play daily" }).click();
-  const from = await center(page.getByRole("region").getByRole("button"));
-  const to = await center(page.locator("[data-gap]"));
+  const from = await centre(page.getByRole("region").getByRole("button"));
+  const to = await centre(page.locator("[data-gap]"));
+
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   await page.mouse.move(to.x, 10, { steps: 5 });
@@ -26,11 +27,12 @@ test("a drag can start before the deadline and finish in overtime", async ({ pag
   await loadOvertimeRound(page);
   await page.getByRole("button", { name: "Play daily" }).click();
   await page.getByRole("button", { name: "Start the timeline" }).click();
+
+  const gap = await centre(page.locator("[data-gap]").first());
+
   await page.getByRole("region").getByRole("button").hover();
   await page.mouse.down();
-  const gap = await page.locator("[data-gap]").first().boundingBox();
-  if (!gap) throw new Error("Missing timeline gap");
-  await page.mouse.move(gap.x + gap.width / 2, gap.y + gap.height / 2);
+  await page.mouse.move(gap.x, gap.y);
   await expect(page.locator('[data-active="true"]')).toHaveCount(1);
   await page.clock.fastForward(30_000);
   await expect(page.getByRole("timer").getByText("OVERTIME")).toBeVisible();

@@ -1,5 +1,5 @@
 import { defineConfig } from "@playwright/test";
-import { StorageKey } from "./src/game/completion";
+import { StorageKey } from "./src/storageKey";
 
 const baseURL = "http://127.0.0.1:3185";
 

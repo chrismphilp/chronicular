@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "nextjs", "import", "unicorn", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "denyWarnings": true
+  },
+  "rules": {
+    "curly": ["error", "all"],
+    "eqeqeq": "error",
+    "max-lines": ["error", 500],
+    "no-ternary": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "react/jsx-key": "error",
+    "react/no-multi-comp": "error",
+    "typescript/consistent-type-exports": "error",
+    "typescript/consistent-type-imports": ["error", { "fixStyle": "inline-type-imports" }]
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}", "worker/**/*.ts"],
+      "rules": {
+        "no-magic-numbers": [
+          "error",
+          {
+            "ignore": [-1, 0, 1, 2, 100],
+            "ignoreArrayIndexes": true,
+            "ignoreEnums": true,
+            "ignoreNumericLiteralTypes": true
+          }
+        ]
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "**/node_modules/**",
+    ".next/**",
+    "build/**",
+    "coverage/**",
+    "out/**",
+    "next-env.d.ts",
+    "playwright-report/**",
+    "test-results/**",
+    "**/.wrangler/**"
+  ]
+}

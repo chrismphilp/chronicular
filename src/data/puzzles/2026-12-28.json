@@ -2,7 +2,7 @@
   "date": "2026-12-28",
   "lineup": [
     {
-      "id": "ali",
+      "id": "muhammad-ali",
       "name": "Muhammad Ali",
       "yearOfBirth": 1942,
       "yearOfDeath": 2016,
@@ -18,7 +18,7 @@
       }
     },
     {
-      "id": "picasso",
+      "id": "pablo-picasso",
       "name": "Pablo Picasso",
       "yearOfBirth": 1881,
       "yearOfDeath": 1973,
@@ -34,7 +34,7 @@
       }
     },
     {
-      "id": "kahlo",
+      "id": "frida-kahlo",
       "name": "Frida Kahlo",
       "yearOfBirth": 1907,
       "yearOfDeath": 1954,
@@ -50,7 +50,7 @@
       }
     },
     {
-      "id": "christie",
+      "id": "agatha-christie",
       "name": "Agatha Christie",
       "yearOfBirth": 1890,
       "yearOfDeath": 1976,
@@ -66,7 +66,7 @@
       }
     },
     {
-      "id": "earhart",
+      "id": "amelia-earhart",
       "name": "Amelia Earhart",
       "yearOfBirth": 1897,
       "yearOfDeath": 1937,
@@ -83,7 +83,7 @@
       }
     },
     {
-      "id": "curie",
+      "id": "marie-curie",
       "name": "Marie Curie",
       "yearOfBirth": 1867,
       "yearOfDeath": 1934,
@@ -99,7 +99,7 @@
       }
     },
     {
-      "id": "chaplin",
+      "id": "charlie-chaplin",
       "name": "Charlie Chaplin",
       "yearOfBirth": 1889,
       "yearOfDeath": 1977,

@@ -2,30 +2,45 @@ import { useEffect, useRef, useState } from "react";
 import { PlayButton } from "@/ui/PlayButton";
 import styles from "./ShareResults.module.css";
 
+enum ShareStatus {
+  Idle = "idle",
+  Copied = "copied",
+  Manual = "manual",
+}
+
+const copiedFeedbackMs = 2_500;
+
 export function ShareResults({ text }: { text: string }) {
   const button = useRef<HTMLButtonElement>(null);
   const manual = useRef<HTMLDialogElement>(null);
-  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
-  const copied = status === "copied";
+  const [status, setStatus] = useState(ShareStatus.Idle);
+  const copied = status === ShareStatus.Copied;
 
   useEffect(() => {
-    if (status === "manual") manual.current?.showModal();
-    if (status !== "copied") return;
-    const timer = window.setTimeout(() => setStatus("idle"), 2500);
+    if (status === ShareStatus.Manual) {
+      manual.current?.showModal();
+    }
+
+    if (status !== ShareStatus.Copied) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => setStatus(ShareStatus.Idle), copiedFeedbackMs);
+
     return () => window.clearTimeout(timer);
   }, [status]);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
-      setStatus("copied");
+      setStatus(ShareStatus.Copied);
     } catch {
-      setStatus("manual");
+      setStatus(ShareStatus.Manual);
     }
   }
 
   function closeManualCopy() {
-    setStatus("idle");
+    setStatus(ShareStatus.Idle);
     button.current?.focus({ preventScroll: true });
   }
 
@@ -38,11 +53,17 @@ export function ShareResults({ text }: { text: string }) {
 
   return (
     <div className={styles.share}>
-      <PlayButton ref={button} icon={icon} onClick={copy} title="Copy results to clipboard" aria-live="polite">
+      <PlayButton
+        ref={button}
+        icon={icon}
+        onClick={copy}
+        title="Copy results to clipboard"
+        aria-live="polite"
+      >
         {copied && "Copied!"}
         {!copied && "Share Results"}
       </PlayButton>
-      {status === "manual" && (
+      {status === ShareStatus.Manual && (
         <dialog ref={manual} className={styles.dialog} aria-labelledby="copy-title" onClose={closeManualCopy}>
           <h2 id="copy-title">Copy results</h2>
           <p>Automatic copying is unavailable. Copy the text below.</p>
@@ -54,7 +75,9 @@ export function ShareResults({ text }: { text: string }) {
             autoFocus
             onFocus={(event) => event.currentTarget.select()}
           />
-          <form method="dialog"><button>Close</button></form>
+          <form method="dialog">
+            <button>Close</button>
+          </form>
         </dialog>
       )}
     </div>

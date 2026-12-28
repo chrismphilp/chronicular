@@ -1,0 +1,42 @@
+{
+  "germanicus-julius-caesar": {
+    "name": "Germanicus",
+    "yearOfBirth": -15
+  },
+  "vespasian-of-rome": {
+    "name": "Vespasian",
+    "yearOfBirth": 9
+  },
+  "agrippina-the-younger": {
+    "name": "Agrippina the Younger",
+    "yearOfBirth": 15
+  },
+  "joseph-bologne": {
+    "name": "Joseph Bologne",
+    "yearOfBirth": 1745
+  },
+  "coco-chanel": {
+    "name": "Coco Chanel",
+    "yearOfBirth": 1883
+  },
+  "jrr-tolkien": {
+    "name": "J.R.R. Tolkien",
+    "yearOfBirth": 1892
+  },
+  "jack-dempsey": {
+    "name": "Jack Dempsey",
+    "yearOfBirth": 1895
+  },
+  "arthur-lewis": {
+    "name": "Arthur Lewis",
+    "yearOfBirth": 1915
+  },
+  "celia-cruz": {
+    "name": "Celia Cruz",
+    "yearOfBirth": 1925
+  },
+  "roberto-clemente": {
+    "name": "Roberto Clemente",
+    "yearOfBirth": 1934
+  }
+}

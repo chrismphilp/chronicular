@@ -2,7 +2,7 @@
   "date": "2026-12-27",
   "lineup": [
     {
-      "id": "joan",
+      "id": "joan-of-arc",
       "name": "Joan of Arc",
       "yearOfBirth": 1412,
       "approximate": true,
@@ -19,7 +19,7 @@
       }
     },
     {
-      "id": "henry",
+      "id": "henry-viii-of-england",
       "name": "Henry VIII",
       "yearOfBirth": 1491,
       "yearOfDeath": 1547,
@@ -35,7 +35,7 @@
       }
     },
     {
-      "id": "michelangelo",
+      "id": "michelangelo-buonarroti",
       "name": "Michelangelo",
       "yearOfBirth": 1475,
       "yearOfDeath": 1564,
@@ -51,7 +51,7 @@
       }
     },
     {
-      "id": "elizabeth",
+      "id": "elizabeth-i-of-england",
       "name": "Elizabeth I",
       "yearOfBirth": 1533,
       "yearOfDeath": 1603,
@@ -67,7 +67,7 @@
       }
     },
     {
-      "id": "leonardo",
+      "id": "leonardo-da-vinci",
       "name": "Leonardo da Vinci",
       "yearOfBirth": 1452,
       "yearOfDeath": 1519,
@@ -83,7 +83,7 @@
       }
     },
     {
-      "id": "suleiman",
+      "id": "suleiman-i",
       "name": "Suleiman I",
       "yearOfBirth": 1494,
       "yearOfDeath": 1566,
@@ -99,7 +99,7 @@
       }
     },
     {
-      "id": "columbus",
+      "id": "christopher-columbus",
       "name": "Christopher Columbus",
       "yearOfBirth": 1451,
       "yearOfDeath": 1506,

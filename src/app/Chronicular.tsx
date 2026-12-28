@@ -19,13 +19,16 @@ export function Chronicular({ puzzle, parade, scoresUrl, collectionSize }: Props
   const { game, dispatch } = useGame(puzzle);
   const scores = useScores(game, scoresUrl);
   const preferences = usePreferences();
+
   useGameSounds(game, preferences.sound);
   const celebrating = game.screen === Screen.Complete && Boolean(placementFeedbackId(game));
 
   useEffect(() => {
     // The restore script already requested the standing figures. A completed
     // puzzle won't need the seated poses.
-    if (!document.documentElement.hasAttribute("data-restoring")) preloadSprites(game.puzzle.lineup);
+    if (!document.documentElement.hasAttribute("data-restoring")) {
+      preloadSprites(game.puzzle.lineup);
+    }
   }, [game.puzzle.lineup]);
 
   return (
@@ -39,11 +42,7 @@ export function Chronicular({ puzzle, parade, scoresUrl, collectionSize }: Props
         {...preferences}
       />
       {game.screen === Screen.Landing && (
-        <Landing
-          parade={parade}
-          status={game.status}
-          onPlay={() => dispatch({ type: Action.Play })}
-        />
+        <Landing parade={parade} status={game.status} onPlay={() => dispatch({ type: Action.Play })} />
       )}
       {game.screen !== Screen.Landing && (
         <Game key={`${game.screen}-${game.timeouts}`} game={game} dispatch={dispatch} scores={scores} />

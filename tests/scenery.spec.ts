@@ -1,9 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import { activate } from "./input";
+import { expectedPlacements } from "./puzzle";
 
 function animatedDetails(page: Page) {
   return page.evaluate(() => {
     const animations = document.getAnimations().filter((a) => a instanceof CSSAnimation);
+
     return animations.map((a) => a.animationName.split("_").at(-1));
   });
 }
@@ -15,6 +17,7 @@ test("the harbour keeps its breeze in both themes and only blinks at night", asy
   const night = ["dim", "twinkle", "lightsOut"];
 
   const day = await animatedDetails(page);
+
   expect(day).toEqual(expect.arrayContaining(shared));
   expect(day).not.toContain("twinkle");
 
@@ -31,22 +34,23 @@ test("the harbour keeps its breeze in both themes and only blinks at night", asy
 
 test("the harbour reacts to a placement and celebrates a fresh finish only", async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  const { lineup } = await (await request.get("/api/puzzle")).json();
+  const { lineup: cast } = await (await request.get("/api/puzzle")).json();
+
   await page.clock.install();
   await page.goto("/");
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
-  const years: number[] = [];
-  for (const { yearOfBirth } of lineup) {
-    const gap = years.filter((previous) => previous < yearOfBirth).length;
+
+  for (const { index, gap } of expectedPlacements(cast)) {
     await page.locator("[data-gap]").nth(gap).press("Enter");
-    years.push(yearOfBirth);
-    if (years.length === 1) {
+
+    if (index === 0) {
       await expect.poll(() => animatedDetails(page)).toContain("ripple");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await expect.poll(() => animatedDetails(page)).toEqual([]);
       await page.emulateMedia({ reducedMotion: "no-preference" });
     }
   }
+
   await expect.poll(() => animatedDetails(page)).toContain("salute");
   await page.clock.fastForward(1250);
   await expect(page.getByRole("main")).toHaveAttribute("data-celebrating", "false");

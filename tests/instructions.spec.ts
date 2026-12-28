@@ -1,16 +1,22 @@
 import { expect, test } from "@playwright/test";
-import { StorageKey } from "../src/game/completion";
+import { StorageKey } from "../src/storageKey";
 import { activate } from "./input";
+import { seedCompletion } from "./savedGame";
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test("the first visit shows the placement example once and help can reopen it", async ({ page, isMobile }) => {
+test("the first visit shows the placement example once and help can reopen it", async ({
+  page,
+  isMobile,
+}) => {
   await page.goto("/");
   const guide = page.getByRole("dialog", { name: "How to play" });
   const example = guide.getByRole("img", { name: /1809.*between 1769 and 1879/ });
+
   await expect(example).toBeVisible();
   await expect(page.locator('[role="timer"]')).toHaveCount(0);
   const dismiss = guide.getByRole("button", { name: "Got it" });
+
   await expect(dismiss).toBeInViewport({ ratio: 1 });
   await activate(dismiss, isMobile);
   await expect(guide).toBeHidden();
@@ -27,11 +33,13 @@ test("the first visit shows the placement example once and help can reopen it", 
   await expect(guide).toBeHidden();
 });
 
-test("a player with a saved result predating the guide goes straight to the results", async ({ page, request }) => {
+test("a player with a saved result predating the guide goes straight to the results", async ({
+  page,
+  request,
+}) => {
   const { date } = await (await request.get("/api/puzzle")).json();
-  await page.addInitScript(({ key, date }) => {
-    localStorage.setItem(key, JSON.stringify({ date, guesses: 7, timeouts: 0 }));
-  }, { key: StorageKey.Completion, date });
+
+  await seedCompletion(page, { date, guesses: 7, timeouts: 0 });
   await page.goto("/");
   await expect(page.getByText("100 / 100 points")).toBeVisible();
   await expect(page.locator("dialog")).toBeHidden();

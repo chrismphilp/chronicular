@@ -8,6 +8,9 @@ import { PlacedFigure } from "./PlacedFigure";
 import { placementFor } from "./placement";
 import styles from "./Timeline.module.css";
 
+const crowdedAt = 4;
+const halfGap = 0.5;
+
 type Props = {
   game: GameState;
   drag: DragControls;
@@ -23,8 +26,11 @@ export function Timeline({ game, drag, onPlace, onInspect }: Props) {
   const finished = screen === Screen.Complete;
 
   function figurePosition(index: number) {
-    if (finished) return position(index, timeline.length);
-    return position(index + 0.5, gaps);
+    if (finished) {
+      return position(index, timeline.length);
+    }
+
+    return position(index + halfGap, gaps);
   }
 
   return (
@@ -33,7 +39,7 @@ export function Timeline({ game, drag, onPlace, onInspect }: Props) {
       className={styles.rail}
       role="group"
       aria-label="Timeline, earliest to latest birth"
-      data-crowded={timeline.length >= 4}
+      data-crowded={timeline.length >= crowdedAt}
       data-dragging={dragging}
       data-complete={finished}
     >
@@ -51,17 +57,18 @@ export function Timeline({ game, drag, onPlace, onInspect }: Props) {
           onInspect={onInspect}
         />
       ))}
-      {!finished && Array.from({ length: gaps }, (_, index) => (
-        <Gap
-          key={index}
-          timeline={timeline}
-          index={index}
-          position={position(index, gaps)}
-          selected={highlight === index}
-          missed={missedGaps.includes(index)}
-          onPlace={onPlace}
-        />
-      ))}
+      {!finished &&
+        Array.from({ length: gaps }, (_, index) => (
+          <Gap
+            key={index}
+            timeline={timeline}
+            index={index}
+            position={position(index, gaps)}
+            selected={highlight === index}
+            missed={missedGaps.includes(index)}
+            onPlace={onPlace}
+          />
+        ))}
     </div>
   );
 }

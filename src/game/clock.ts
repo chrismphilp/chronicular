@@ -1,3 +1,4 @@
+import { Milliseconds } from "./time.ts";
 import { Rules } from "./puzzle.ts";
 
 export type TurnClock = {
@@ -8,7 +9,7 @@ export type TurnClock = {
 };
 
 export function freshClock(): TurnClock {
-  return { remainingMs: Rules.SecondsPerFigure * 1000 };
+  return { remainingMs: Rules.SecondsPerFigure * Milliseconds.Second };
 }
 
 // A stopped clock at zero stays in overtime through help and home.
@@ -17,13 +18,22 @@ export function inOvertime(clock: TurnClock) {
 }
 
 export function resume(clock: TurnClock, now: number): TurnClock {
-  if (clock.deadline !== undefined) return clock;
-  if (inOvertime(clock)) return { ...clock, untimed: true };
+  if (clock.deadline !== undefined) {
+    return clock;
+  }
+
+  if (inOvertime(clock)) {
+    return { ...clock, untimed: true };
+  }
+
   return { ...clock, deadline: now + clock.remainingMs };
 }
 
 export function timeLeft(clock: TurnClock, now: number) {
-  if (clock.deadline === undefined) return clock.remainingMs;
+  if (clock.deadline === undefined) {
+    return clock.remainingMs;
+  }
+
   return Math.max(0, clock.deadline - now);
 }
 

@@ -1,5 +1,5 @@
 import { useCallback, useId, useRef, useState } from "react";
-import { Collection } from "./Collection";
+import { Collection } from "@/collection/Collection";
 import { SoundButton } from "./SoundButton";
 import { Statistics } from "./Statistics";
 import header from "./Header.module.css";
@@ -39,10 +39,17 @@ export function HeaderMenu({ date, collectionSize, sound, toggleSound }: Props) 
         </svg>
       </button>
       <div
-        id={id} popover="auto" className={styles.menu} role="group" aria-label="Game menu" data-nosnippet=""
+        id={id}
+        popover="auto"
+        className={styles.menu}
+        role="group"
+        aria-label="Game menu"
+        data-nosnippet=""
         onBeforeToggle={(event) => {
           // Escape or a tap outside can cancel a slow open. showModal closes this popover once ready.
-          if (event.newState === "closed" && preparing) setPanel(undefined);
+          if (event.newState === "closed" && preparing) {
+            setPanel(undefined);
+          }
         }}
       >
         <button
@@ -73,13 +80,20 @@ export function HeaderMenu({ date, collectionSize, sound, toggleSound }: Props) 
         </button>
         <SoundButton sound={sound} toggleSound={toggleSound}>
           Sound effects
-          <span aria-hidden="true">{sound && "On"}{!sound && "Off"}</span>
+          <span aria-hidden="true">
+            {sound && "On"}
+            {!sound && "Off"}
+          </span>
         </SoundButton>
       </div>
       {(preparing || panel === Panel.Collection) && (
         <Collection
-          key={date} date={date} size={collectionSize} preparing={preparing}
-          onReady={showCollection} onClose={closePanel}
+          key={date}
+          date={date}
+          size={collectionSize}
+          preparing={preparing}
+          onReady={showCollection}
+          onClose={closePanel}
         />
       )}
       {panel === Panel.Statistics && <Statistics date={date} onClose={closePanel} />}

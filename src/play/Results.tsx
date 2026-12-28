@@ -28,7 +28,9 @@ export function Results({ game, scores, children }: Props) {
   const comparison = closeBirths(game.timeline);
   const gapCounts = scores.status === ScoreStatus.Ready && scores.gapCounts;
   const stats = useMemo(() => {
-    if (gapCounts) return firstGuessStats(game.puzzle, game.turns, gapCounts);
+    if (gapCounts) {
+      return firstGuessStats(game.puzzle, game.turns, gapCounts);
+    }
   }, [game.puzzle, game.turns, gapCounts]);
   const hardest = stats?.find((row) => row.toughest && row.solved) ?? stats?.find((row) => row.toughest);
 
@@ -36,12 +38,18 @@ export function Results({ game, scores, children }: Props) {
     <section className={styles.results} aria-label="Daily results" data-comparison={Boolean(comparison)}>
       <div className={styles.panel}>
         {hardest && (
-          <button className={styles.toughest} aria-haspopup="dialog" onClick={() => setSelected(hardest.person)}>
+          <button
+            className={styles.toughest}
+            aria-haspopup="dialog"
+            onClick={() => setSelected(hardest.person)}
+          >
             {hardest.toughest} · <span>{hardest.person.name}</span>
           </button>
         )}
         <div className={styles.summary} role="status">
-          <h2>{points} / {Rules.MaxScore} points</h2>
+          <h2>
+            {points} / {Rules.MaxScore} points
+          </h2>
           <p>{recap(game)}</p>
           <div className={styles.rank}>
             {scores.status === ScoreStatus.Ready && standing(scores.counts, points)}

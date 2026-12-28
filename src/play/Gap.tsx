@@ -17,7 +17,6 @@ export function Gap({ timeline, index, position, selected, missed, onPlace }: Pr
       data-gap={index}
       data-start={timeline.length === 0}
       data-active={selected}
-      data-missed={missed}
       disabled={missed}
       className={styles.gap}
       aria-label={gapLabel(timeline, index)}

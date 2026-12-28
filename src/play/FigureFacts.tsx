@@ -1,6 +1,6 @@
 import { ProfileFrames } from "@/art/ProfileFrames";
 import { Sprite } from "@/art/Sprite";
-import type { Portrait } from "@/game/collection";
+import type { Portrait } from "@/collection/portraits";
 import { lifespanLabel } from "@/game/dates";
 import type { Figure } from "@/game/figures";
 import type { FigureStats } from "@/scores/firstGuesses";
@@ -13,10 +13,19 @@ import styles from "./FigureFacts.module.css";
 type Props = { person: Figure | Portrait; stats?: FigureStats; onClose: () => void };
 
 export function FigureFacts({ person, stats, onClose }: Props) {
-  const { dialog, profile, placement, failed, retry, dismiss, onPlacementReady } = useProfileDialog(person, onClose);
+  const { dialog, profile, placement, failed, retry, onPlacementReady } = useProfileDialog(
+    person,
+    onClose
+  );
 
   return (
-    <Dialog ref={dialog} labelledBy="figure-name" closeLabel="Close facts" onDismiss={dismiss} className={styles.dialog}>
+    <Dialog
+      ref={dialog}
+      labelledBy="figure-name"
+      closeLabel="Close facts"
+      onClose={onClose}
+      className={styles.dialog}
+    >
       <div className={styles.card}>
         <div className={styles.profile} data-animated={Boolean(placement)}>
           {profile && (
@@ -30,7 +39,11 @@ export function FigureFacts({ person, stats, onClose }: Props) {
             {profile && <p>{lifespanLabel(profile)}</p>}
           </div>
         </div>
-        {failed && <p role="status">Profile unavailable. <button onClick={retry}>Retry</button></p>}
+        {failed && (
+          <p role="status">
+            Profile unavailable. <button onClick={retry}>Retry</button>
+          </p>
+        )}
         {profile && <Facts facts={profile.facts} />}
         {stats && <FirstGuesses stats={stats} />}
       </div>

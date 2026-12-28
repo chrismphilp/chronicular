@@ -17,12 +17,20 @@ export function ProfileFrames({ src, onReady }: Props) {
     onReady();
   }
 
-  if (style === null) return null;
+  if (style === null) {
+    return null;
+  }
+
   return (
     <span aria-hidden="true" className={styles.frame} style={style} data-placement={style && playback}>
       <span onAnimationEnd={() => setPlayback(Placement.Hold)}>
         <Image
-          src={src} alt="" unoptimized fill loading="eager" draggable={false}
+          src={src}
+          alt=""
+          unoptimized
+          fill
+          loading="eager"
+          draggable={false}
           onLoad={(event) => loaded(event.currentTarget)}
           onError={(event) => loaded(event.currentTarget)}
         />

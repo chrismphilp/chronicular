@@ -8,23 +8,25 @@ export type DropArea = {
   bottom: number;
   left: number;
   right: number;
-  centers: number[];
+  centres: number[];
 };
+
+const maxGapSpacingPercent = 38;
+const timelineCentrePercent = 50;
 
 // On a short timeline keep the two ends within easy reach of the throne.
 // Whole indices are gaps. The figures sit halfway between consecutive gaps.
 export function position(index: number, gaps: number): number {
-  const spacing = Math.min(38, 100 / gaps);
-  return 50 + (index - (gaps - 1) / 2) * spacing;
+  const spacing = Math.min(maxGapSpacingPercent, 100 / gaps);
+
+  return timelineCentrePercent + (index - (gaps - 1) / 2) * spacing;
 }
 
 export function measureTargets(bounds: DOMRect, gaps: number): DropArea {
   const { top, left, right, bottom, width } = bounds;
-  const centers = Array.from({ length: gaps }, (_, i) => (
-    left + width * position(i, gaps) / 100
-  ));
+  const centres = Array.from({ length: gaps }, (_, i) => left + (width * position(i, gaps)) / 100);
 
-  return { top, left, right, bottom, centers };
+  return { top, left, right, bottom, centres };
 }
 
 export function targetAt({ x, y }: Point, area: DropArea): number | null {
@@ -32,10 +34,15 @@ export function targetAt({ x, y }: Point, area: DropArea): number | null {
     return null;
   }
 
-  const { centers } = area;
-  for (let index = 1; index < centers.length; index++) {
-    const boundary = (centers[index - 1] + centers[index]) / 2;
-    if (x < boundary) return index - 1;
+  const { centres } = area;
+
+  for (let index = 1; index < centres.length; index++) {
+    const boundary = (centres[index - 1] + centres[index]) / 2;
+
+    if (x < boundary) {
+      return index - 1;
+    }
   }
-  return centers.length - 1;
+
+  return centres.length - 1;
 }

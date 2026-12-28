@@ -1,10 +1,14 @@
+import { Milliseconds } from "./time";
 import { nextMidnight } from "./london";
 import type { Puzzle } from "./puzzle";
 
 async function fetchPuzzle(signal: AbortSignal): Promise<Puzzle | undefined> {
   try {
     const response = await fetch("/api/puzzle", { signal, cache: "no-store" });
-    if (response.ok) return await response.json();
+
+    if (response.ok) {
+      return await response.json();
+    }
   } catch {
     // A suspended or offline tab will retry when it reconnects.
   }
@@ -23,22 +27,33 @@ export function scheduleRollover(date: string, { onMidnight, onNewDay }: Rollove
   let timer: number;
 
   async function checkDate() {
-    if (pending || signal.aborted) return;
+    if (pending || signal.aborted) {
+      return;
+    }
+
     window.clearTimeout(timer);
     const remaining = midnight - Date.now();
+
     if (remaining > 0) {
       timer = window.setTimeout(checkDate, remaining);
+
       return;
     }
 
     pending = true;
     onMidnight();
     const puzzle = await fetchPuzzle(signal);
-    if (signal.aborted) return;
-    if (puzzle && puzzle.date > date) return onNewDay(puzzle);
+
+    if (signal.aborted) {
+      return;
+    }
+
+    if (puzzle && puzzle.date > date) {
+      return onNewDay(puzzle);
+    }
 
     pending = false;
-    timer = window.setTimeout(checkDate, 60_000);
+    timer = window.setTimeout(checkDate, Milliseconds.Minute);
   }
 
   checkDate();

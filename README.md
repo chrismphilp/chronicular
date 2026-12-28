@@ -38,7 +38,7 @@ Use A–Z to filter by the first letter of a display name, or search any part of
 
 Opening the collection fetches a small name index for each year with missing labels from `GET /api/collection/index?year=YYYY`. The dialog measures its grid and decodes the visible portraits before opening. Once open, the grid renders only the visible rows and a 64-pixel buffer. Only tapping a portrait loads its full profile and gesture. Today's puzzle already holds its seven profiles.
 
-The browser saves just the seven IDs and first-try stars for each completed date in `chronicular:collection:v1`. Older saves shrink automatically, preserving unlocks and stars. When only scores remain, the collection requests `GET /api/collection?date=YYYY-MM-DD` for up to four missing London days at a time. Add `&id=...` to request one profile. Both endpoints limit scheduled lineups to past London dates. Scores and stars stay on the device. Old results without turn details can confirm stars only for perfect games. With storage blocked, new portraits last until the tab reloads.
+The browser saves just the seven IDs and first-try stars for each completed date in `chronicular:collection:v1`. Older saves shrink automatically, preserving unlocks and stars. When only scores remain, the collection requests `GET /api/collection?date=YYYY-MM-DD` for up to four missing London days at a time. Add `&id=...` to request one profile. Both endpoints limit scheduled line-ups to past London dates. Scores and stars stay on the device. Old results without turn details can confirm stars only for perfect games. With storage blocked, new portraits last until the tab reloads.
 
 The collection total includes the reusable draw and every scheduled puzzle. Run `npm run sprites` after changing the roster to refresh both the gallery and the collection name index. Retired artwork stays in the gallery.
 
@@ -68,7 +68,8 @@ The Worker uses the London date to select today's counts. GET returns the 21 sco
 
 | Field on each person | Meaning |
 | --- | --- |
-| `id`, `name` | Unique ID and display name |
+| `id` | Permanent [catalogue ID](#growing-the-catalogue), such as `joan-of-arc` |
+| `name` | Display name shown to players |
 | `yearOfBirth` | Integer birth year, negative for BCE. Add `"approximate": true` for an estimate |
 | `yearOfDeath` | Optional integer year of death, negative for BCE. Omit for living people or unknown dates |
 | `deathQualifier` | Use `"approximate"` for an estimated date or `"presumed"` for a presumed death. Omit for confirmed dates |
@@ -81,7 +82,7 @@ The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [
 
 To prepare a particular day, run `npm run puzzle:new -- 2026-12-31`. This saves the automatic draw to `src/data/puzzles/2026-12-31.json` and refuses to overwrite an existing file. Edit the records or reorder the array, run `npm run sprites` to refresh the indexes, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
 
-The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to the reusable catalogue.
+The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to [the reusable catalogue](src/data/figures.json).
 
 ## Run locally
 
@@ -106,6 +107,20 @@ npm run scores:deploy
 
 These commands leave the main Next.js deployment unchanged. To check the live counts without submitting a score, open [the read-only view of today’s scores](https://chronicular-scores.chrismphilp.workers.dev/scores). The hosted Worker accepts browser requests from `https://chronicular.com` and `https://www.chronicular.com`. To use a different public endpoint, set `SCORES_URL` on the Next.js server and configure the Worker’s allowed origins. This URL is visible to the browser.
 
+## Linting
+
+| Command | When to use it |
+| --- | --- |
+| `npm run lint:fast` | Run Oxlint while editing. Append a path to check a single file or folder, for example `npm run lint:fast -- src/game`. |
+| `npm run lint` | Run the full check before committing. It includes the remaining Next.js, accessibility and formatting rules from ESLint. |
+| `npm run lint:fix` | Apply automatic fixes. Review the diff and run the full check again. |
+
+[Oxlint](.oxlintrc.json) checks braces, the 500-line limit, one component per file, type imports and circular dependencies. It rejects ternaries and flags unexplained numbers in the app and scores Worker. Test fixtures can use literal values.
+
+[ESLint](eslint.config.mjs) reads the Oxlint configuration to skip duplicate checks. It enforces two-space indentation, multiline braces and spacing between logical blocks. Its local cache uses file contents, so unchanged files can be skipped on subsequent runs.
+
+[GitHub Actions](.github/workflows/lint.yml) runs the full lint check and unit tests, including the catalogue checks, on pull requests and pushes to `master`.
+
 ## Verify
 
 ```sh
@@ -122,21 +137,27 @@ The browser suite builds the production app and launches it on port 3185 with an
 
 | Location | Responsibility |
 | --- | --- |
-| `src/game/figures.ts` | Server catalogue of people, birth years and [clues](docs/clues.md) |
+| `src/data/figures.json` | Automatic draw catalogue of people, dates and [clues](docs/clues.md) |
+| `src/game/figures.ts` | Validates catalogue profiles and resolves sprite paths on the server |
 | `src/data/puzzles/` | Hand-picked days, one JSON file per date |
 | `src/data/collection.json`, `src/app/api/collection/` | Generated name index and lookups for past portraits |
-| `src/game/collection.ts`, `src/ui/CollectionGrid.tsx` | Compact unlocks, first-try stars and virtual scrolling |
+| `src/collection/library.ts`, `storage.ts` | Collecting portraits, first-try stars and compact local saves |
+| `src/collection/api.ts`, `restore.ts` | Profile requests, name indexes and restoring past puzzles |
+| `src/collection/Collection.tsx`, `gridLayout.ts`, `useCollectionGrid.ts` | Collection dialog, virtual scrolling and keyboard navigation |
 | `src/game/schedule.ts`, `src/game/parsePuzzle.ts` | Resolve and validate the current puzzle |
 | `src/game/rounds.ts`, `src/game/draw.ts` | Alternating pools and automatic draws |
 | `src/game/london.ts`, `src/game/useMidnightCountdown.ts` | London dates, midnight and time until the next draw |
-| `src/game/completion.ts` | Local storage, submission IDs and cross-tab updates |
+| `src/storageKey.ts` | Shared keys for browser storage |
+| `src/game/completion.ts` | Local results, submission IDs and cross-tab updates |
 | `src/game/history.ts` | Personal daily scores, averages and streaks |
-| `src/game/score.ts` | Shared scoring and result validation |
+| `src/game/score.ts`, `src/game/validateScore.ts` | Shared scoring and validation of saved and submitted results |
 | `src/scores/` | Score submission, request state, distribution and ranking |
 | `worker/` | Cloudflare HTTP endpoints, receipt cleanup and D1 migrations |
 | `src/game/dates.ts` | Calendar dates, birth years and dates in the figure dialog |
 | `src/game/puzzle.ts` | Puzzle type and scoring parameters |
-| `src/game/state.ts` | Game reducer, missed positions and placement feedback |
+| `src/game/state.ts` | Game state, action types and placement feedback |
+| `src/game/reducer.ts`, `src/game/turn.ts` | Screen transitions, saved results, deadlines and guesses |
+| `src/game/timeline.ts` | Birth order and correct positions for play and results |
 | `src/game/useGame.ts` | Round lifecycle |
 | `src/game/clock.ts`, `src/game/useCountdown.ts` | Turn deadlines, pause and resume, countdown display |
 | `src/game/rollover.ts`, `src/app/api/puzzle/route.ts` | Replacing the puzzle at midnight and after a tab wakes |
@@ -148,11 +169,17 @@ The browser suite builds the production app and launches it on port 3185 with an
 
 Open the [sprite library](docs/sprites/index.html) locally to search the full cast, compare standing and seated poses and replay available animations. The [artwork guide](docs/artwork.md#sprite-library) covers reuse and export.
 
-Automatic draws alternate between the 11 people born in the 1800s and the 12 from other eras. This keeps the harder rounds in rotation and changes all seven people on consecutive dates. People can return on later days. The featured 24 December 2026 lineup spans just 69 birth years.
+Give each person one permanent ID in lower case with hyphens between words. Use a full name such as `leonardo-da-vinci`. Add a title, place or other distinguishing detail for namesakes, as in `elizabeth-i-of-england` and `elizabeth-ii-of-the-united-kingdom`. Leave birth years out of IDs to avoid giving away answers.
+
+Reuse the same ID across puzzles, even when you change the clues. Players’ collections and stars depend on it. The [original short IDs](src/data/legacy-ids.json) let the game read older saves and keep the existing sprite URLs. New figures use their permanent ID for filenames and need no entry in that file.
+
+Automatic draws alternate between the 11 people born in the 1800s and the 12 from other eras. This keeps the harder rounds in rotation and changes all seven people on consecutive dates. People can return on later days. The featured 24 December 2026 line-up spans just 69 birth years.
 
 The server builds the pools once and reads seven entries per draw. It sends those records with the page and renders the fixed title illustration. The browser loads at most 21 distinct sprite files per fresh page load, covering seven title poses and both poses for each person in the round. During play, it preloads the current figure’s animation when they reach the throne. An open tab requests another draw only after the London date changes.
 
-To add a figure to the automatic draw, add a `Person` enum member and corresponding catalogue entry. Write three short clues in the order of work, impact and a surprising detail related to their work. Use a negative year for BCE, set `approximate` for estimates and avoid duplicate birth years. Add `{id}-seated.png`, `{id}-standing.png` and `{id}-placement.webp` to `public/art/figures/`. Publish roster changes at London midnight so that the same lineup is available when a player reopens a completed puzzle.
+To add a figure to the automatic draw, append an entry to `src/data/figures.json` using the permanent ID as the key. Keep the order of existing entries because the draw uses their positions. Write three short clues in the order of work, impact and a surprising detail related to their work. Use a negative year for BCE, set `approximate` for estimates and avoid duplicate birth years.
+
+Add `{id}-seated.png`, `{id}-standing.png` and `{id}-placement.webp` to `public/art/figures/`. Run `npm run sprites` to refresh the gallery and collection index, then `npm test` to catch duplicate keys, conflicting identities and missing artwork. Publish roster changes at London midnight so that the same line-up is available when a player reopens a completed puzzle.
 
 The [artwork notes](docs/artwork.md) describe the landscape layers and include the prompts for the character sheets. Historical references for approximate dates include [Cleopatra](https://www.worldhistory.org/Cleopatra_VII/), [Genghis Khan](https://artsandculture.google.com/story/mQUxDh8p8iesaw) and [Joan of Arc](https://forteressechinon.fr/en/discover-fortress/its-great-characters/joan-of-arc).
 
