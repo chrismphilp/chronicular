@@ -4,8 +4,8 @@
     {
       "id": "mercury",
       "name": "Freddie Mercury",
-      "year": 1946,
-      "deathYear": 1991,
+      "yearOfBirth": 1946,
+      "yearOfDeath": 1991,
       "facts": [
         "Sang lead for the rock band Queen.",
         "His duet “Barcelona” became an Olympic anthem.",
@@ -20,8 +20,8 @@
     {
       "id": "elizabeth-ii",
       "name": "Elizabeth II",
-      "year": 1926,
-      "deathYear": 2022,
+      "yearOfBirth": 1926,
+      "yearOfDeath": 2022,
       "facts": [
         "Reigned longer than any other British monarch.",
         "Around 27 million people in Britain watched her coronation on TV.",
@@ -36,7 +36,7 @@
     {
       "id": "williams",
       "name": "Serena Williams",
-      "year": 1981,
+      "yearOfBirth": 1981,
       "facts": [
         "Won 23 Grand Slam singles titles in tennis.",
         "She beat her sister Venus in four straight Grand Slam finals.",
@@ -51,8 +51,8 @@
     {
       "id": "jobs",
       "name": "Steve Jobs",
-      "year": 1955,
-      "deathYear": 2011,
+      "yearOfBirth": 1955,
+      "yearOfDeath": 2011,
       "facts": [
         "Co-founded Apple and unveiled the iPhone.",
         "He kept Pixar afloat until Toy Story became a hit.",
@@ -67,8 +67,8 @@
     {
       "id": "mandela",
       "name": "Nelson Mandela",
-      "year": 1918,
-      "deathYear": 2013,
+      "yearOfBirth": 1918,
+      "yearOfDeath": 2013,
       "facts": [
         "Became South Africa’s first Black president.",
         "He helped negotiate an end to apartheid.",
@@ -83,8 +83,8 @@
     {
       "id": "armstrong",
       "name": "Neil Armstrong",
-      "year": 1930,
-      "deathYear": 2012,
+      "yearOfBirth": 1930,
+      "yearOfDeath": 2012,
       "facts": [
         "Took the first steps on the Moon.",
         "Mirrors he left behind show the Moon drifts 3.8 cm away each year.",
@@ -99,8 +99,8 @@
     {
       "id": "pele",
       "name": "Pelé",
-      "year": 1940,
-      "deathYear": 2022,
+      "yearOfBirth": 1940,
+      "yearOfDeath": 2022,
       "facts": [
         "Won three football World Cups with Brazil.",
         "At 17, he scored twice to help Brazil win its first World Cup.",

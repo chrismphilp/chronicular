@@ -11,7 +11,7 @@ test("the local Worker counts a receipt once, calculates points and rejects inva
   const { date, counts } = current;
   // Other browser tests run concurrently, so track a deliberately wrong last guess.
   const { lineup } = await dailyPuzzle(date);
-  const wrongGap = (lineup.filter(({ year }) => year < lineup[6].year).length + 1) % 7;
+  const wrongGap = (lineup.filter(({ yearOfBirth }) => yearOfBirth < lineup[6].yearOfBirth).length + 1) % 7;
   const old = { date, guesses: 12, timeouts: 0, submissionId: crypto.randomUUID() };
   const before = await (await request.post(service, { data: old, headers })).json();
   expect(validGapCounts(before.gapCounts)).toBe(true);

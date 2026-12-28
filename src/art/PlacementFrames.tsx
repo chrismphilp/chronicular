@@ -1,15 +1,11 @@
 "use client";
 
-import { useLayoutEffect, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useState } from "react";
+import { frameStyle, type FrameStyle } from "./frameStyle";
 import { Placement } from "./sprites";
 import styles from "./PlacementFrames.module.css";
 
 type Props = { src: string; placement: Placement };
-type FrameStyle = CSSProperties & { "--frames": number };
-
-enum Grid {
-  Headroom = 2,
-}
 
 export function PlacementFrames({ src, placement }: Props) {
   // A quick next guess can clear the glow before the gesture finishes.
@@ -21,15 +17,7 @@ export function PlacementFrames({ src, placement }: Props) {
 
     const strip = new Image();
     function showFrames() {
-      const size = strip.naturalHeight;
-      const frames = strip.naturalWidth / size;
-      // Odd-width sprites get one extra row so the square is centred on a whole pixel.
-      const standingHeight = size - Grid.Headroom - (size % 2);
-      if (!Number.isInteger(frames) || frames < 2 || standingHeight <= 0) return;
-      setStyle({
-        "--frames": frames,
-        height: `${size * 100 / standingHeight}%`,
-      });
+      setStyle(frameStyle(strip));
     }
     // The results screen remounts the timeline. Show cached poses before
     // paint, keeping the standing sprite as the fallback for missing art.

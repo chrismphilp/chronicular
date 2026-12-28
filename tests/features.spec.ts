@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { activate } from "./input";
+import { activate, openPanel } from "./input";
 import { figures } from "../src/game/figures";
 import { Rules } from "../src/game/puzzle";
 import { dailyPuzzle } from "../src/game/schedule";
@@ -19,7 +19,7 @@ test("homepage figures run left to right by birth year", async ({ page }) => {
   );
   const chronological = figures
     .filter(({ sprites }) => paths.includes(sprites.standing))
-    .sort((a, b) => a.year - b.year)
+    .sort((a, b) => a.yearOfBirth - b.yearOfBirth)
     .map(({ sprites }) => sprites.standing);
 
   expect(paths).toEqual(chronological);
@@ -101,11 +101,14 @@ test("sound is opt-in, remembered, and only plays for new feedback", async ({ pa
     };
   });
   await page.goto("/");
+  const menu = page.getByRole("button", { name: "Menu" });
   const toggle = page.getByRole("button", { name: "Sound effects" });
+  await activate(menu, isMobile);
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   expect(requests).toEqual([]);
   await activate(toggle, isMobile);
   await page.reload();
+  await activate(menu, isMobile);
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   const date = await page.locator("time").getAttribute("datetime");
   if (!date) throw new Error("Missing daily date");
@@ -113,7 +116,7 @@ test("sound is opt-in, remembered, and only plays for new feedback", async ({ pa
   await activate(page.getByRole("button", { name: "Play daily" }), isMobile);
   const gaps = page.locator("[data-gap]");
   await gaps.press("Enter");
-  const gap = Number(lineup[1].year > lineup[0].year);
+  const gap = Number(lineup[1].yearOfBirth > lineup[0].yearOfBirth);
   await gaps.nth(1 - gap).press("Enter");
   await expect.poll(() => played).toEqual(["/sounds/place.wav", "/sounds/miss.wav"]);
   await activate(toggle, isMobile);
@@ -121,7 +124,7 @@ test("sound is opt-in, remembered, and only plays for new feedback", async ({ pa
   await activate(toggle, isMobile);
   for (const [index, person] of lineup.entries()) {
     if (index < 2) continue;
-    const position = lineup.slice(0, index).filter((other) => other.year < person.year).length;
+    const position = lineup.slice(0, index).filter((other) => other.yearOfBirth < person.yearOfBirth).length;
     await gaps.nth(position).press("Enter");
   }
   await expect(page.getByText("95 / 100 points")).toBeVisible();
@@ -187,7 +190,7 @@ test("overtime waits for a manual placement, including the last figure", async (
       expect(sent).toHaveLength(0);
       expect(await page.evaluate(key => localStorage.getItem(key), StorageKey.Completion)).toBeNull();
     }
-    const gap = lineup.slice(0, i).filter((other) => other.year < person.year).length;
+    const gap = lineup.slice(0, i).filter((other) => other.yearOfBirth < person.yearOfBirth).length;
     await gaps.nth(gap).press("Enter");
   }
   await expect(timer).toHaveCount(0);
@@ -199,9 +202,9 @@ test("overtime waits for a manual placement, including the last figure", async (
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), StorageKey.Completion);
   expect(saved).toMatchObject({ date, guesses: 8, timeouts: 0, overtimes: 2 });
   expect(saved.turns[1]).toEqual({ guesses: 2, firstGap: 1, timedOut: false, overtime: true });
-  const lastGap = lineup.filter((other) => other.year < lineup[6].year).length;
+  const lastGap = lineup.filter((other) => other.yearOfBirth < lineup[6].yearOfBirth).length;
   expect(saved.turns[6]).toEqual({ guesses: 1, firstGap: lastGap, timedOut: false, overtime: true });
-  await page.getByRole("button", { name: "Collection" }).press("Enter");
+  await openPanel(page, "Collection");
   const album = page.getByRole("dialog", { name: "Collection" });
   await expect(album.locator("li button svg")).toHaveCount(5);
   await expect(album.getByRole("button", { name: lineup[6].name })).not.toHaveAccessibleDescription(/Gold star/);

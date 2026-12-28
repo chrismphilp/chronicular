@@ -4,17 +4,17 @@ import { validSubmission } from "../src/game/score";
 import { dailyPuzzle } from "../src/game/schedule";
 import { londonDay, nextMidnight } from "../src/game/london";
 import type { Puzzle } from "../src/game/puzzle";
-import { activate } from "./input";
+import { activate, openPanel } from "./input";
 
 test.use({ timezoneId: "America/Los_Angeles" });
 
 async function finish(page: Page, puzzle: Puzzle) {
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
   const years: number[] = [];
-  for (const { year } of puzzle.lineup) {
-    const gap = years.filter((placed) => placed < year).length;
+  for (const { yearOfBirth } of puzzle.lineup) {
+    const gap = years.filter((placed) => placed < yearOfBirth).length;
     await page.locator("[data-gap]").nth(gap).press("Enter");
-    years.push(year);
+    years.push(yearOfBirth);
   }
   await expect(page.getByText("100 / 100 points")).toBeVisible();
 }
@@ -49,8 +49,8 @@ test("only the completed result is stored and it locks other open tabs", async (
 
 test("Statistics opens on the title screen and stays out of timed play", async ({ page, isMobile }) => {
   await page.goto("/");
-  const button = page.getByRole("button", { name: "Statistics" });
-  await activate(button, isMobile);
+  const menu = page.getByRole("button", { name: "Menu" });
+  await openPanel(page, "Statistics", isMobile);
   const dialog = page.getByRole("dialog", { name: "Statistics" });
   await expect(dialog.locator("dt")).toHaveText(["Average score", "Current streak", "Best streak"]);
   await expect(dialog.locator("dd")).toHaveText(["—", "0", "0"]);
@@ -59,7 +59,7 @@ test("Statistics opens on the title screen and stays out of timed play", async (
   await activate(dialog.getByRole("button", { name: "Close statistics" }), isMobile);
   await expect(dialog).toBeHidden();
   await activate(page.getByRole("button", { name: "Play daily" }), isMobile);
-  await expect(button).toHaveCount(0);
+  await expect(menu).toHaveCount(0);
 });
 
 test("Statistics carries the previous result forward and counts a new day once, even offline", async ({ page, request }) => {
@@ -74,19 +74,19 @@ test("Statistics carries the previous result forward and counts a new day once, 
   }, { key: StorageKey.Completion, yesterday });
   await page.route("**/scores", (route) => route.abort());
   await page.goto("/");
-  const button = page.getByRole("button", { name: "Statistics" });
+  const menu = page.getByRole("button", { name: "Menu" });
   const dialog = page.getByRole("dialog", { name: "Statistics" });
-  await button.press("Enter");
+  await openPanel(page, "Statistics");
   await expect(dialog.locator("dd")).toHaveText(["95", "1", "1"]);
   await page.keyboard.press("Escape");
-  await expect(button).toBeFocused();
+  await expect(menu).toBeFocused();
   await finish(page, today);
   await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
-  await button.press("Enter");
+  await openPanel(page, "Statistics");
   await expect(dialog.locator("dd")).toHaveText(["98", "2", "2"]);
   await page.reload();
   await expect(page.getByText("100 / 100 points")).toBeVisible();
-  await button.press("Enter");
+  await openPanel(page, "Statistics");
   await expect(dialog.locator("dd")).toHaveText(["98", "2", "2"]);
   await expect(dialog.locator("time")).toHaveText([new Date(today.date), previous].map((day) =>
     day.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
@@ -108,7 +108,7 @@ test("the completed game unlocks at London midnight, even in another timezone", 
   await page.clock.fastForward(61_000);
   await expect(page.locator("time")).toHaveAttribute("datetime", tomorrow.date);
   await expect(countdown).toHaveCount(0);
-  await page.getByRole("button", { name: "Statistics" }).press("Enter");
+  await openPanel(page, "Statistics");
   await expect(page.getByRole("dialog").locator("dd")).toHaveText(["100", "1", "1"]);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
@@ -131,12 +131,12 @@ test("unavailable storage still leaves the current tab locked", async ({ page, r
   await page.getByRole("button", { name: "Chronicular home" }).press("Enter");
   await page.getByRole("button", { name: "View results" }).press("Enter");
   await expect(page.getByText("100 / 100 points")).toBeVisible();
-  await page.getByRole("button", { name: "Statistics" }).press("Enter");
+  await openPanel(page, "Statistics");
   const dialog = page.getByRole("dialog", { name: "Statistics" });
   await expect(dialog.locator("dd")).toHaveText(["100", "1", "1"]);
   await expect(dialog).toContainText("Browser storage is unavailable");
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Collection" }).press("Enter");
+  await openPanel(page, "Collection");
   const collection = page.getByRole("dialog", { name: "Collection" });
   await expect(collection.locator("li button")).toHaveCount(7);
   await expect(collection.locator("li button svg")).toHaveCount(7);

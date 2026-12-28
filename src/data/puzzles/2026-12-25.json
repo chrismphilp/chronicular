@@ -4,9 +4,9 @@
     {
       "id": "jesus",
       "name": "Jesus of Nazareth",
-      "year": -4,
+      "yearOfBirth": -4,
       "approximate": true,
-      "deathYear": 30,
+      "yearOfDeath": 30,
       "deathQualifier": "approximate",
       "facts": [
         "Taught in Galilee using parables.",
@@ -22,9 +22,9 @@
     {
       "id": "pliny",
       "name": "Pliny the Elder",
-      "year": 23,
+      "yearOfBirth": 23,
       "approximate": true,
-      "deathYear": 79,
+      "yearOfDeath": 79,
       "facts": [
         "Wrote the 37 books of Natural History.",
         "He preserved Roman knowledge of nature.",
@@ -39,9 +39,9 @@
     {
       "id": "herod",
       "name": "Herod the Great",
-      "year": -73,
+      "yearOfBirth": -73,
       "approximate": true,
-      "deathYear": -4,
+      "yearOfDeath": -4,
       "facts": [
         "Ruled Judaea with Rome’s backing.",
         "He expanded Jerusalem’s Second Temple.",
@@ -56,9 +56,9 @@
     {
       "id": "cleopatra",
       "name": "Cleopatra",
-      "year": -69,
+      "yearOfBirth": -69,
       "approximate": true,
-      "deathYear": -30,
+      "yearOfDeath": -30,
       "facts": [
         "Ruled Egypt and allied with Mark Antony.",
         "Her defeat brought Egypt under Roman rule.",
@@ -73,8 +73,8 @@
     {
       "id": "claudius",
       "name": "Claudius",
-      "year": -10,
-      "deathYear": 54,
+      "yearOfBirth": -10,
+      "yearOfDeath": 54,
       "facts": [
         "Became emperor after his nephew was killed.",
         "He launched Rome’s conquest of Britain.",
@@ -89,8 +89,8 @@
     {
       "id": "aristotle",
       "name": "Aristotle",
-      "year": -384,
-      "deathYear": -322,
+      "yearOfBirth": -384,
+      "yearOfDeath": -322,
       "facts": [
         "Founded the Lyceum in Athens.",
         "His work shaped how we study logic.",
@@ -105,8 +105,8 @@
     {
       "id": "caligula",
       "name": "Caligula",
-      "year": 12,
-      "deathYear": 41,
+      "yearOfBirth": 12,
+      "yearOfDeath": 41,
       "facts": [
         "Ruled Rome for just under four years.",
         "He started work on two Roman aqueducts.",

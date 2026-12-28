@@ -14,7 +14,9 @@ The first visit opens an [illustrated guide](docs/how-to-play.png). Players with
 
 Use the question mark at the top right to reopen the guide and the button beside it to switch between daylight and night. The timer pauses while you read the rules or return to the title screen. The same seven people appear in the same sequence for everyone that day.
 
-The speaker turns on optional sounds for placements, misses and completion. Sound starts off. The browser remembers your theme and sound choices between visits. A correct placement sends a ripple across the water and the castle flag celebrates a finished timeline. Both effects respect reduced motion. Score 100 to turn all seven progress diamonds gold.
+Open **Menu** on the title or results screen for your collection, statistics and sound effects. During play, the speaker replaces the menu so you can mute or unmute with one tap. Sound starts off. The browser remembers your theme and sound choices between visits.
+
+A correct placement sends a ripple across the water and the castle flag celebrates a finished timeline. Both effects respect reduced motion. Score 100 to turn all seven progress diamonds gold.
 
 When you place a figure correctly, their gesture plays once and holds its [final pose](docs/placement-poses.png). Select the figure on the results screen to replay the gesture in their profile. Reduced motion keeps the standing sprite in both views.
 
@@ -30,11 +32,11 @@ This limit applies to one browser profile. Clearing site data or using another b
 
 ## Collection
 
-The portrait button on the title and results screens opens **Collection**. Finish a puzzle to unlock all seven people. The collection lists portraits alphabetically by display name, followed by silhouettes. Tap a portrait to replay its gesture and revisit its lifespan and three facts. A green square in the results earns a gold star. Once earned, a star survives later appearances.
+Choose **Menu → Collection** to browse your portraits. Finish a puzzle to unlock all seven people. The collection lists portraits alphabetically by display name, followed by silhouettes. Tap a portrait to replay its gesture and revisit its lifespan and three facts. A green square in the results earns a gold star. Once earned, a star survives later appearances.
 
 Use A–Z to filter by the first letter of a display name, or search any part of a name with or without accents. **All** clears the filter. Use the arrow keys to move between portraits and Home or End to jump to the first or last match.
 
-The grid renders only the rows within 64 pixels of the visible area, including locked silhouettes. Opening the collection fetches a small name index for each year with missing labels from `GET /api/collection/index?year=YYYY`. Only tapping a portrait loads its full profile and gesture. Today's puzzle already holds its seven profiles.
+Opening the collection fetches a small name index for each year with missing labels from `GET /api/collection/index?year=YYYY`. The dialog measures its grid and decodes the visible portraits before opening. Once open, the grid renders only the visible rows and a 64-pixel buffer. Only tapping a portrait loads its full profile and gesture. Today's puzzle already holds its seven profiles.
 
 The browser saves just the seven IDs and first-try stars for each completed date in `chronicular:collection:v1`. Older saves shrink automatically, preserving unlocks and stars. When only scores remain, the collection requests `GET /api/collection?date=YYYY-MM-DD` for up to four missing London days at a time. Add `&id=...` to request one profile. Both endpoints limit scheduled lineups to past London dates. Scores and stars stay on the device. Old results without turn details can confirm stars only for perfect games. With storage blocked, new portraits last until the tab reloads.
 
@@ -42,7 +44,7 @@ The collection total includes the reusable draw and every scheduled puzzle. Run 
 
 ## Daily scores
 
-The bar chart button on the title and results screens opens **Statistics**. It shows your average score, current streak, best streak and past scores out of 100, newest first. Every completed puzzle counts, including zero scores and timeouts. The average rounds to the nearest point. Your streak continues until you miss a full London day.
+Choose **Menu → Statistics** to see your average score, current streak, best streak and past scores out of 100, newest first. Every completed puzzle counts, including zero scores and timeouts. The average rounds to the nearest point. Your streak continues until you miss a full London day.
 
 The browser keeps one date and score per completed day in `chronicular:history:v1`, starting with the last result it already has. With storage blocked, new scores last until you close or refresh the tab.
 
@@ -67,8 +69,8 @@ The Worker uses the London date to select today's counts. GET returns the 21 sco
 | Field on each person | Meaning |
 | --- | --- |
 | `id`, `name` | Unique ID and display name |
-| `year` | Integer birth year, negative for BCE. Add `"approximate": true` for an estimate |
-| `deathYear` | Optional integer year of death, negative for BCE. Omit for living people or unknown dates |
+| `yearOfBirth` | Integer birth year, negative for BCE. Add `"approximate": true` for an estimate |
+| `yearOfDeath` | Optional integer year of death, negative for BCE. Omit for living people or unknown dates |
 | `deathQualifier` | Use `"approximate"` for an estimated date or `"presumed"` for a presumed death. Omit for confirmed dates |
 | `facts` | Three date-free clues in order of work, impact and a surprising detail related to their work |
 | `sprites.seated` | Path from the site root to the figure on the throne |

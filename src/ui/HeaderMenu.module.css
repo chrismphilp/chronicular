@@ -1,0 +1,58 @@
+/* A native popover sits in the top layer, outside the header's layout. */
+.menu {
+  position: fixed;
+  inset: calc(var(--header-top) + var(--control-size) + 12px) var(--header-side) auto auto;
+  margin: 0;
+  padding: 5px 5px 8px;
+  width: min(9.6em, 90vw);
+  color: var(--ink);
+  background: var(--panel);
+  border: 3px solid;
+  box-shadow: inset 0 -3px var(--button-shadow), 0 4px var(--button-ink);
+  font: 400 clamp(24px, 1.9vw, 30px)/1 var(--pixel);
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: .52em;
+  width: 100%;
+  min-height: max(46px, 1.95em);
+  padding: 0 .48em;
+}
+
+.menu svg { width: .85em; }
+
+.menu button[aria-haspopup]::after {
+  content: "";
+  margin-left: auto;
+  width: 9px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(0 0, 33% 0, 33% 20%, 67% 20%, 67% 40%, 100% 40%, 100% 60%,
+    67% 60%, 67% 80%, 33% 80%, 33% 100%, 0 100%, 0 60%, 33% 60%, 33% 40%, 0 40%);
+}
+
+.menu button[aria-busy="true"] { cursor: progress; }
+
+/* Wait a beat before changing the arrow into three dots. Keep the button geometry fixed. */
+.menu button[aria-busy="true"]::after {
+  transition: clip-path 0s .2s allow-discrete;
+  clip-path: polygon(0 40%, 100% 40%, 100% 60%, 78% 60%, 78% 40%, 61% 40%, 61% 60%,
+    39% 60%, 39% 40%, 22% 40%, 22% 60%, 0 60%);
+}
+
+.menu button[aria-pressed] {
+  border-top: 2px solid color-mix(in srgb, var(--divider) 50%, transparent);
+}
+
+.menu span { margin-left: auto; color: var(--accent); }
+.menu button:focus-visible { outline-offset: -3px; }
+
+@media (hover: hover) {
+  .menu button:hover { background: var(--shine); }
+}
+
+@media (max-width: 650px), (max-height: 660px) {
+  .menu { border-width: 2px; }
+}

@@ -59,6 +59,7 @@ export function Results({ game, scores, children }: Props) {
       {children(setSelected)}
       {selected && (
         <FigureFacts
+          key={selected.id}
           person={selected}
           stats={stats?.find((row) => row.person.id === selected.id)}
           onClose={() => setSelected(undefined)}

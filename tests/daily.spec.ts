@@ -99,10 +99,10 @@ for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Honolulu"]) {
 
       const turn = page.getByRole("region", { name: "Current figure" });
       const years: number[] = [];
-      for (const { name, year, facts } of puzzle.lineup) {
+      for (const { name, yearOfBirth, facts } of puzzle.lineup) {
         await expect(turn.getByRole("heading")).toHaveText(name);
         await expect(turn.getByRole("listitem")).toHaveText(facts);
-        const gap = years.filter((placed) => placed < year).length;
+        const gap = years.filter((placed) => placed < yearOfBirth).length;
         const gaps = page.locator("[data-gap]");
         if (years.length === 1) await gaps.nth(1 - gap).press("Enter");
         if (years.length === 2) {
@@ -114,7 +114,7 @@ for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Honolulu"]) {
         } else {
           await gaps.nth(gap).press("Enter");
         }
-        years.push(year);
+        years.push(yearOfBirth);
       }
 
       await expect(page.getByText("90 / 100 points")).toBeVisible();

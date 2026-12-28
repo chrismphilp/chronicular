@@ -2,8 +2,8 @@ import { figures, type Figure } from "./figures.ts";
 
 // Alternate disjoint pools so all seven change daily, even across New Year.
 // Build them once on the server, keeping the harder 1800s rounds together.
-function fromNineteenthCentury({ year }: Figure) {
-  return year >= 1800 && year < 1900;
+function fromNineteenthCentury({ yearOfBirth }: Figure) {
+  return yearOfBirth >= 1800 && yearOfBirth < 1900;
 }
 
 const nineteenthCentury = figures.filter(fromNineteenthCentury);

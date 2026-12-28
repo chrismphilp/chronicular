@@ -32,13 +32,13 @@ function place(state: GameState, gap: number) {
 }
 
 test("each person has two sprites, three short clues and a unique birth year", () => {
-  assert.equal(new Set(figures.map((f) => f.year)).size, figures.length);
+  assert.equal(new Set(figures.map((f) => f.yearOfBirth)).size, figures.length);
   assert.deepEqual(new Set(figures.map((f) => f.id)), new Set(Object.values(Person)));
   for (const person of figures) {
     assert.equal(new Set(person.facts).size, 3);
     for (const fact of person.facts) {
       assert.ok(fact.trim());
-      assert.ok(!fact.includes(String(person.year)));
+      assert.ok(!fact.includes(String(person.yearOfBirth)));
     }
     for (const pose of Object.values(Pose)) {
       const path = "public" + person.sprites[pose];
@@ -82,16 +82,19 @@ test("people without a known death year keep only their birth line", async () =>
   const [mercury, , williams] = (await dailyPuzzle("2026-12-29")).lineup;
   assert.equal(lifespanLabel(mercury), "Lived: 1946 - 1991");
   assert.equal(lifespanLabel(williams), "Born 1981");
-  assert.equal(lifespanLabel({ ...mercury, deathYear: undefined }), "Born 1946");
+  assert.equal(lifespanLabel({ ...mercury, yearOfDeath: undefined }), "Born 1946");
 });
 
 test("close placements compare the new neighbour and account for estimates and the BCE boundary", async () => {
   const { lineup } = await dailyPuzzle("2026-12-27");
-  const ordered = lineup.toSorted((a, b) => a.year - b.year);
+  const ordered = lineup.toSorted((a, b) => a.yearOfBirth - b.yearOfBirth);
   assert.equal(closeBirths(ordered, lineup[6]), "Christopher Columbus was born one year before Leonardo da Vinci.");
   assert.equal(closeBirths(ordered, lineup[5]), "Henry VIII was born 3 years before Suleiman I.");
   assert.equal(closeBirths(ordered, lineup[0]), undefined);
-  const pair = [{ ...figures[0], name: "A", year: -2, approximate: true }, { ...figures[1], name: "B", year: 2 }];
+  const pair = [
+    { ...figures[0], name: "A", yearOfBirth: -2, approximate: true },
+    { ...figures[1], name: "B", yearOfBirth: 2 },
+  ];
   assert.equal(closeBirths(pair), "A was born about 3 years before B.");
 });
 
@@ -207,7 +210,7 @@ test("home preserves an active game until London midnight resets every screen", 
   assert.equal(score(complete), 85);
   assert.equal(complete.screen, Screen.Complete);
   assert.equal(complete.clock.deadline, undefined);
-  assert.deepEqual(complete.timeline, daily.lineup.toSorted((a, b) => a.year - b.year));
+  assert.deepEqual(complete.timeline, daily.lineup.toSorted((a, b) => a.yearOfBirth - b.yearOfBirth));
   for (const current of [initialState(daily), home, playing, complete]) {
     assert.deepEqual(reduce(current, nextDay), initialState(puzzle));
   }

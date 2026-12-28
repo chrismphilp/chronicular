@@ -1,4 +1,4 @@
-import type { Locator } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 export async function center(element: Locator) {
   await element.hover({ trial: true });
@@ -14,4 +14,12 @@ export async function center(element: Locator) {
 export function activate(button: Locator, touch: boolean) {
   if (touch) return button.tap();
   return button.click();
+}
+
+export async function openPanel(page: Page, panel: "Collection" | "Statistics", touch?: boolean) {
+  for (const name of ["Menu", panel]) {
+    const button = page.getByRole("button", { name, exact: true });
+    if (touch === undefined) await button.press("Enter");
+    else await activate(button, touch);
+  }
 }

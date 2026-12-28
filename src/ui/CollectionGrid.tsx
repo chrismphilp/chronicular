@@ -3,18 +3,25 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { GoldStar } from "@/art/GoldStar";
 import sprites from "@/art/Sprite.module.css";
 import type { Portrait } from "@/game/collection";
+import { prepareReveal } from "./prepareReveal";
 import styles from "./Collection.module.css";
 
 type Props = {
   portraits: Portrait[];
   count: number;
   onSelect: (portrait: Portrait) => void;
+  preparing: boolean;
+  onReady: () => void;
 };
 
 const initial = { columns: 1, pitch: 1, start: 0, end: 0, extent: 0 };
-const buffer = 64;
 
-function visibleRows(root: HTMLOListElement, count: number, columns: number, pitch: number) {
+enum RowBuffer {
+  Visible = 0,
+  Nearby = 64,
+}
+
+function visibleRows(root: HTMLOListElement, count: number, columns: number, pitch: number, buffer = RowBuffer.Nearby) {
   const extent = Math.ceil(count / columns) * pitch;
   const top = Math.max(0, Math.min(root.scrollTop, extent - root.clientHeight));
   const start = Math.max(0, Math.floor((top - buffer) / pitch)) * columns;
@@ -22,7 +29,7 @@ function visibleRows(root: HTMLOListElement, count: number, columns: number, pit
   return { columns, pitch, start, end, extent };
 }
 
-export function CollectionGrid({ portraits, count, onSelect }: Props) {
+export function CollectionGrid({ portraits, count, onSelect, preparing, onReady }: Props) {
   const list = useRef<HTMLOListElement>(null);
   const [view, setView] = useState(initial);
   const pendingFocus = useRef<number | undefined>(undefined);
@@ -32,10 +39,12 @@ export function CollectionGrid({ portraits, count, onSelect }: Props) {
     if (!root) return;
     let columns = 0;
     let pitch = 0;
+    let buffer = RowBuffer.Nearby;
+    if (preparing) buffer = RowBuffer.Visible;
 
     function update() {
       if (!root || !columns) return;
-      const next = visibleRows(root, count, columns, pitch);
+      const next = visibleRows(root, count, columns, pitch, buffer);
       setView((last) => {
         if (last.start === next.start && last.end === next.end && last.columns === next.columns
           && last.pitch === next.pitch && last.extent === next.extent) return last;
@@ -43,10 +52,8 @@ export function CollectionGrid({ portraits, count, onSelect }: Props) {
       });
     }
 
-    // The dialog opens after its children mount. Measure the actual scroll area,
-    // including any changes from rotation, keyboard, search or status messages.
-    const resize = new ResizeObserver(() => {
-      if (!root.clientHeight) return;
+    function measure() {
+      if (!root?.clientHeight) return;
       const width = root.clientWidth;
       const nextColumns = Math.max(3, Math.min(6, Math.floor(width / 110)));
       let nextPitch = 144;
@@ -59,14 +66,25 @@ export function CollectionGrid({ portraits, count, onSelect }: Props) {
       columns = nextColumns;
       pitch = nextPitch;
       update();
-    });
+    }
+    // Populate the first frame synchronously. Observe rotation, keyboard and layout changes thereafter.
+    measure();
+    const resize = new ResizeObserver(measure);
     resize.observe(root);
     root.addEventListener("scroll", update, { passive: true });
     return () => {
       resize.disconnect();
       root.removeEventListener("scroll", update);
     };
-  }, [count]);
+  }, [count, preparing]);
+
+  useLayoutEffect(() => {
+    const root = list.current;
+    if (!preparing || !root || !view.end) return;
+
+    // Only intersecting rows are mounted until the dialog opens.
+    return prepareReveal({ images: root.querySelectorAll("img"), onReady });
+  }, [preparing, view, portraits, onReady]);
 
   useLayoutEffect(() => {
     if (pendingFocus.current === undefined) return;
@@ -147,7 +165,7 @@ export function CollectionGrid({ portraits, count, onSelect }: Props) {
               aria-describedby={person.starred && "star-label" || undefined}
             >
               <span className={styles.sprite} data-portrait={person.id}>
-                <Image unoptimized fill loading="lazy" draggable={false} alt="" src={person.standing} className={sprites.sprite} />
+                <Image unoptimized fill loading="eager" draggable={false} alt="" src={person.standing} className={sprites.sprite} />
               </span>
               <span>{person.name}</span>
               {person.starred && <GoldStar />}

@@ -4,9 +4,12 @@
 }
 
 .header {
+  --header-top: clamp(16px, 3.5vh, 50px);
+  --header-side: var(--edge);
+  --control-size: clamp(42px, 3.5vw, 58px);
   position: absolute;
   z-index: 2;
-  inset: clamp(16px, 3.5vh, 50px) var(--edge) auto;
+  inset: var(--header-top) var(--header-side) auto;
   justify-content: space-between;
   font: 400 clamp(22px, 2vw, 32px)/1 var(--pixel);
   pointer-events: none;
@@ -16,13 +19,13 @@
 
 .calendar { gap: .44em; text-shadow: var(--text-outline, none); }
 .calendar svg { width: .88em; }
-.controls { gap: clamp(6px, .8vw, 16px); }
+.controls { gap: clamp(8px, .8vw, 16px); }
 
 .control {
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(42px, 3.5vw, 58px);
+  width: var(--control-size);
   aspect-ratio: 1;
   background: var(--panel);
   border: 3px solid;
@@ -36,25 +39,12 @@
 }
 
 .control svg { width: 56%; margin-bottom: 2px; }
-.control:hover { color: var(--button-ink); background: var(--gold); }
-.control:hover svg path { fill: currentColor; }
+.control:has(+ :popover-open) { color: var(--button-ink); background: var(--gold); }
 .control:active { transform: translateY(2px); box-shadow: none; }
 
-.collection span { display: none; }
-.collection:hover svg path:nth-child(2) { fill: var(--panel); }
-.collection:hover svg path:nth-child(3) { fill: var(--ink); }
-
-@media (min-width: 700px) and (min-height: 561px) {
-  [data-screen="landing"] .collection {
-    display: flex;
-    width: auto;
-    height: clamp(42px, 3.5vw, 58px);
-    gap: .36em;
-    padding: 0 .5em;
-    aspect-ratio: auto;
-  }
-  .collection svg { width: clamp(20px, 1.7vw, 28px); }
-  [data-screen="landing"] .collection span { display: inline; margin-bottom: 2px; }
+@media (hover: hover) {
+  .control:hover { color: var(--button-ink); background: var(--gold); }
+  .control:hover svg path { fill: currentColor; }
 }
 
 .home {
@@ -69,29 +59,23 @@
 .home:hover { transform: translateY(-2px); }
 
 @media (max-width: 650px) {
-  .header { font-size: 20px; inset-block-start: 1.7vh; }
-  .control { width: 38px; border-width: 2px; }
-  .controls { gap: 10px; }
+  .header { font-size: 20px; --header-top: 1.7vh; --control-size: 38px; }
+  .control { border-width: 2px; }
 }
 
 @media (max-height: 660px) {
-  .header { inset-block-start: 10px; font-size: 18px; }
-  .control { width: 33px; border-width: 2px; }
-}
-
-@media (max-width: 460px) {
-  .controls { gap: 5px; }
-  .control { width: min(38px, 9.4vw); }
-  .control::before { inset: -7px -2px; }
+  .header { --header-top: 10px; --control-size: 34px; font-size: 18px; }
+  .control { border-width: 2px; }
 }
 
 @media (max-width: 410px) {
-  .calendar { font-size: min(18px, 4.8vw); }
+  .calendar { font-size: 18px; }
+}
+
+@media (max-width: 350px) {
   .calendar svg { display: none; }
 }
 
 @media (max-height: 560px) and (orientation: landscape) and (max-width: 700px) {
-  .header { inset-inline: 2.5vw; }
-  .control { width: min(33px, 5.5vw); }
-  .controls { gap: 6px; }
+  .header { --header-side: 2.5vw; --control-size: min(33px, 5.5vw); }
 }

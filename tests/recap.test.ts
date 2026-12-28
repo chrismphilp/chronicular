@@ -19,7 +19,7 @@ test("the recap counts people independently of mistakes, including guesses befor
 });
 
 test("results highlight only the closest pair within three years", () => {
-  const ordered = puzzle.lineup.toSorted((a, b) => a.year - b.year);
+  const ordered = puzzle.lineup.toSorted((a, b) => a.yearOfBirth - b.yearOfBirth);
   assert.equal(closeBirths(ordered), "Christopher Columbus was born one year before Leonardo da Vinci.");
   assert.equal(closeBirths(ordered.slice(-2)), undefined);
 });

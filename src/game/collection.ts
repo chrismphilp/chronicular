@@ -172,7 +172,8 @@ export function localProfile({ date, id }: Portrait) {
 }
 
 export async function fetchProfile({ date, id }: Portrait, signal: AbortSignal): Promise<Figure> {
-  const params = new URLSearchParams({ date, id });
+  // Profiles are cached for a day. Give the renamed date fields a fresh cache entry.
+  const params = new URLSearchParams({ date, v: "2", id });
   const person = await readJSON(`/api/collection?${params}`, signal);
   checkFigure(person, date);
   if (person.id !== id) throw new Error("Unexpected portrait");

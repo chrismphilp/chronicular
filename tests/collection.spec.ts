@@ -7,10 +7,10 @@ import { portraitLabel } from "../src/game/portraits";
 import { dailyPuzzle } from "../src/game/schedule";
 import { Rules, type Puzzle } from "../src/game/puzzle";
 import { emptyCounts, emptyGapCounts } from "../src/scores/distribution";
-import { activate } from "./input";
+import { activate, openPanel } from "./input";
 
 function answers({ lineup }: Puzzle) {
-  return lineup.map((person, i) => lineup.slice(0, i).filter((other) => other.year < person.year).length);
+  return lineup.map((person, i) => lineup.slice(0, i).filter((other) => other.yearOfBirth < person.yearOfBirth).length);
 }
 
 test("a full collection loads only nearby portraits and fetches gestures on demand", async ({ page, isMobile }) => {
@@ -47,7 +47,7 @@ test("a full collection loads only nearby portraits and fetches gestures on dema
   });
   await page.goto("/", { waitUntil: "networkidle" });
   expect(portraits).toEqual([]);
-  await activate(page.getByRole("button", { name: "Collection" }), isMobile);
+  await openPanel(page, "Collection", isMobile);
   const grid = page.getByRole("list", { name: "Portraits in alphabetical order" });
   const cards = grid.getByRole("button");
   await expect(grid.locator("[aria-posinset='1']")).toHaveAttribute("aria-setsize", String(ids.length));
@@ -79,10 +79,9 @@ test("a full collection loads only nearby portraits and fetches gestures on dema
   expect(gestures).toEqual([]);
   const lastId = await cards.last().locator("[data-portrait]").getAttribute("data-portrait");
   await activate(cards.last(), isMobile);
-  // Chromium reports both measuring the strip and painting it from cache.
-  await expect.poll(() => [...new Set(gestures)]).toEqual([people[lastId!].sprites.placement]);
-  expect(profiles).toEqual([lastId]);
   await expect(page.getByRole("dialog", { name: people[lastId!].name }).locator("p")).toHaveText(lifespanLabel(people[lastId!]));
+  expect(profiles).toEqual([lastId]);
+  expect(gestures).toEqual([people[lastId!].sprites.placement]);
   await page.keyboard.press("Escape");
   await grid.evaluate((list) => { list.scrollTop = 0; });
   await expect(first).toBeInViewport();
@@ -150,7 +149,7 @@ test("a compact save loads names on open and retries just the selected profile",
   });
   await page.goto("/");
   expect(requests).toEqual([]);
-  await page.getByRole("button", { name: "Collection" }).press("Enter");
+  await openPanel(page, "Collection");
   const portrait = page.getByRole("button", { name: person.name });
   await expect(portrait).toHaveAccessibleDescription(/Gold star/);
   expect(requests).toEqual(["2026"]);
@@ -197,7 +196,7 @@ test("five years of portraits keep the grid bounded when jumping and searching",
     return route.fulfill({ json: names.get(year) });
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "Collection" }).press("Enter");
+  await openPanel(page, "Collection");
   const grid = page.getByRole("list", { name: "Portraits in alphabetical order" });
   const cards = grid.getByRole("button");
   await expect(cards.first()).toHaveText("Person 00000");
@@ -227,7 +226,7 @@ test("past puzzles restore in small batches and retry only failed days", async (
     return route.continue();
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "Collection" }).press("Enter");
+  await openPanel(page, "Collection");
   await expect.poll(() => requests.length).toBe(4);
   gate.resolve();
   const dialog = page.getByRole("dialog", { name: "Collection" });
@@ -258,16 +257,16 @@ test("first choices, the toughest figure and alphabetical portraits survive a re
     return route.fulfill({ json: { date, counts, gapCounts }, headers: { "Access-Control-Allow-Origin": "*" } });
   });
   await page.goto("/");
-  const open = page.getByRole("button", { name: "Collection" });
+  const menu = page.getByRole("button", { name: "Menu" });
   const collection = page.getByRole("dialog", { name: "Collection", exact: true });
   const cards = collection.locator("li button");
-  await activate(open, isMobile);
+  await openPanel(page, "Collection", isMobile);
   await expect(collection).toContainText("Finish a puzzle");
   await expect(cards).toHaveCount(0);
   await expect(collection.locator("img")).toHaveCount(0);
   await activate(collection.getByRole("button", { name: "Close collection" }), isMobile);
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
-  await expect(open).toHaveCount(0);
+  await expect(menu).toHaveCount(0);
   const gaps = page.locator("[data-gap]");
   for (const [i, gap] of positions.entries()) {
     if (i === 1) await gaps.nth(first[0]).press("Enter");
@@ -292,7 +291,7 @@ test("first choices, the toughest figure and alphabetical portraits survive a re
   await page.reload();
   await expect(hardest).toBeVisible();
   expect(submitted[1]).toEqual(submitted[0]);
-  await activate(open, isMobile);
+  await openPanel(page, "Collection", isMobile);
   const ordered = lineup.map(({ name }) => name).sort((a, b) => a.localeCompare(b, "en-GB"));
   await expect(cards).toHaveText(ordered);
   await expect(collection.locator("li button svg")).toHaveCount(6);
@@ -308,7 +307,7 @@ test("first choices, the toughest figure and alphabetical portraits survive a re
   await page.keyboard.press("Escape");
   await expect(portrait).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(open).toBeVisible();
+  await expect(menu).toBeFocused();
 });
 
 test("older scores unlock known figures, preserve earned stars and never request future days", async ({ page, request }) => {
@@ -336,7 +335,7 @@ test("older scores unlock known figures, preserve earned stars and never request
   await page.goto("/");
   for (let i = 0; i < 2; i++) {
     if (i) await page.reload();
-    await page.getByRole("button", { name: "Collection" }).press("Enter");
+    await openPanel(page, "Collection");
     const dialog = page.getByRole("dialog", { name: "Collection" });
     const sorted = [...expected.values()].sort((a, b) => a.localeCompare(b, "en-GB"));
     await expect(dialog.locator("li button").first()).toHaveText(sorted[0]);

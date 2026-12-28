@@ -21,17 +21,17 @@ function historicalYear(year: number, approximate = false): string {
   return date;
 }
 
-export function birthYear({ year, approximate }: Figure): string {
-  return historicalYear(year, approximate);
+export function birthYear({ yearOfBirth, approximate }: Figure): string {
+  return historicalYear(yearOfBirth, approximate);
 }
 
 export function lifespanLabel(person: Figure): string {
   const birth = birthYear(person);
-  const { deathYear, deathQualifier } = person;
-  if (deathYear === undefined) return `Born ${birth}`;
+  const { yearOfDeath, deathQualifier } = person;
+  if (yearOfDeath === undefined) return `Born ${birth}`;
 
-  let death = historicalYear(deathYear, deathQualifier === DeathQualifier.Approximate);
-  if (deathYear > 0 && (person.year < 0 || deathYear < 100)) death += " CE";
+  let death = historicalYear(yearOfDeath, deathQualifier === DeathQualifier.Approximate);
+  if (yearOfDeath > 0 && (person.yearOfBirth < 0 || yearOfDeath < 100)) death += " CE";
   if (deathQualifier === DeathQualifier.Presumed) death += " (presumed)";
   return `Lived: ${birth} - ${death}`;
 }
@@ -44,8 +44,8 @@ export function closeBirths(timeline: readonly Figure[], placed?: Figure) {
     const earlier = timeline[i - 1];
     const later = timeline[i];
     if (placed && earlier !== placed && later !== placed) continue;
-    let years = later.year - earlier.year;
-    if (earlier.year < 0 && later.year > 0) years--;
+    let years = later.yearOfBirth - earlier.yearOfBirth;
+    if (earlier.yearOfBirth < 0 && later.yearOfBirth > 0) years--;
     if (years >= closest) continue;
     closest = years;
     let gap = `${years} years`;

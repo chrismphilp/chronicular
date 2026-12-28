@@ -21,6 +21,7 @@
   }
 
   .frame > span {
+    position: relative;
     display: block;
     width: calc(100% * var(--frames));
     height: 100%;

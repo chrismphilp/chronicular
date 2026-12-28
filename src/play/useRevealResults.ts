@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { prepareReveal } from "@/ui/prepareReveal";
 
 function decodeDecoration(src: string, crossOrigin?: string) {
   const image = new Image();
@@ -7,33 +8,20 @@ function decodeDecoration(src: string, crossOrigin?: string) {
   return image.decode();
 }
 
-function prepareResults() {
-  const images = document.querySelectorAll<HTMLImageElement>("main img");
-  // WebKit can resolve fonts.ready before it discovers the newly mounted text.
-  const style = getComputedStyle(document.body);
-  return Promise.allSettled([
-    ...Array.from(images, (image) => image.decode()),
-    // Match the request modes of the CSS mask and background.
-    decodeDecoration("/art/arrow.svg", "anonymous"),
-    decodeDecoration("/art/ripple.svg"),
-    document.fonts.load(`400 1em ${style.getPropertyValue("--pixel")}`),
-    document.fonts.load(`500 1em ${style.getPropertyValue("--mono")}`),
-  ]);
-}
-
 export function useRevealResults(loading: boolean) {
   const [prepared, setPrepared] = useState(false);
 
   useEffect(() => {
     if (!document.documentElement.hasAttribute("data-restoring")) return;
 
-    // A stalled asset must not keep the result hidden indefinitely.
-    const fallback = window.setTimeout(() => setPrepared(true), 1200);
-    prepareResults().then(() => {
-      window.clearTimeout(fallback);
-      setPrepared(true);
+    return prepareReveal({
+      images: document.querySelectorAll("main img"),
+      // Match the request modes of the CSS mask and background.
+      decorations: [decodeDecoration("/art/arrow.svg", "anonymous"), decodeDecoration("/art/ripple.svg")],
+      onReady: () => setPrepared(true),
+      // A stalled asset must not leave a returning player on an empty screen.
+      timeoutMs: 1200,
     });
-    return () => window.clearTimeout(fallback);
   }, []);
 
   useEffect(() => {

@@ -7,9 +7,9 @@ import { Rules } from "../src/game/puzzle.ts";
 
 test("the featured round presents the seven new figures in play order", async () => {
   const { lineup } = await dailyPuzzle("2026-12-24");
-  const ordered = lineup.toSorted((a, b) => a.year - b.year);
+  const ordered = lineup.toSorted((a, b) => a.yearOfBirth - b.yearOfBirth);
   assert.notDeepEqual(lineup, ordered);
-  assert.deepEqual(ordered.map(({ id, year }) => [id, year]), [
+  assert.deepEqual(ordered.map(({ id, yearOfBirth }) => [id, yearOfBirth]), [
     [Person.Nightingale, 1820],
     [Person.Pasteur, 1822],
     [Person.Tesla, 1856],
@@ -41,13 +41,13 @@ test("consecutive dates share no people across a full year, including the featur
 
 test("every other automatic draw keeps the harder nineteenth-century theme", () => {
   for (const date of ["2026-12-26", "2026-12-28", "2027-01-01"]) {
-    assert.ok(drawPuzzle(date).lineup.every(({ year }) => year >= 1800 && year < 1900));
+    assert.ok(drawPuzzle(date).lineup.every(({ yearOfBirth }) => yearOfBirth >= 1800 && yearOfBirth < 1900));
   }
 });
 
 test("the daily draw reads only the selected rows of a large catalogue", () => {
   const reads: number[] = [];
-  const rows = Array.from({ length: 100_000 }, (_, year) => ({ ...figures[0], year }));
+  const rows = Array.from({ length: 100_000 }, (_, yearOfBirth) => ({ ...figures[0], yearOfBirth }));
   const catalogue = new Proxy(rows, {
     get(target, key) {
       if (typeof key === "string" && /^\d+$/.test(key)) reads.push(Number(key));
@@ -57,7 +57,7 @@ test("the daily draw reads only the selected rows of a large catalogue", () => {
 
   const { lineup } = drawPuzzle("2026-12-24", catalogue);
   assert.equal(new Set(reads).size, Rules.Figures);
-  assert.deepEqual(reads, lineup.map((person) => person.year));
+  assert.deepEqual(reads, lineup.map((person) => person.yearOfBirth));
 });
 
 test("drawing the entire catalogue once never repeats or changes the source", () => {

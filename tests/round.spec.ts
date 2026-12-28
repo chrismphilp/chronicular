@@ -57,7 +57,7 @@ test("a retry counts and the final score survives going home and reloading", asy
     await expect(page.getByRole("heading", { name: figure.name })).toBeVisible();
     await expect(page.getByRole("listitem")).toHaveText([...figure.facts]);
     await expect(page.getByText(/^Lived:/)).toHaveCount(0);
-    const gap = sorted.filter((placed) => placed.year < figure.year).length;
+    const gap = sorted.filter((placed) => placed.yearOfBirth < figure.yearOfBirth).length;
     if (sorted.length === 1) {
       await choose(1 - gap);
       await expect(page.getByRole("status")).toHaveText("−5 points");
@@ -120,12 +120,12 @@ test("only the gaps already tried stay grey and disabled until placement", async
   const lineup = await play(page, isMobile);
   const gaps = page.locator("[data-gap]");
   const placed: number[] = [];
-  for (const { year } of lineup.slice(0, 4)) {
-    const gap = placed.filter((other) => other < year).length;
+  for (const { yearOfBirth } of lineup.slice(0, 4)) {
+    const gap = placed.filter((other) => other < yearOfBirth).length;
     await gaps.nth(gap).press("Enter");
-    placed.push(year);
+    placed.push(yearOfBirth);
   }
-  const correct = placed.filter((year) => year < lineup[4].year).length;
+  const correct = placed.filter((year) => year < lineup[4].yearOfBirth).length;
   // Try an interior gap, then one farther out on the same side of the answer.
   let [wrong, outer] = [1, 0];
   if (correct < 2) [wrong, outer] = [3, 4];
@@ -179,7 +179,7 @@ test("the placement highlight follows quick guesses and clears without pausing t
   await expect(year).toHaveCSS("box-shadow", "none");
   await expect(year).toHaveCSS("animation-name", "none");
   await expect(spark).toHaveCount(1);
-  const gap = Number(lineup[1].year > lineup[0].year);
+  const gap = Number(lineup[1].yearOfBirth > lineup[0].yearOfBirth);
   await page.locator("[data-gap]").nth(gap).press("Enter");
   await expect(highlight).toContainText(lineup[1].name);
   await expect(spark).toHaveCount(1);

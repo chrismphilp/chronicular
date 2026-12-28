@@ -36,10 +36,10 @@ test("the harbour reacts to a placement and celebrates a fresh finish only", asy
   await page.goto("/");
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
   const years: number[] = [];
-  for (const { year } of lineup) {
-    const gap = years.filter((previous) => previous < year).length;
+  for (const { yearOfBirth } of lineup) {
+    const gap = years.filter((previous) => previous < yearOfBirth).length;
     await page.locator("[data-gap]").nth(gap).press("Enter");
-    years.push(year);
+    years.push(yearOfBirth);
     if (years.length === 1) {
       await expect.poll(() => animatedDetails(page)).toContain("ripple");
       await page.emulateMedia({ reducedMotion: "reduce" });

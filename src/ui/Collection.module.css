@@ -2,6 +2,15 @@
   width: min(728px, 94vw);
 }
 
+/* Give the grid its final dimensions before showModal adds the backdrop and moves focus. */
+.dialog:not([open]) {
+  display: block;
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .panel {
   --line: color-mix(in srgb, var(--divider) 50%, transparent);
   display: flex;

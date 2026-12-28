@@ -30,11 +30,11 @@ test("copying a result is spoiler-free and survives a refresh without the score 
   await page.getByRole("button", { name: "Play daily" }).press("Enter");
   await expect(share).toHaveCount(0);
   const years: number[] = [];
-  for (const { year } of lineup) {
-    const gap = years.filter((placed) => placed < year).length;
+  for (const { yearOfBirth } of lineup) {
+    const gap = years.filter((placed) => placed < yearOfBirth).length;
     if (years.length === 1) await page.locator("[data-gap]").nth(1 - gap).press("Enter");
     await page.locator("[data-gap]").nth(gap).press("Enter");
-    years.push(year);
+    years.push(yearOfBirth);
   }
 
   for (const reload of [false, true]) {

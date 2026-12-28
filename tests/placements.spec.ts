@@ -50,7 +50,7 @@ test("each correct placement plays once and holds through the results screen", a
   const gaps = page.locator("[data-gap]");
   const years: number[] = [];
   for (const person of lineup) {
-    const gap = years.filter((year) => year < person.year).length;
+    const gap = years.filter((year) => year < person.yearOfBirth).length;
     await expect.poll(() => [...strips]).toEqual(lineup.slice(0, years.length + 1).map((p) => p.sprites.placement));
     await expect(playing).toHaveCount(0);
     await expect(held).toHaveCount(years.length);
@@ -61,7 +61,7 @@ test("each correct placement plays once and holds through the results screen", a
       await expect(held).toHaveCount(1);
     }
     await gaps.nth(gap).press("Enter");
-    years.push(person.year);
+    years.push(person.yearOfBirth);
     const placed = page.locator("figure").filter({ hasText: person.name });
     await expect(placed.locator("[data-placement] > span")).toHaveCSS("animation-name", /play$/);
     await expect(playing).toHaveCount(1);
@@ -83,10 +83,10 @@ test("each correct placement plays once and holds through the results screen", a
 test("opening facts replays only that sprite once, including on restored results", async ({ page, isMobile }) => {
   const { lineup, strips } = await prepareRound(page);
   const years: number[] = [];
-  for (const { year } of lineup) {
-    const gap = years.filter((placed) => placed < year).length;
+  for (const { yearOfBirth } of lineup) {
+    const gap = years.filter((placed) => placed < yearOfBirth).length;
     await page.locator("[data-gap]").nth(gap).press("Enter");
-    years.push(year);
+    years.push(yearOfBirth);
   }
   await page.clock.fastForward(1250);
   const held = page.locator('figure [data-placement="hold"]');
@@ -101,7 +101,8 @@ test("opening facts replays only that sprite once, including on restored results
   await expect(frames).toHaveCSS("animation-iteration-count", "1");
   await expect(held).toHaveCount(7);
   await expectFinalPose(dialog);
-  await expect(dialog.locator("img")).toBeHidden();
+  await expect(dialog.locator('img[src$="-standing.png"]')).toBeHidden();
+  await expect(dialog.locator("[data-placement] img")).toBeVisible();
   await page.keyboard.press("Escape");
   await expectFinalPose(figure);
 
@@ -128,7 +129,7 @@ test("overtime keeps the earlier pose and waits for a correct placement", async 
   await expect(figures).toHaveCount(1);
   await expectFinalPose(figures.filter({ hasText: lineup[0].name }));
   await expect(page.locator('[data-placement="play"]')).toHaveCount(0);
-  const gap = Number(lineup[0].year < lineup[1].year);
+  const gap = Number(lineup[0].yearOfBirth < lineup[1].yearOfBirth);
   await page.locator("[data-gap]").nth(gap).press("Enter");
   const second = figures.filter({ hasText: lineup[1].name });
   await expect(second.locator('[data-placement="play"]')).toBeVisible();
@@ -140,9 +141,9 @@ for (const day of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026
     const { lineup } = await prepareRound(page, day);
     const years: number[] = [];
     for (const person of lineup) {
-      const gap = years.filter((year) => year < person.year).length;
+      const gap = years.filter((year) => year < person.yearOfBirth).length;
       await page.locator("[data-gap]").nth(gap).press("Enter");
-      years.push(person.year);
+      years.push(person.yearOfBirth);
       const figure = page.locator("figure").filter({ hasText: person.name });
       const strip = figure.locator('[data-placement="play"] > span');
       await expect(strip).toHaveCSS("background-image", new RegExp(person.id + "-placement.webp"));
@@ -168,10 +169,10 @@ test("missing frames leave the standing sprite visible on the timeline and in it
   const { lineup } = await prepareRound(page);
   const joan = page.locator("figure").filter({ hasText: "Joan of Arc" });
   const years: number[] = [];
-  for (const { year } of lineup) {
-    const gap = years.filter((placed) => placed < year).length;
+  for (const { yearOfBirth } of lineup) {
+    const gap = years.filter((placed) => placed < yearOfBirth).length;
     await page.locator("[data-gap]").nth(gap).press("Enter");
-    years.push(year);
+    years.push(yearOfBirth);
     await expect(joan.locator("img")).toBeVisible();
     await expect(joan.locator("[data-placement]")).toHaveCount(0);
   }

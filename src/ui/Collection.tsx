@@ -8,10 +8,16 @@ import { CollectionGrid } from "./CollectionGrid";
 import { Dialog } from "./Dialog";
 import styles from "./Collection.module.css";
 
-type Props = { date: string; size: number; onClose: () => void };
+type Props = {
+  date: string;
+  size: number;
+  preparing: boolean;
+  onReady: () => void;
+  onClose: () => void;
+};
 const alphabet = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
 
-export function Collection({ date, size, onClose }: Props) {
+export function Collection({ date, size, preparing, onReady, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<Portrait>();
   const [{ portraits, missing, years, available, legacy }, setCollection] = useState(() => readCollection(date));
@@ -33,7 +39,10 @@ export function Collection({ date, size, onClose }: Props) {
   if (filtering) count = matches.length;
 
   useLayoutEffect(() => {
-    dialog.current?.showModal();
+    if (!preparing) dialog.current?.showModal();
+  }, [preparing]);
+
+  useEffect(() => {
     function sync(event: StorageEvent) {
       if (!event.key || event.key === StorageKey.Collection) {
         setFailed(false);
@@ -66,6 +75,9 @@ export function Collection({ date, size, onClose }: Props) {
     setQuery("");
     setLetter(initial);
   }
+
+  // Resolve missing names before laying out the totals, search tools and alphabetical rows.
+  if (preparing && loading) return null;
 
   return (
     <Dialog
@@ -119,11 +131,14 @@ export function Collection({ date, size, onClose }: Props) {
         {!available && <p>Storage is unavailable. New portraits will only last in this tab.</p>}
         {filtering && !matches.length && <p role="status">No collected portraits match. Try another name.</p>}
         {count > 0 && (
-          <CollectionGrid key={letter + "/" + term} count={count} portraits={matches} onSelect={setSelected} />
+          <CollectionGrid
+            key={letter + "/" + term} count={count} portraits={matches} onSelect={setSelected}
+            preparing={preparing} onReady={onReady}
+          />
         )}
         <span id="star-label" hidden>Gold star for a first try</span>
       </div>
-      {selected && <FigureFacts person={selected} onClose={() => setSelected(undefined)} />}
+      {selected && <FigureFacts key={selected.id} person={selected} onClose={() => setSelected(undefined)} />}
     </Dialog>
   );
 }

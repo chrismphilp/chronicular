@@ -30,8 +30,8 @@ export function firstGuessStats({ lineup }: Puzzle, turns: Turn[], gapCounts: nu
     const turn = i + 1;
     const person = lineup[turn];
     // Later additions to the timeline were not options for this guess.
-    const timeline = lineup.slice(0, turn).sort((a, b) => a.year - b.year);
-    const answer = timeline.filter((other) => other.year < person.year).length;
+    const timeline = lineup.slice(0, turn).sort((a, b) => a.yearOfBirth - b.yearOfBirth);
+    const answer = timeline.filter((other) => other.yearOfBirth < person.yearOfBirth).length;
     const total = counts.reduce((sum, count) => sum + count, 0);
     if (!total) continue;
     const row: FigureStats = {

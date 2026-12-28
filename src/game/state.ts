@@ -102,7 +102,7 @@ function place(game: GameState, now: number, gap?: number): GameState {
   const { timeline, puzzle } = game;
   const figure = puzzle.lineup[timeline.length];
   if (!figure || (!game.clock.untimed && game.clock.deadline === undefined)) return game;
-  const position = timeline.filter((other) => other.year < figure.year).length;
+  const position = timeline.filter((other) => other.yearOfBirth < figure.yearOfBirth).length;
   const next: GameState = { ...game, highlight: undefined };
 
   if (gap === undefined) {
@@ -191,7 +191,7 @@ export function gameReducer(game: GameState, action: GameAction & { at: number }
         screen: Screen.Complete,
         status: RoundStatus.Finished,
         restored: true,
-        timeline: game.puzzle.lineup.toSorted((a, b) => a.year - b.year),
+        timeline: game.puzzle.lineup.toSorted((a, b) => a.yearOfBirth - b.yearOfBirth),
         turns: action.result.turns ?? [],
         guesses,
         timeouts,

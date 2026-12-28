@@ -4,8 +4,8 @@
     {
       "id": "marley",
       "name": "Bob Marley",
-      "year": 1945,
-      "deathYear": 1981,
+      "yearOfBirth": 1945,
+      "yearOfDeath": 1981,
       "facts": [
         "Fronted the Jamaican band the Wailers.",
         "He brought reggae to audiences around the world.",
@@ -20,8 +20,8 @@
     {
       "id": "josephine",
       "name": "Empress Joséphine",
-      "year": 1763,
-      "deathYear": 1814,
+      "yearOfBirth": 1763,
+      "yearOfDeath": 1814,
       "facts": [
         "Born in Martinique, she became Napoleon’s first wife.",
         "He crowned her Empress of the French at Notre-Dame.",
@@ -36,8 +36,8 @@
     {
       "id": "castro",
       "name": "Fidel Castro",
-      "year": 1926,
-      "deathYear": 2016,
+      "yearOfBirth": 1926,
+      "yearOfDeath": 2016,
       "facts": [
         "Led the Cuban Revolution against Batista.",
         "He agreed to host Soviet nuclear missiles in Cuba.",
@@ -52,8 +52,8 @@
     {
       "id": "pissarro",
       "name": "Camille Pissarro",
-      "year": 1830,
-      "deathYear": 1903,
+      "yearOfBirth": 1830,
+      "yearOfDeath": 1903,
       "facts": [
         "Born on St Thomas, he painted French streets and farms.",
         "He was the only artist in all eight Impressionist shows.",
@@ -68,9 +68,9 @@
     {
       "id": "hamilton",
       "name": "Alexander Hamilton",
-      "year": 1755,
+      "yearOfBirth": 1755,
       "approximate": true,
-      "deathYear": 1804,
+      "yearOfDeath": 1804,
       "facts": [
         "Born on Nevis, he became the first US Treasury secretary.",
         "He helped establish America’s first national bank.",
@@ -85,8 +85,8 @@
     {
       "id": "seacole",
       "name": "Mary Seacole",
-      "year": 1805,
-      "deathYear": 1881,
+      "yearOfBirth": 1805,
+      "yearOfDeath": 1881,
       "facts": [
         "Learned herbal medicine from her mother in Jamaica.",
         "She treated wounded soldiers in the Crimean War.",
@@ -101,8 +101,8 @@
     {
       "id": "garvey",
       "name": "Marcus Garvey",
-      "year": 1887,
-      "deathYear": 1940,
+      "yearOfBirth": 1887,
+      "yearOfDeath": 1940,
       "facts": [
         "Founded a movement for Black unity in Jamaica.",
         "His Harlem newspaper reached readers in Africa and Europe.",
