@@ -82,6 +82,8 @@ The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [
 
 [New Year’s Eve](src/data/puzzles/2026-12-31.json) opens with Elvis Presley. All seven [American figures](docs/clues.md#31-december) were born between 1875 and 1990.
 
+[2 January](src/data/puzzles/2027-01-02.json) opens with Ronaldo Nazário and ends with Eva Perón. The [seven South American figures](docs/clues.md#2-january) were born between 1889 and 1976.
+
 To prepare a particular day, run `npm run puzzle:new -- 2027-01-01`. This saves the automatic draw to `src/data/puzzles/2027-01-01.json` and refuses to overwrite an existing file. Edit the records or reorder the array, run `npm run sprites` to refresh the indexes, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
 
 The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to [the reusable catalogue](src/data/figures.json).

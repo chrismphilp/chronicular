@@ -15,6 +15,14 @@
     "name": "Joseph Bologne",
     "yearOfBirth": 1745
   },
+  "pedro-ii-of-brazil": {
+    "name": "Pedro II of Brazil",
+    "yearOfBirth": 1825
+  },
+  "alberto-santos-dumont": {
+    "name": "Alberto Santos-Dumont",
+    "yearOfBirth": 1873
+  },
   "coco-chanel": {
     "name": "Coco Chanel",
     "yearOfBirth": 1883
@@ -39,6 +47,10 @@
     "name": "Roberto Clemente",
     "yearOfBirth": 1934
   },
+  "isabel-allende-novelist": {
+    "name": "Isabel Allende",
+    "yearOfBirth": 1942
+  },
   "sally-ride": {
     "name": "Sally Ride",
     "yearOfBirth": 1951
@@ -46,6 +58,10 @@
   "michael-jordan": {
     "name": "Michael Jordan",
     "yearOfBirth": 1963
+  },
+  "shakira-mebarak": {
+    "name": "Shakira",
+    "yearOfBirth": 1977
   },
   "taylor-swift": {
     "name": "Taylor Swift",

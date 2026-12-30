@@ -179,6 +179,24 @@ test("New Year’s Eve opens with Elvis and keeps all seven US births within 187
   assert.ok(cast.every(({ sprites }) => sprites.placement));
 });
 
+test("2 January features seven South Americans born between 1800 and 1980", async () => {
+  const { lineup: cast } = await dailyPuzzle("2027-01-02");
+
+  assert.deepEqual(
+    cast.map(({ id }) => id),
+    [
+      "ronaldo-nazario",
+      "gabriela-mistral",
+      "che-guevara",
+      "pablo-escobar",
+      "diego-maradona",
+      "hugo-chavez",
+      "eva-peron",
+    ]
+  );
+  assert.ok(cast.every(({ yearOfBirth }) => yearOfBirth >= 1800 && yearOfBirth <= 1980));
+});
+
 test("scheduled days use the whole JSON file in its original order, with real sprites", async () => {
   for (const { date } of puzzles) {
     const puzzle = await dailyPuzzle(date);

@@ -29,12 +29,14 @@ function firstProfileFrame(page: Page) {
             return requestAnimationFrame(sample);
           }
 
-          const strip = dialog.querySelector<HTMLImageElement>('[data-placement="play"] img');
+          const sprite = dialog.querySelector<HTMLImageElement>(
+            '[data-placement="play"] img, [data-animated="false"] img'
+          );
 
           resolve({
             name: dialog.querySelector("h2")?.textContent,
             facts: dialog.querySelectorAll("li").length,
-            sprite: strip?.complete && strip.naturalWidth > 0,
+            sprite: sprite?.complete && sprite.naturalWidth > 0,
             loading: Boolean(dialog.querySelector('[role="status"]')),
             height: dialog.clientHeight,
           });
@@ -122,12 +124,13 @@ test("Escape and a different selection cancel a slow profile without closing the
   await expect(collection.getByRole("button", { name: second.name })).toBeFocused();
 });
 
-test("restored results wait for the chosen gesture and skip it for reduced motion", async ({
+test("restored results reveal a ready sprite and only request available gestures", async ({
   page,
   request,
 }) => {
   const { date, lineup: cast }: Puzzle = await (await request.get("/api/puzzle")).json();
   const person = cast[0];
+  const expectedGestures = [person.sprites.placement].filter(Boolean);
 
   await seedCompletion(page, { date, guesses: 7, timeouts: 0 });
   const art = Promise.withResolvers<void>();
@@ -144,8 +147,12 @@ test("restored results wait for the chosen gesture and skip it for reduced motio
   const opening = firstProfileFrame(page);
 
   await button.press("Enter");
-  await expect.poll(() => gestures).toEqual([person.sprites.placement]);
-  await expect(profile).toBeHidden();
+
+  if (person.sprites.placement) {
+    await expect.poll(() => gestures).toEqual(expectedGestures);
+    await expect(profile).toBeHidden();
+  }
+
   art.resolve();
   expect(await opening).toMatchObject({ name: person.name, facts: 3, sprite: true, loading: false });
   await page.keyboard.press("Escape");
@@ -153,5 +160,5 @@ test("restored results wait for the chosen gesture and skip it for reduced motio
   await button.press("Enter");
   await expect(profile.locator("img")).toBeVisible();
   await expect(profile.locator("[data-placement]")).toHaveCount(0);
-  expect(gestures).toEqual([person.sprites.placement]);
+  expect(gestures).toEqual(expectedGestures);
 });

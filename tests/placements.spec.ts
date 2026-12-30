@@ -5,7 +5,7 @@ import { emptyCounts } from "../src/scores/distribution";
 import { activate } from "./input";
 import { expectedPlacements } from "./puzzle";
 
-// Load the animated cast through the normal midnight rollover on any test date.
+// Load the chosen cast through the normal midnight rollover on any test date.
 async function prepareRound(page: Page, sourceDay = "2026-12-27") {
   const { date } = await (await page.request.get("/api/puzzle")).json();
   const midnight = nextMidnight(date);
@@ -169,6 +169,7 @@ for (const day of [
   "2026-12-30",
   "2026-12-31",
   "2027-01-02",
+  "2027-01-03",
 ]) {
   test(`${day} keeps each figure's pose when inserted out of order`, async ({ page }) => {
     const { cast } = await prepareRound(page, day);
@@ -176,15 +177,26 @@ for (const day of [
     for (const { person, gap } of expectedPlacements(cast)) {
       await page.locator("[data-gap]").nth(gap).press("Enter");
       const figure = page.locator("figure").filter({ hasText: person.name });
+
+      if (!person.sprites.placement) {
+        await expect(figure.locator("img")).toHaveAttribute("src", person.sprites.standing);
+        await expect(figure.locator("img")).toBeVisible();
+        await expect(figure.locator("[data-placement]")).toHaveCount(0);
+
+        continue;
+      }
+
       const strip = figure.locator('[data-placement="play"] > span');
-      const placement = new URL(person.sprites.placement!, page.url());
+      const placement = new URL(person.sprites.placement, page.url());
 
       await expect(strip).toHaveCSS("background-image", `url("${placement}")`);
       await strip.evaluate((element) => element.getAnimations().forEach((animation) => animation.finish()));
       await expectFinalPose(figure);
     }
 
-    await expect(page.locator('figure [data-placement="hold"]')).toHaveCount(cast.length);
+    const animated = cast.filter(({ sprites }) => sprites.placement);
+
+    await expect(page.locator('figure [data-placement="hold"]')).toHaveCount(animated.length);
   });
 }
 

@@ -359,6 +359,46 @@ Draw only these 12 sprites, no words, no captions, no borders, no shadows on flo
 
 </details>
 
+### South America
+
+The [2 January line-up](south-american-lineup.png) pairs the standing and seated portraits in birth order. The built-in image generator used the [modern sheet](modern-figures.png), [approved portraits](sprite-reference.png) and [US line-up](american-lineup.png) for the original seven. The revised sheet used the original South American line-up as its third reference. Each pose was sampled on a 46-pixel grid and indexed to at most 16 colours including transparency. The final pass restored the shared throne and refined details such as Mistral’s book and Ronaldo’s Golden Boot.
+
+Both poses of Pedro II, Alberto Santos-Dumont, Isabel Allende and Shakira remain in the [sprite library](sprites/index.html).
+
+<details>
+<summary>Built-in image prompt for Mistral, Escobar, Chávez and Ronaldo</summary>
+
+```text
+Edit image 1, the two-row Chronicular portrait sheet, into a FOUR-column sheet with four new people, keeping its precise standing and seated poses, pixel scale, gentle colour shading, blank faces and the design of the thrones. Use image 2 for the exact proportions of the four figures. Image 3 shows the other people from this same South American set to match. These are static game portraits.
+Output ONE landscape sheet, transparent background, exactly four equally wide columns and two rows giving eight tiny full-length portraits. At the top, four people standing, with feet on a common baseline. Under EACH one the very same person in the very same clothes sits upright on the original stepped dark petrol-teal throne, with square armrest, rust-red cushion, and old gold trim. Strict side view. Every head, knee and shoe points RIGHT. Keep clear space around each sprite, especially between rows and around the outer edges. Hair, props, feet and thrones completely visible. Same order in both rows.
+1. Gabriela Mistral, older Chilean poet. Swept-back silver-grey hair in a small low bun, warm light brown skin. A long, dark ink-blue coat and skirt to mid-calf, ivory scarf folded around her neck, short dark shoes. She holds a small closed wine-red book with cream pages near her waist.
+2. Pablo Escobar, stocky middle-aged Colombian with wavy dark-brown hair and a thick dark moustache. Warm medium tan skin. A slightly rounded belly. Cream short-sleeve polo with a navy and muted teal horizontal stripe across the chest, blue jeans, white trainers, hands resting naturally. No props.
+3. Hugo Chávez, broad brown-skinned Venezuelan president. Bright red military beret with a tiny gold pin, dark close-cropped hair underneath. Plain red button-up shirt with long sleeves, dark belt, plain charcoal trousers and black shoes. Hands at his sides. No props.
+4. Ronaldo Nazário, athletic adult Brazilian footballer, warm brown skin. Very distinctive 2002 World Cup haircut, SHAVED head with just a short black crescent of hair right at the front above the forehead. Yellow Brazil football jersey with green trim, rich blue shorts, knee-high white socks, black football boots. Cradles a small golden boot trophy on a dark plinth in his hands at waist height, on his lap in the seated pose.
+Work at the tiny human scale of the original, on a grid only 46 pixels high. The standing head is 8–10 pixels across. Very restrained flat colours, 2 or 3 shades per garment, subtle intermediate tones where the hair meets skin, the nearer leg a shade lighter. Legs close together with planted small feet, natural folds at knees. Only a few pixels per hand. No eyes or facial features, only the moustache on the second man. No outlines, shadows, lettering, badges with text, logos, stadium, baseline, labels, scenery or numbers. Pure stepped low resolution pixel art on real alpha transparency.
+```
+
+</details>
+
+<details>
+<summary>Original sheet for Eva Perón, Che Guevara and Diego Maradona</summary>
+
+```text
+Edit the first image, the wide two-row Chronicular pixel sprite sheet, to create a new, static South American history quiz sheet. Replace just the people in both rows with the seven below. Keep the exact sparse tiny pixel grid, the pose in each cell, the spacing, feet, seated positions, and identical stepped dark teal thrones with rust cushions, ochre-gold trim and square armrests. Image 2 is the approved reference for head and leg proportions, shading and blank faces. Image 3 is a further wardrobe and style reference, using ONLY its first two rows.
+Very wide landscape transparent PNG. Exactly SEVEN evenly spaced columns and TWO horizontal rows with clear gutters. The top row shows all seven standing full-length, the bottom row matches those seven people in exactly the same order, each seated on a high-backed throne. The same hair, colours, props and clothes throughout each column. STRICT RIGHT-FACING PROFILE for each head, body, knee and foot. Keep all seven pairs visible head to toe, with a margin around the sheet. All crowns of the thrones align, as do the soles of the shoes along each row.
+Left to right in BOTH rows
+1. Pedro II of Brazil, a dignified older emperor with swept silver hair and a full long silver-white beard, deep forest green imperial mantle with ochre-gold trim, a small ivory feather shoulder cape, dark formal trousers, black shoes. No crown.
+2. Alberto Santos-Dumont, slim dapper aviator. Light tan Panama hat with a brown band and turned-down brim, small dark moustache, neat pale cream linen suit with brown waistcoat, dark slim tie, dark shoes. Tiny gold watch on his wrist.
+3. Eva Perón, blonde hair drawn back smoothly into a neat low bun, tailored powder-blue fitted jacket with a little ivory brooch, matching below-knee skirt, pale court shoes. Small ivory folded paper in hand.
+4. Che Guevara as a young adult with a black beret, one tiny gold star on the beret, shoulder length wavy black hair, short dark beard, olive drab military fatigues with a brown belt and dark boots. Empty hands.
+5. Isabel Allende, petite mature novelist with chestnut-brown bobbed hair and fringe, vermilion blazer over black top and slim dark plum trousers, black shoes. Cradles a dark teal hardback book with a pale edge against her torso.
+6. Diego Maradona, compact and athletic, thick curly black hair, tan skin. Argentina's pale sky-blue and white vertically striped football shirt with a black captain's armband, black shorts, tall white socks and black boots. Cradle a small black and white football at the hip like Pelé.
+7. Shakira, adult Colombian singer with thick cascading honey-blonde wavy hair to the waist, warm tan skin, a fitted burgundy concert top and dark flared stage trousers with a fine ochre belt. Small charcoal microphone in hand, low by her hip.
+Style locked to the bundled original figures. As if drawn only 46 pixels tall with 8-pixel-wide heads, enlarged with nearest neighbour. Soft muted colours in a few flat areas with two or three shades per fabric. Hands a few pixels, featureless warm skin, no eyes, no expressions. Vary the build and stance. Allow just a sliver of light between ankles. The nearer leg is slightly lighter in both poses. Unmistakable square pixels. Absolutely no text, no labels, no scenery, no drop shadows, no texture, no gradients, no outlines or borders, no other people, no other row. True transparent background.
+```
+
+</details>
+
 ## Panorama
 
 ```text
