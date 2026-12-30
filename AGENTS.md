@@ -27,3 +27,30 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Export each pose as an indexed PNG with at most 16 palette entries including transparency. Keep every pixel fully opaque or fully transparent.
 - Match hair, clothing and colours across both poses. Keep the original stepped dark teal throne, rust upholstery, gold trim and square armrest. If there is a placement animation, match its first frame to the standing sprite.
 - Before finishing, compare both poses alongside the originals at the same scale and in the game on desktop and mobile, in both themes. Check the silhouette, feet, props and throne for stray pixels or clipping. Adjust the new art if it stands out. Refresh the line-up preview and follow [the sprite library instructions](docs/artwork.md#sprite-library).
+
+## Chronicular placement animations
+
+Check the [sprite library](docs/sprites/index.html) first and reuse an existing strip when a figure returns. For new artwork, watch the [31 December gestures](docs/american-gestures.gif) and compare the [standing, seated and final poses](docs/american-lineup.png).
+
+### Draw one gesture
+
+1. Choose one recognisable action from the person’s life. Plan the final pose first. It should read clearly at phone size and look good in a screenshot. Keep the figure facing right. Avoid looping, whole-body bobbing and decorative effects.
+2. Match the user-supplied standing artwork to `public/art/figures/{key}-standing.png`. Use [spriteKey(id)](src/game/figureId.ts) to resolve legacy filenames. Leave both original PNGs untouched.
+3. Work offline on the original pixel grid. Decode the PNG with `sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true })`. Map each distinct RGBA value to a palette index and store the image as rows of indices. Use only these colours and fully transparent or opaque pixels.
+4. Make 16 transparent square frames numbered 0–15. For a standing PNG of width `w` and height `h`, use `size = h + 2 + (w % 2)`. Copy the original pixels exactly into frame 0 at `x = (size - w) / 2`, `y = size - h`. Keep the same baseline throughout.
+5. Sketch the preparation, action and settling poses. Mark joint and prop positions in each key pose. Interpolate positions between poses, round to whole pixels and redraw the limbs and folds. Copy unchanged areas from the original into each fresh frame. Keep planted feet still and props in contact with the hands.
+
+In [Roosevelt’s strip](public/art/figures/franklin-d-roosevelt-placement.webp) his hand reaches the brim by frame 7. In frames 8–10 the hat clears his head, revealing his hair. In frames 11–15 he tilts the hat outwards and straightens. His cane stays planted throughout.
+
+### Export and register the strip
+
+1. Pack frames left to right without gaps in one RGBA buffer. Frame `i` starts at column `i * size`. Roosevelt’s 14 × 46 PNG gives a 768 × 48 strip. Presley’s 17 × 46 PNG gives a 784 × 49 strip.
+2. Encode one static, lossless WebP with `await sharp(buffer, { raw: { width: 16 * size, height: size, channels: 4 } }).webp({ lossless: true, effort: 6 }).toFile(output)`. Set `output` to `public/art/figures/{key}-placement.webp`. Keep preview GIFs in `docs/`.
+3. Set `sprites.placement` to `/art/figures/{key}-placement.webp` in every [scheduled puzzle](src/data/puzzles/) featuring the person. The [automatic draw](src/art/sprites.ts) derives the path. Run `npm run sprites` to refresh the gallery and collection index once the artwork is ready.
+
+### Check playback
+
+- Use the existing [placement player](src/art/PlacementFrames.tsx) and let the game apply the glow. A correct placement plays once over 1.1 seconds and holds frame 15 through results. A miss or the start of overtime leaves the sprite still until the correct answer.
+- Check that only the current turn preloads a strip. Opening a profile replays just that figure. Restored results defer downloads until a profile opens. Reduced motion keeps the standing pose and skips the download.
+- Add the puzzle date to [the placement tests](tests/placements.spec.ts) for a new scheduled cast. Run `npm test` and `npm run test:e2e -- tests/placementArt.spec.ts tests/placements.spec.ts`.
+- Inspect the frames enlarged, then play the round on desktop and mobile in both themes. Check for stray pixels, sliding feet, clipped props and overlap with profile text.
