@@ -27,6 +27,10 @@
     "name": "Coco Chanel",
     "yearOfBirth": 1883
   },
+  "gabriela-mistral": {
+    "name": "Gabriela Mistral",
+    "yearOfBirth": 1889
+  },
   "jrr-tolkien": {
     "name": "J.R.R. Tolkien",
     "yearOfBirth": 1892

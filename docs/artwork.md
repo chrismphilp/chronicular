@@ -361,9 +361,23 @@ Draw only these 12 sprites, no words, no captions, no borders, no shadows on flo
 
 ### South America
 
-The [2 January line-up](south-american-lineup.png) pairs the standing and seated portraits in birth order. The built-in image generator used the [modern sheet](modern-figures.png), [approved portraits](sprite-reference.png) and [US line-up](american-lineup.png) for the original seven. The revised sheet used the original South American line-up as its third reference. Each pose was sampled on a 46-pixel grid and indexed to at most 16 colours including transparency. The final pass restored the shared throne and refined details such as Mistral’s book and Ronaldo’s Golden Boot.
+The [2 January line-up](south-american-lineup.png) pairs the standing and seated portraits in birth order. The built-in image generator used the [modern sheet](modern-figures.png), [approved portraits](sprite-reference.png) and [US line-up](american-lineup.png) for the original seven. The four-person sheet used the original South American line-up as its third reference. Each pose was sampled on a 46-pixel grid and indexed to at most 16 colours including transparency. The final pass restored the shared throne and refined details such as Pinochet’s dark glasses and Ronaldo’s Golden Boot.
 
-Both poses of Pedro II, Alberto Santos-Dumont, Isabel Allende and Shakira remain in the [sprite library](sprites/index.html).
+Both poses of Pedro II, Alberto Santos-Dumont, Isabel Allende, Shakira and Gabriela Mistral remain in the [sprite library](sprites/index.html).
+
+<details>
+<summary>Built-in image prompt for Augusto Pinochet</summary>
+
+The references were the [US line-up](american-lineup.png), [approved portraits](sprite-reference.png) and the previous South American line-up. The [University of Chile](https://palabrapublica.uchile.cl/la-mirada-con-lentes-oscuros/) discusses the photograph with folded arms and dark glasses.
+
+```text
+Edit the first reference sprite sheet to a single matching pair of static portraits of Augusto Pinochet, the Chilean military dictator. Image 2 shows the approved proportions and degree of softness, image 3 is the South American set the pair will belong to. Match the original chunky pixel grid and plain near-profile faces of this game.
+Square transparent sheet. Exactly two separate full-length sprites side by side, standing at left, seated at right. Large clear gap in between. Both in strict near profile facing RIGHT. Same baseline and same head size. Keep every pixel of the cap, shoes, throne and all four edges in view.
+Older adult man of stocky build, warm medium-light tan skin, a small patch of short grey hair at the back, a small neat greying moustache. His distinctive dark sunglasses over a plain, featureless pixel face. Grey-green Chilean army tunic, matching pressed straight trousers, black shoes, muted scarlet collar tabs, black tie and a few tiny dull-gold pixels for epaulettes and one small row of ribbons. Grey-green peaked military cap with a dark band, small warm gold badge and short black peak. Understated, factual historical portrait. In the standing version the arms are folded over his chest, like his well-known photograph in sunglasses. Near sleeve and compact hand must read clearly in profile. Shoulders relaxed. Straight legs together with a narrow gap at the ankles and two small planted black shoes. The seated version wears exactly the same attire and sunglasses. He sits upright with hands resting on lap, knees bent, feet planted, on the same stepped dark teal throne as the reference with square armrest, muted ochre-gold trim and rust-red upholstery.
+Draw both like native 46-pixel-high sprites enlarged with nearest neighbour. His head is 8–10 pixels wide. Use very restrained shapes, large flat areas of muted colour and just two or three shades per material. No black outlines, realistic faces, added fine details, extra props, flag, weapon, dramatic lighting, ground shadows, background, numbers, labels or letters. Transparent background.
+```
+
+</details>
 
 <details>
 <summary>Built-in image prompt for Mistral, Escobar, Chávez and Ronaldo</summary>

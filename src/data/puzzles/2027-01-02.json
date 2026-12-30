@@ -16,18 +16,18 @@
       }
     },
     {
-      "id": "gabriela-mistral",
-      "name": "Gabriela Mistral",
-      "yearOfBirth": 1889,
-      "yearOfDeath": 1957,
+      "id": "augusto-pinochet",
+      "name": "Augusto Pinochet",
+      "yearOfBirth": 1915,
+      "yearOfDeath": 2006,
       "facts": [
-        "This Chilean poet started teaching at 15.",
-        "She won Latin America’s first Nobel Prize in Literature.",
-        "She gave Russian novels to a young Pablo Neruda."
+        "Led Chile’s military coup against Salvador Allende.",
+        "His regime tortured thousands of political prisoners.",
+        "He said he wore dark glasses to hide his lies."
       ],
       "sprites": {
-        "seated": "/art/figures/gabriela-mistral-seated.png",
-        "standing": "/art/figures/gabriela-mistral-standing.png"
+        "seated": "/art/figures/augusto-pinochet-seated.png",
+        "standing": "/art/figures/augusto-pinochet-standing.png"
       }
     },
     {
@@ -38,7 +38,7 @@
       "facts": [
         "Joined Fidel Castro’s rebels as their doctor.",
         "He helped overthrow Cuba’s dictator, Fulgencio Batista.",
-        "His signature on Cuban banknotes was just “Che”."
+        "His famous T-shirt portrait was taken at a funeral."
       ],
       "sprites": {
         "seated": "/art/figures/che-guevara-seated.png",
@@ -52,7 +52,7 @@
       "yearOfDeath": 1993,
       "facts": [
         "Led Colombia’s Medellín cocaine cartel.",
-        "He ordered car bomb attacks on civilians.",
+        "His cartel took in an estimated $420 million a week.",
         "Colombia’s wild hippos descend from four in his zoo."
       ],
       "sprites": {
@@ -82,8 +82,8 @@
       "yearOfDeath": 2013,
       "facts": [
         "Led a failed coup before winning Venezuela’s presidency.",
-        "He used oil money to fund clinics and literacy classes.",
-        "He put Venezuela’s clocks back half an hour."
+        "He regained power two days after the army ousted him.",
+        "Fidel Castro fielded professionals in wigs to beat him at baseball."
       ],
       "sprites": {
         "seated": "/art/figures/hugo-chavez-seated.png",
@@ -98,7 +98,7 @@
       "facts": [
         "Went from radio actress to Argentina’s first lady.",
         "She helped win the vote for Argentine women.",
-        "Officials brought a ballot box to her hospital bed."
+        "Madonna changed costume 85 times to play her in Evita."
       ],
       "sprites": {
         "seated": "/art/figures/eva-peron-seated.png",

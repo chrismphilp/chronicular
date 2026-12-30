@@ -186,7 +186,7 @@ test("2 January features seven South Americans born between 1800 and 1980", asyn
     cast.map(({ id }) => id),
     [
       "ronaldo-nazario",
-      "gabriela-mistral",
+      "augusto-pinochet",
       "che-guevara",
       "pablo-escobar",
       "diego-maradona",
