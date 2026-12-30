@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-31",
+  "lineup": [
+    {
+      "id": "elvis-presley",
+      "name": "Elvis Presley",
+      "yearOfBirth": 1935,
+      "yearOfDeath": 1977,
+      "facts": [
+        "The King of Rock ’n’ Roll scored 21 UK number ones.",
+        "His hit “Heartbreak Hotel” inspired all four Beatles.",
+        "All three of his Grammys were for gospel music."
+      ],
+      "sprites": {
+        "seated": "/art/figures/elvis-presley-seated.png",
+        "standing": "/art/figures/elvis-presley-standing.png",
+        "placement": "/art/figures/elvis-presley-placement.webp"
+      }
+    },
+    {
+      "id": "martin-luther-king-jr",
+      "name": "Martin Luther King Jr.",
+      "yearOfBirth": 1929,
+      "yearOfDeath": 1968,
+      "facts": [
+        "Led non-violent protests against racial segregation.",
+        "His Selma campaign helped pass the Voting Rights Act.",
+        "He won a Grammy for a speech opposing the Vietnam War."
+      ],
+      "sprites": {
+        "seated": "/art/figures/martin-luther-king-jr-seated.png",
+        "standing": "/art/figures/martin-luther-king-jr-standing.png",
+        "placement": "/art/figures/martin-luther-king-jr-placement.webp"
+      }
+    },
+    {
+      "id": "franklin-d-roosevelt",
+      "name": "Franklin D. Roosevelt",
+      "yearOfBirth": 1882,
+      "yearOfDeath": 1945,
+      "facts": [
+        "Led the US through the Great Depression.",
+        "His New Deal put millions of Americans to work.",
+        "He’s the only US president elected four times."
+      ],
+      "sprites": {
+        "seated": "/art/figures/franklin-d-roosevelt-seated.png",
+        "standing": "/art/figures/franklin-d-roosevelt-standing.png",
+        "placement": "/art/figures/franklin-d-roosevelt-placement.webp"
+      }
+    },
+    {
+      "id": "ernest-hemingway",
+      "name": "Ernest Hemingway",
+      "yearOfBirth": 1899,
+      "yearOfDeath": 1961,
+      "facts": [
+        "Wrote “The Old Man and the Sea”.",
+        "Life magazine printed it and sold over 5 million copies.",
+        "He survived two plane crashes on consecutive days."
+      ],
+      "sprites": {
+        "seated": "/art/figures/ernest-hemingway-seated.png",
+        "standing": "/art/figures/ernest-hemingway-standing.png",
+        "placement": "/art/figures/ernest-hemingway-placement.webp"
+      }
+    },
+    {
+      "id": "walt-disney",
+      "name": "Walt Disney",
+      "yearOfBirth": 1901,
+      "yearOfDeath": 1966,
+      "facts": [
+        "Started a cartoon studio with his brother Roy.",
+        "He turned California orange groves into Disneyland.",
+        "His wife talked him out of naming Mickey Mouse “Mortimer”."
+      ],
+      "sprites": {
+        "seated": "/art/figures/walt-disney-seated.png",
+        "standing": "/art/figures/walt-disney-standing.png",
+        "placement": "/art/figures/walt-disney-placement.webp"
+      }
+    },
+    {
+      "id": "rosa-parks",
+      "name": "Rosa Parks",
+      "yearOfBirth": 1913,
+      "yearOfDeath": 2005,
+      "facts": [
+        "Refused to give up her bus seat to a white man.",
+        "Her arrest sparked a 381-day bus boycott in Montgomery.",
+        "She was the first woman to lie in honour at the US Capitol."
+      ],
+      "sprites": {
+        "seated": "/art/figures/rosa-parks-seated.png",
+        "standing": "/art/figures/rosa-parks-standing.png",
+        "placement": "/art/figures/rosa-parks-placement.webp"
+      }
+    },
+    {
+      "id": "marilyn-monroe",
+      "name": "Marilyn Monroe",
+      "yearOfBirth": 1926,
+      "yearOfDeath": 1962,
+      "facts": [
+        "Began modelling at 19 under her birth name, Norma Jeane.",
+        "Andy Warhol’s portrait of her sold for $195 million.",
+        "She sang for 100,000 troops in Korea during her honeymoon."
+      ],
+      "sprites": {
+        "seated": "/art/figures/marilyn-monroe-seated.png",
+        "standing": "/art/figures/marilyn-monroe-standing.png",
+        "placement": "/art/figures/marilyn-monroe-placement.webp"
+      }
+    }
+  ]
+}

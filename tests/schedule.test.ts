@@ -160,6 +160,25 @@ test("30 December opens with Marley and Joséphine and keeps Caribbean births wi
   assert.ok(Math.max(...years) - Math.min(...years) <= 200);
 });
 
+test("New Year’s Eve opens with Elvis and keeps all seven US births within 1875–1990", async () => {
+  const { lineup: cast } = await dailyPuzzle("2026-12-31");
+
+  assert.deepEqual(
+    cast.map(({ id }) => id),
+    [
+      "elvis-presley",
+      "martin-luther-king-jr",
+      "franklin-d-roosevelt",
+      "ernest-hemingway",
+      "walt-disney",
+      "rosa-parks",
+      "marilyn-monroe",
+    ]
+  );
+  assert.ok(cast.every(({ yearOfBirth }) => yearOfBirth >= 1875 && yearOfBirth <= 1990));
+  assert.ok(cast.every(({ sprites }) => sprites.placement));
+});
+
 test("scheduled days use the whole JSON file in its original order, with real sprites", async () => {
   for (const { date } of puzzles) {
     const puzzle = await dailyPuzzle(date);

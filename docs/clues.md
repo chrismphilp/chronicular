@@ -97,6 +97,20 @@ The [Caribbean round](../src/data/puzzles/2026-12-30.json) opens with Bob Marley
 | Fidel Castro | 1926–2016 | Cuba | [History](https://www.history.com/articles/fidel-castro) · [The missile agreement](https://history.state.gov/milestones/1961-1968/cuban-missile-crisis) · [The Church Committee on the beard plot](https://www.cia.gov/readingroom/docs/CIA-RDP83-01042R000200090002-0.pdf#page=83) |
 | Bob Marley | 1945–1981 | Jamaica | [The Wailers and the Smile Jamaica concert](https://www.bobmarley.com/history/) |
 
+## 31 December
+
+The [New Year’s Eve puzzle](../src/data/puzzles/2026-12-31.json) opens with Elvis Presley and Martin Luther King Jr. The [portraits](american-lineup.png) and the table follow birth order.
+
+| Figure | Lifespan | US state of birth | References |
+| --- | --- | --- | --- |
+| Franklin D. Roosevelt | 1882–1945 | New York | [FDR Presidential Library](https://www.fdrlibrary.org/fdr-biography) · [Four elections](https://www.fdrlibrary.org/fdr-presidency) · [New Deal jobs](https://www.history.com/articles/works-progress-administration) |
+| Ernest Hemingway | 1899–1961 | Illinois | [Biography and books](https://www.history.com/this-day-in-history/july-21/ernest-hemingway-is-born) · [PBS on the story in Life](https://www.pbs.org/video/hemingway-episode-3-blank-page/) · [The two plane crashes](https://www.smithsonianmag.com/smart-news/hemingway-and-his-wife-survived-two-plane-crashes-just-one-day-apart-180982884/) |
+| Walt Disney | 1901–1966 | Illinois | [Walt and Roy Disney](https://d23.com/a-to-z/disney-walter-elias/) · [The Anaheim orange groves](https://d23.com/a-to-z/disneyland/) · [Walt and Lillian on naming Mickey](https://www.waltdisney.org/blog/youve-come-long-way-mickey) |
+| Rosa Parks | 1913–2005 | Alabama | [Stanford’s King Institute](https://kinginstitute.stanford.edu/parks-rosa) · [The bus boycott](https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/the-bus-boycott/) · [Lying in honour at the US Capitol](https://history.house.gov/Historical-Highlights/2000-/The-honoring-of-civil-rights-icon-Rosa-Parks/) |
+| Marilyn Monroe | 1926–1962 | California | [PBS film timeline](https://www.pbs.org/wnet/americanmasters/marilyn-monroe-career-timeline/62/) · [Norma Jeane’s modelling career](https://www.pbs.org/video/the-story-of-marilyn-monroe-eNfmkP/) · [Warhol’s portrait at Christie’s](https://press.christies.com/warhols-marilyn-sells-for-195-millionnbsp?lang=eng) · [The honeymoon detour](https://www.uso.org/stories/2169-these-9-world-famous-women-are-an-integral-part-of-uso-history) · [Audiences in Korea](https://www.uso.org/stories/1568-photos-through-the-decades-celebrating-the-uso-s-74th-birthday) |
+| Martin Luther King Jr. | 1929–1968 | Georgia | [National Park Service](https://www.nps.gov/mlkm/learn/historyculture/people.htm) · [The campaign in Selma](https://kinginstitute.stanford.edu/voting-rights-act-1965) · [Grammy for Best Spoken Word Recording](https://www.grammy.com/awards/categories/best-spoken-word-recording/1971/) |
+| Elvis Presley | 1935–1977 | Mississippi | [Biography and songs](https://www.biography.com/musicians/elvis-presley) · [UK number ones](https://www.officialcharts.com/chart-news/artists-with-the-most-number-1-singles-on-the-uk-chart__23765/) · [Paul McCartney on “Heartbreak Hotel”](https://www.paulmccartney.com/news/you-gave-me-the-answer-jacob-from-barcelona-asks) · [His three Grammys](https://www.graceland.com/elvis-faq) |
+
 ## Dates in the figure dialog
 
 Each link covers the corresponding figure’s death. The estimate for [Jesus of Nazareth](https://www.worldhistory.org/Jesus_Christ/) reflects uncertainty about the date of the crucifixion. The [Library of Congress](https://blogs.loc.gov/headlinesandheroes/2019/10/amelia-earhart-mystery-and-true-heroine/) records when the search for Amelia Earhart ended and she was presumed dead. The [legal declaration](https://www.history.com/articles/what-happened-to-amelia-earhart) came later.

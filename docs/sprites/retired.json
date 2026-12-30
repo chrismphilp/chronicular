@@ -38,5 +38,17 @@
   "roberto-clemente": {
     "name": "Roberto Clemente",
     "yearOfBirth": 1934
+  },
+  "sally-ride": {
+    "name": "Sally Ride",
+    "yearOfBirth": 1951
+  },
+  "michael-jordan": {
+    "name": "Michael Jordan",
+    "yearOfBirth": 1963
+  },
+  "taylor-swift": {
+    "name": "Taylor Swift",
+    "yearOfBirth": 1989
   }
 }

@@ -167,6 +167,7 @@ for (const day of [
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
+  "2026-12-31",
   "2027-01-02",
 ]) {
   test(`${day} keeps each figure's pose when inserted out of order`, async ({ page }) => {

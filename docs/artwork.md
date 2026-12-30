@@ -2,7 +2,7 @@
 
 [Regular figures in both poses](figures.png) · [Original and holiday figures side by side](holiday-figures.png) · [Christmas Day in dark mode](holiday-night.png)
 
-Use the original 16 figures as the style reference for every new cast. Match their proportions, plain faces, flat shading and throne in both poses. Check the new figures alongside the originals at game size. Adjust the scenery for contrast and keep the same sprite colours in both themes.
+Start each new cast with [the four approved examples](sprite-reference.png). Compare both poses at the same scale. Mandela’s trousers overlap, Jobs has a narrow gap between his ankles, Pelé’s calves sit under the knees and Elizabeth II wears small, close-set heels. Use related shades for the near and far legs. Keep the original figures’ plain faces and stepped throne. Adjust the scenery for contrast and keep the same sprite colours in both themes.
 
 The built-in image generator made the original standing sheet using the person beside the cabin in the supplied reference. The seated sheet uses the standing one as its source. Each original sheet has two rows of eight. Both served as references for [seven more figures](#nineteenth-century-figures) with standing poses in the top row and seated poses in the bottom row. The game ships individual low-resolution indexed PNG files in [public/art/figures/](../public/art/figures/) named `{id}-standing.png` and `{id}-seated.png`. The browser scales them with nearest-neighbour rendering.
 
@@ -303,6 +303,60 @@ Columns from left to right in BOTH rows
 4. Fidel Castro. Adult Cuban leader with warm tan skin, a distinctive full blocky dark beard and olive green field cap with short peak. Plain olive-green military fatigue jacket with chest pockets, black belt, matching green trousers, dark boots. No weapons or accessories.
 Keep the chunky and minimalist style of the supplied sprites. Bodies tall and slim. Work as if each standing figure is only 16 by 46 square pixels across, head only 6 pixels wide, enlarged nearest neighbour. Blank flat rectangular faces with absolutely NO eyes, ears, nose, mouth or expression. Restrained muted palette, large solid areas of flat colour. No detailed decoration. Every seated person faces to the RIGHT with knees bent, feet flat and a hand on the armrest of the same high-backed stepped dark petrol-teal throne with ochre trim, rust upholstery and square armrests as the first image. Preserve that throne's proportions and colours exactly. No lettering, labels, borders, ground, shadows, outlines, gradients, texture, logos, scenery or extra figures. Transparent alpha background.
 ```
+</details>
+
+### 31 December
+
+The [American line-up](american-lineup.png) shows the seven figures in birth order. The first two rows show their original standing and seated sprites. The third shows the pose each figure holds after a correct placement.
+
+Watch the [seven gestures](american-gestures.gif) in sequence. Roosevelt lifts his hat, Hemingway turns a page and Disney holds a strip of film up to the light. Parks settles into a bus seat with her handbag on her lap. Monroe blows a kiss as her wrap lifts behind her. King raises his notes and points to the sky. Presley steps into a wide stance and lifts his microphone to sing.
+
+The [comparison](american-sprite-comparison.png) shows the 29 December references in the top row, the slimmer American portraits in the middle and the final figures at the bottom. Parks, Monroe and Presley are identical in the bottom two rows.
+
+The built-in image generator used the previous American sheet, an earlier version with fuller jackets and the [four approved examples](sprite-reference.png) to revise Roosevelt, Hemingway, Disney and King. Both poses were finished on the original grid. The warmer roll-neck helps Hemingway’s white beard stand out. The shirt collars, lapels and cuffs give each suit its shape.
+
+The [Hemingway comparison](hemingway-comparison.png) shows the final beard on the right. It follows the jaw, leaving his cheek visible and his chin clear of the roll-neck. A few silver pixels distinguish the moustache in both poses.
+
+<details>
+<summary>Built-in image edit for Hemingway’s beard</summary>
+
+```text
+Edit only the little beard on Ernest Hemingway's two existing pixel sprites in image 1. Image 2 shows the game's style. Look at how the beard on Pasteur in the leftmost pair sits along his jaw. Both figures in image 1 are the same man, in plain blank-faced right-facing side profile.
+Replace the large block of white beard with a SHORT, neatly rounded, silver-white beard hugging Hemingway's jaw. Leave the tan cheek visible above it. Angle the beard back from the chin towards the ear so it visibly follows the jawline, with a narrow grey sideburn and a distinct tiny silver moustache just under the nose. Use a few clustered pixels of soft medium silver grey in the shadow and a small warm off-white highlight at the chin. The beard should be trimmed close with a little space above the collar. No white rectangle, no big white patch over the cheek, no pointed tip, no goatee, no long beard. No eyes, no drawn mouth or outline, no strands or added texture. Keep both poses consistent. Use exactly the same blocky 46-pixel character grid as the input. Preserve the original hair, body, jumper, hands, book, trousers, chair and poses exactly. Return just the same two full-length sprites on one transparent image, standing at left, seated at right. No lettering or text.
+```
+
+</details>
+
+<details>
+<summary>Earlier prompt for the four revised pairs</summary>
+
+```text
+Edit the existing Chronicular character sheet in image 1. Select ONLY the first, second, third and sixth columns, and return a single transparent sheet of these FOUR standing and seated pairs. Leave out Rosa Parks, Marilyn Monroe and Elvis Presley because they are finished. Image 2 is the earlier, fuller version, for clothing details, Hemingway's beard and cues to their build. Image 3 is the approved pixel style and proportion reference.
+Keep the soft shading, small heads, side profiles and gentle shapes of image 1. These four men need builds about halfway between images 1 and 2. Give their coats, shoulders, arms and upper legs slightly more substance, about one to two more pixels across the torso on a 46 pixel tall grid. Keep the small feet, leg separation, height, relaxed calm poses, background transparency and stepped thrones. Retain plain profile faces with no eyes or mouths. Restrained clusters of midtones and flat muted colour. No hard outlines. No sharpening, extra highlights, patterns or grain. Everything is simple pixel art.
+Restore these distinctive details to BOTH views. From left to right, four columns:
+1. Franklin D. Roosevelt, medium build. Banded grey fedora, tiny rimmed spectacles, tailored navy suit with a visible ivory shirt collar, a narrow brick-red tie and pale shirt cuff. Thin brown cane in standing view.
+2. Ernest Hemingway, the broadest of the four. A CLEARLY VISIBLE FULL WHITE BEARD AND WHITE MOUSTACHE extend from his cheeks to below the chin, silver-white hair, tan skin. The bright ivory beard is distinct from both his face and his darker oatmeal roll-neck fisherman's jumper. Give the jumper a subtle ribbed collar, waist and cuffs. Brown slacks. Small open oxblood book with cream pages in his hands when standing.
+3. Walt Disney, medium build. Swept dark hair, tiny pencil moustache, warm chestnut suit jacket, clearly visible lapel, cream shirt, thin dark tie, charcoal slacks. Holding a small silver film reel with four openings in standing view like Pelé holds his football in image 3.
+4. Martin Luther King Jr., solid build. Short dark hair and neat moustache on dark brown skin. Charcoal suit with distinct lapels, white shirt, dark tie and shirt cuffs. When standing, gesture gently with one hand while holding light speech notes at his side in the other.
+Lay out as a grid of EXACTLY two rows of four, with even spacing and generous transparent gutters. Top row standing facing RIGHT, heads level and feet on the same baseline. Bottom row the matching four men all seated facing RIGHT with hands in lap on matching high backed stepped dark teal, gold and rust thrones. All eight sprites visible in full. No lettering, borders, captions, ground or shadows.
+```
+
+</details>
+
+Each grid cell takes its colour from the visible area of the source artwork it covers. This preserves muted transitions in hair and fabric. The final [PNG files](../public/art/figures/) have fully opaque or transparent pixels and use the same rendering as the original sprites.
+
+<details>
+<summary>Earlier prompt for the six slimmer pairs</summary>
+
+```text
+Edit this single sheet of historical pixel art sprites for a tiny history quiz.
+Image 1 is the edit target. Redesign only the first SIX pairs. Omit Elvis (seventh pair) from the new sheet. Image 2 is the APPROVED art style, proportions, small heads and natural gentle pixel edges. Image 3 is another example of the style and the reference for layout.
+Match the thin realistic adult body proportions of images 2 and 3 very closely. The figures in image 1 are much TOO CHUNKY. Redraw them with SIGNIFICANTLY slimmer silhouettes, small heads like Steve Jobs and Pelé, compact hair, slender shoulders and hips with breathing room around the arms. Make each head only about one sixth of the total standing height in width. Plain mostly featureless faces, facing right in complete side profile. Relaxed posture, subtly bent elbows, long looking legs, fine distinct calves with little gaps, tiny hands, small matching feet both facing right with toes sticking forward. The queen's fine legs and heels are a good reference for women. No huge clumps of shadow. Use gentle muted colour clusters. One or two subtly different middle shades along edges and between limbs, like the soft detail of Mandela's hair. Handcrafted 46-pixel-high low res game sprite style just like image 2. No digital sharpening, no contour lines, no bright highlights, no black rims, no vector look. Make all six slim with variation in stance.
+This is a wide transparent sprite sheet, in a tidy grid of EXACTLY TWO rows by SIX columns, generous blank space between. All standing figures share the same height at the top, with feet flat on the same baseline. Directly beneath each, the SAME person, same slim profile on the same stepped gold / dark teal / rust historic throne as in image 2. The seated people should have small heads too, knees bent and hands in laps just like image 2. Entire bodies visible, from head to toe.
+The six columns in order, both rows: Franklin D. Roosevelt in grey fedora and navy suit with thin cane and tiny spectacles, Ernest Hemingway white beard cream pullover brown slacks reading a little book with dusky red covers, Walt Disney brown jacket slate grey trousers pencil moustache cradling a silver film reel at his side like Pelé and the ball, Rosa Parks small low hair bun glasses dark teal knee-length dress with little handbag, Marilyn Monroe short blonde curls soft rose evening dress with an ivory stole and delicate heels, Martin Luther King Jr. in dark grey suit with one hand giving a speech gesture and off-white notes held at his side. Standing props only.
+Draw only these 12 sprites, no words, no captions, no borders, no shadows on floor or scenery. Transparent background.
+```
+
 </details>
 
 ## Panorama

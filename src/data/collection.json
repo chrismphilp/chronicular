@@ -1,5 +1,5 @@
 {
-  "size": 50,
+  "size": 57,
   "days": {
     "2026-12-24": [["winston-churchill","Winston Churchill"],["henry-ford","Henry Ford"],["adolf-hitler","Adolf Hitler"],["nikola-tesla","Nikola Tesla"],["florence-nightingale","Florence Nightingale"],["louis-pasteur","Louis Pasteur"],["mahatma-gandhi","Mahatma Gandhi"]],
     "2026-12-25": [["jesus-of-nazareth","Jesus of Nazareth"],["pliny-the-elder","Pliny the Elder"],["herod-the-great","Herod the Great"],["cleopatra-vii","Cleopatra"],["claudius-of-rome","Claudius"],["aristotle-of-stagira","Aristotle"],["caligula-of-rome","Caligula"]],
@@ -7,6 +7,7 @@
     "2026-12-27": [["joan-of-arc","Joan of Arc"],["henry-viii-of-england","Henry VIII"],["michelangelo-buonarroti","Michelangelo"],["elizabeth-i-of-england","Elizabeth I"],["leonardo-da-vinci","Leonardo da Vinci"],["suleiman-i","Suleiman I"],["christopher-columbus","Christopher Columbus"]],
     "2026-12-28": [["muhammad-ali","Muhammad Ali"],["pablo-picasso","Pablo Picasso"],["frida-kahlo","Frida Kahlo"],["agatha-christie","Agatha Christie"],["amelia-earhart","Amelia Earhart"],["marie-curie","Marie Curie"],["charlie-chaplin","Charlie Chaplin"]],
     "2026-12-29": [["freddie-mercury","Freddie Mercury"],["elizabeth-ii-of-the-united-kingdom","Elizabeth II"],["serena-williams","Serena Williams"],["steve-jobs","Steve Jobs"],["nelson-mandela","Nelson Mandela"],["neil-armstrong","Neil Armstrong"],["pele-footballer","Pelé"]],
-    "2026-12-30": [["bob-marley","Bob Marley"],["josephine-de-beauharnais","Empress Joséphine"],["fidel-castro","Fidel Castro"],["camille-pissarro","Camille Pissarro"],["alexander-hamilton","Alexander Hamilton"],["mary-seacole","Mary Seacole"],["marcus-garvey","Marcus Garvey"]]
+    "2026-12-30": [["bob-marley","Bob Marley"],["josephine-de-beauharnais","Empress Joséphine"],["fidel-castro","Fidel Castro"],["camille-pissarro","Camille Pissarro"],["alexander-hamilton","Alexander Hamilton"],["mary-seacole","Mary Seacole"],["marcus-garvey","Marcus Garvey"]],
+    "2026-12-31": [["elvis-presley","Elvis Presley"],["martin-luther-king-jr","Martin Luther King Jr."],["franklin-d-roosevelt","Franklin D. Roosevelt"],["ernest-hemingway","Ernest Hemingway"],["walt-disney","Walt Disney"],["rosa-parks","Rosa Parks"],["marilyn-monroe","Marilyn Monroe"]]
   }
 }
