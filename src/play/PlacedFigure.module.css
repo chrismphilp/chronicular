@@ -106,7 +106,7 @@ label.sprite, .caption button {
 @media (max-width: 650px) and ((min-height: 561px) or (orientation: portrait)) {
   .person { width: 21vw; }
   .sprite { height: min(13vh, 22vw); bottom: 2vh; }
-  .caption { font-size: 20px; }
+  .caption { font-size: min(5.2vw, 20px); }
   .caption strong { font-size: 12px; }
 
   [data-crowded="true"] .person {

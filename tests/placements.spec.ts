@@ -170,6 +170,7 @@ for (const day of [
   "2026-12-31",
   "2027-01-02",
   "2027-01-03",
+  "2027-01-04",
 ]) {
   test(`${day} keeps each figure's pose when inserted out of order`, async ({ page }) => {
     const { cast } = await prepareRound(page, day);
@@ -199,6 +200,31 @@ for (const day of [
     await expect(page.locator('figure [data-placement="hold"]')).toHaveCount(animated.length);
   });
 }
+
+test("the three Renaissance captions stay separate on a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const { cast } = await prepareRound(page, "2027-01-03");
+
+  for (const { gap } of expectedPlacements(cast.slice(0, 3))) {
+    await page.locator("[data-gap]").nth(gap).press("Enter");
+  }
+
+  const names = page.locator("figcaption > span");
+
+  await expect(names).toHaveCount(3);
+  await page.evaluate(() => document.fonts.ready);
+  const [first, middle, last] = await names.evaluateAll((labels) =>
+    labels.map((label) => {
+      const { left, right } = label.getBoundingClientRect();
+
+      return { left, right };
+    })
+  );
+
+  expect(first.right).toBeLessThan(middle.left);
+  expect(middle.right).toBeLessThan(last.left);
+});
 
 test("reduced motion skips the downloads and retains the standing sprite", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

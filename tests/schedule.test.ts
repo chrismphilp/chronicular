@@ -4,11 +4,20 @@ import test from "node:test";
 import { readCatalogue } from "../scripts/catalogue.ts";
 import { spriteKey } from "../src/game/figureId.ts";
 import { drawPuzzle } from "../src/game/draw.ts";
-import { figures } from "../src/game/figures.ts";
+import { figures, type Figure } from "../src/game/figures.ts";
 import { parsePuzzle } from "../src/game/parsePuzzle.ts";
 import { dailyPuzzle } from "../src/game/schedule.ts";
 
 const { puzzles } = readCatalogue();
+
+function nearestBirthGaps(cast: readonly Figure[]) {
+  return cast.slice(1).map(({ yearOfBirth }, index) => {
+    const placed = cast.slice(0, index + 1);
+    const gaps = placed.map((other) => Math.abs(yearOfBirth - other.yearOfBirth));
+
+    return Math.min(...gaps);
+  });
+}
 
 test("all figures in the automatic draw have placement artwork", () => {
   for (const { id, sprites } of figures) {
@@ -89,13 +98,8 @@ test("28 December saves the only close pair for Chaplin at the end", async () =>
       "charlie-chaplin",
     ]
   );
-  const distances = cast
-    .slice(1)
-    .map(({ yearOfBirth }, index) =>
-      Math.min(...cast.slice(0, index + 1).map((other) => Math.abs(yearOfBirth - other.yearOfBirth)))
-    );
 
-  assert.deepEqual(distances, [61, 26, 9, 7, 14, 1]);
+  assert.deepEqual(nearestBirthGaps(cast), [61, 26, 9, 7, 14, 1]);
 });
 
 test("scheduled and automatic clues leave calendar dates and years off the throne", () => {
@@ -195,6 +199,45 @@ test("2 January features seven South Americans born between 1800 and 1980", asyn
     ]
   );
   assert.ok(cast.every(({ yearOfBirth }) => yearOfBirth >= 1800 && yearOfBirth <= 1980));
+});
+
+test("3 January keeps Nostradamus sixth and saves the two-year gap for Catherine", async () => {
+  const { lineup: cast } = await dailyPuzzle("2027-01-03");
+
+  assert.deepEqual(
+    cast.map(({ id }) => id),
+    [
+      "michelangelo-buonarroti",
+      "johannes-gutenberg",
+      "elizabeth-i-of-england",
+      "galileo-galilei",
+      "martin-luther",
+      "michel-de-nostredame",
+      "catherine-of-aragon",
+    ]
+  );
+
+  assert.deepEqual(nearestBirthGaps(cast), [75, 58, 31, 8, 20, 2]);
+});
+
+test("4 January features Asian history and closes with a three-year gap", async () => {
+  const { lineup: cast } = await dailyPuzzle("2027-01-04");
+
+  assert.deepEqual(
+    cast.map(({ id }) => id),
+    [
+      "mao-zedong",
+      "malala-yousafzai",
+      "lee-kuan-yew",
+      "jackie-chan",
+      "indira-gandhi",
+      "hirohito-of-japan",
+      "ho-chi-minh",
+    ]
+  );
+
+  assert.ok(cast.every(({ yearOfBirth }) => yearOfBirth >= 1800 && yearOfBirth <= 2000));
+  assert.deepEqual(nearestBirthGaps(cast), [104, 30, 31, 6, 8, 3]);
 });
 
 test("scheduled days use the whole JSON file in its original order, with real sprites", async () => {

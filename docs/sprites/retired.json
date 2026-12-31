@@ -11,6 +11,26 @@
     "name": "Agrippina the Younger",
     "yearOfBirth": 15
   },
+  "sandro-botticelli": {
+    "name": "Sandro Botticelli",
+    "yearOfBirth": 1445
+  },
+  "niccolo-machiavelli": {
+    "name": "Niccolò Machiavelli",
+    "yearOfBirth": 1469
+  },
+  "nicolaus-copernicus": {
+    "name": "Nicolaus Copernicus",
+    "yearOfBirth": 1473
+  },
+  "ferdinand-magellan": {
+    "name": "Ferdinand Magellan",
+    "yearOfBirth": 1480
+  },
+  "raphael-sanzio": {
+    "name": "Raphael",
+    "yearOfBirth": 1483
+  },
   "joseph-bologne": {
     "name": "Joseph Bologne",
     "yearOfBirth": 1745
@@ -18,6 +38,10 @@
   "pedro-ii-of-brazil": {
     "name": "Pedro II of Brazil",
     "yearOfBirth": 1825
+  },
+  "jose-rizal": {
+    "name": "José Rizal",
+    "yearOfBirth": 1861
   },
   "alberto-santos-dumont": {
     "name": "Alberto Santos-Dumont",
@@ -50,6 +74,10 @@
   "roberto-clemente": {
     "name": "Roberto Clemente",
     "yearOfBirth": 1934
+  },
+  "tenzin-gyatso": {
+    "name": "14th Dalai Lama",
+    "yearOfBirth": 1935
   },
   "isabel-allende-novelist": {
     "name": "Isabel Allende",

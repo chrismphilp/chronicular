@@ -413,6 +413,31 @@ Style locked to the bundled original figures. As if drawn only 46 pixels tall wi
 
 </details>
 
+### 3 January
+
+The [Renaissance line-up](renaissance-lineup.png) reuses Michelangelo and Elizabeth I from [27 December](#27-december), including their placement animations. The [portrait prompts](renaissance-sprites.md) cover the other five pairs. Each pose uses the same 46-pixel grid and at most 16 colours including transparency.
+
+Botticelli, Machiavelli, Raphael and Copernicus remain in the [sprite library](sprites/index.html) for future rounds.
+
+### 4 January
+
+The [Asian history line-up](asian-history-lineup.png) shows the seven pairs in birth order. The [portrait prompts](asian-history-sprites.md) cover the original sheet and the new pairs for Lee Kuan Yew and Jackie Chan. Both poses of José Rizal and the 14th Dalai Lama remain in the [sprite library](sprites/index.html) for future rounds.
+
+### Ferdinand Magellan
+
+Magellan’s [standing](../public/art/figures/ferdinand-magellan-standing.png) and [seated](../public/art/figures/ferdinand-magellan-seated.png) portraits are in reserve. His [birth year is approximate](https://www.npg.org.uk/collections/search/person/mp72990/ferdinand-magellan). Use `"approximate": true` when scheduling him.
+
+In the [placement preview](ferdinand-magellan.gif), he lifts a [mariner’s astrolabe](https://exploration.marinersmuseum.org/object/astrolabe/) by its ring, adjusts the sight with his free hand and holds it at eye level. The [16-frame strip](../public/art/figures/ferdinand-magellan-placement.webp) starts with the supplied standing sprite.
+
+The built-in image generator used the [Renaissance sheet](renaissance-figures.png), [approved portraits](sprite-reference.png) and [3 January line-up](renaissance-lineup.png).
+
+```text
+Edit the first reference, the Chronicular Renaissance sheet, into one pair of static portraits of the Portuguese navigator Ferdinand Magellan. Image 2 shows the approved scale, plain profile faces, posture and original throne. Image 3 shows the colours and proportions of his Renaissance contemporaries. Copy the softly stepped pixel style and proportions of these examples exactly.
+Square transparent PNG. Just TWO large separate pixel sprites side by side. On the left the full-length standing portrait. On the right the matching seated portrait on the same stepped dark teal throne with ochre trim, rust red upholstery and square armrest as the first reference. Both face RIGHT in near profile with noses, knees and feet pointing right. Both share the same baseline. Show the whole of each including cap and shoes, with a wide transparent gap and generous padding on all sides.
+A mature sailor with a low soft black flat cap, dark chestnut hair behind his ear, a full tapered chestnut beard slightly longer at the chin, a simple blank warm tan face, small ivory linen collar behind the beard. Medium build, upright and relaxed. A sea blue-green velvet doublet, muted blue-black sleeveless knee-length overgown with a narrow strip of warm tawny fur trim, brown leather belt, charcoal hose and small worn brown leather shoes. His near elbow bends a little. In his hand a small round brass mariner’s astrolabe, held by the top ring and hanging vertically just in front of his belt. A simple ochre circle with a golden diagonal bar and dark cutouts, about 7 pixels across. Rest it over his knees in the seated pose. Both poses have the same features, costume and colours.
+Work on the original 46-pixel-high grid from image 1. Head including hair about nine pixels wide. Small hands. Slightly lighter nearer leg, narrow gap at ankles. Restrained palette, broad flat shades, very sparse detail, a few intermediate tones at folds and hairline. No eyes or mouth, no outlines, no gradients, no scenery, no shadow or glow, no ground or base, no text. Full alpha transparency around each silhouette.
+```
+
 ## Panorama
 
 ```text

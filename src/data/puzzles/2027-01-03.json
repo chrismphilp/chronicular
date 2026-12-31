@@ -1,0 +1,113 @@
+{
+  "date": "2027-01-03",
+  "lineup": [
+    {
+      "id": "michelangelo-buonarroti",
+      "name": "Michelangelo",
+      "yearOfBirth": 1475,
+      "yearOfDeath": 1564,
+      "facts": [
+        "Carved David from a single block of marble.",
+        "His dome crowns St Peter’s Basilica in Rome.",
+        "He once carved a statue out of snow for the Medici."
+      ],
+      "sprites": {
+        "seated": "/art/figures/michelangelo-seated.png",
+        "standing": "/art/figures/michelangelo-standing.png",
+        "placement": "/art/figures/michelangelo-placement.webp"
+      }
+    },
+    {
+      "id": "johannes-gutenberg",
+      "name": "Johannes Gutenberg",
+      "yearOfBirth": 1400,
+      "approximate": true,
+      "yearOfDeath": 1468,
+      "facts": [
+        "Printed Bibles with reusable metal letters.",
+        "His press made books cheaper across Europe.",
+        "He made mirrors for pilgrims to ‘catch’ blessings."
+      ],
+      "sprites": {
+        "seated": "/art/figures/johannes-gutenberg-seated.png",
+        "standing": "/art/figures/johannes-gutenberg-standing.png"
+      }
+    },
+    {
+      "id": "elizabeth-i-of-england",
+      "name": "Elizabeth I",
+      "yearOfBirth": 1533,
+      "yearOfDeath": 1603,
+      "facts": [
+        "She was England’s last Tudor monarch.",
+        "She granted the East India Company its first charter.",
+        "In one portrait, eyes and ears cover her cloak."
+      ],
+      "sprites": {
+        "seated": "/art/figures/elizabeth-seated.png",
+        "standing": "/art/figures/elizabeth-standing.png",
+        "placement": "/art/figures/elizabeth-placement.webp"
+      }
+    },
+    {
+      "id": "galileo-galilei",
+      "name": "Galileo Galilei",
+      "yearOfBirth": 1564,
+      "yearOfDeath": 1642,
+      "facts": [
+        "Discovered four moons orbiting Jupiter.",
+        "They showed that not everything orbits Earth.",
+        "His middle finger is on display in Florence."
+      ],
+      "sprites": {
+        "seated": "/art/figures/galileo-galilei-seated.png",
+        "standing": "/art/figures/galileo-galilei-standing.png"
+      }
+    },
+    {
+      "id": "martin-luther",
+      "name": "Martin Luther",
+      "yearOfBirth": 1483,
+      "yearOfDeath": 1546,
+      "facts": [
+        "Wrote the 95 Theses challenging the Catholic Church.",
+        "His protest helped spark the Reformation.",
+        "He went into hiding as a knight called George."
+      ],
+      "sprites": {
+        "seated": "/art/figures/martin-luther-seated.png",
+        "standing": "/art/figures/martin-luther-standing.png"
+      }
+    },
+    {
+      "id": "michel-de-nostredame",
+      "name": "Nostradamus",
+      "yearOfBirth": 1503,
+      "yearOfDeath": 1566,
+      "facts": [
+        "Wrote his prophecies in four-line verses.",
+        "France’s queen asked him for her children’s horoscopes.",
+        "He put recipes for cherry jam and hair dye in one book."
+      ],
+      "sprites": {
+        "seated": "/art/figures/michel-de-nostredame-seated.png",
+        "standing": "/art/figures/michel-de-nostredame-standing.png"
+      }
+    },
+    {
+      "id": "catherine-of-aragon",
+      "name": "Catherine of Aragon",
+      "yearOfBirth": 1485,
+      "yearOfDeath": 1536,
+      "facts": [
+        "She was the first of Henry VIII’s six wives.",
+        "As regent, she helped repel a Scottish invasion.",
+        "She sent Henry the Scottish king’s bloodied cloak."
+      ],
+      "sprites": {
+        "seated": "/art/figures/catherine-of-aragon-seated.png",
+        "standing": "/art/figures/catherine-of-aragon-standing.png"
+      }
+    }
+  ]
+}
