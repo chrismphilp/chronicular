@@ -3,7 +3,13 @@ import test from "node:test";
 import { drawPuzzle } from "../src/game/draw.ts";
 import { dailyPuzzle } from "../src/game/schedule.ts";
 import { figures } from "../src/game/figures.ts";
-import { Rules } from "../src/game/puzzle.ts";
+import { Rules, runNumber } from "../src/game/puzzle.ts";
+
+test("daily runs count from the first puzzle, including automatic draws", () => {
+  assert.equal(runNumber("2026-12-24"), 1);
+  assert.equal(runNumber("2027-01-01"), 9);
+  assert.equal(runNumber("2027-06-11"), 170);
+});
 
 test("the featured round presents the seven new figures in play order", async () => {
   const { lineup: cast } = await dailyPuzzle("2026-12-24");

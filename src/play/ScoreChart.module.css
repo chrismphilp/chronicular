@@ -83,11 +83,14 @@
   top: calc(100% + .5em);
 }
 
-.detail {
-  position: absolute;
-  top: .15em;
-  width: 100%;
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
+
+.caption[data-marker-left="true"] { flex-direction: row-reverse; }
+.caption span:first-child { font: 400 1.2em/1.25 var(--pixel); color: var(--accent); }
 
 .chart[data-inspecting="true"] .marker { visibility: hidden; }
 .column[data-selected="true"] { background: var(--grid); }

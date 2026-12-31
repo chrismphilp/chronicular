@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { activate } from "./input";
 import { emptyCounts, emptyGapCounts } from "../src/scores/distribution";
 import type { Submission } from "../src/game/score";
-import type { Puzzle } from "../src/game/puzzle";
+import { runNumber, type Puzzle } from "../src/game/puzzle";
 import { seedCompletion } from "./savedGame";
 
 test("all six first-guess profiles share one score response at a million players", async ({
@@ -107,13 +107,18 @@ test("offline results survive retry and reload without changing the daily receip
 
   await expect(page.getByText("90 / 100 points")).toBeVisible();
   await expect(page.getByRole("timer", { name: "Next puzzle in" })).toBeVisible();
+  const run = `Run #${runNumber(date)}`;
+
+  await expect(page.getByText(run, { exact: true })).toBeVisible();
   await activate(page.getByRole("button", { name: "Retry" }), isMobile);
   const chart = page.getByRole("slider", { name: "Daily score distribution" });
 
+  await expect(chart).toHaveAccessibleDescription(run);
   await expect(chart).toHaveAttribute("aria-valuetext", "90 points · 4 scores");
   await expect(page.getByText("Joint #3 of 6 today")).toBeVisible();
   await chart.press("ArrowRight");
   await expect(chart).toHaveAttribute("aria-valuetext", "95 points · 2 scores");
+  await expect(page.getByText(run, { exact: true })).toBeVisible();
   await expect(page.getByText("90 / 100 points")).toBeVisible();
 
   await page.reload();

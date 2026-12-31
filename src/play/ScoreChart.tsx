@@ -3,11 +3,11 @@ import { Rules } from "@/game/puzzle";
 import { describeScore } from "@/scores/distribution";
 import styles from "./ScoreChart.module.css";
 
-type Props = { points: number; counts: number[] };
+type Props = { run: string; points: number; counts: number[] };
 
 const tickInterval = 25;
 
-export function ScoreChart({ points, counts }: Props) {
+export function ScoreChart({ run, points, counts }: Props) {
   const [selected, select] = useState<number>();
   const peak = Math.max(1, ...counts);
   const value = selected ?? points;
@@ -24,11 +24,10 @@ export function ScoreChart({ points, counts }: Props) {
 
   return (
     <div className={styles.chart} data-inspecting={selected !== undefined}>
-      {selected !== undefined && (
-        <div className={styles.detail} aria-hidden="true">
-          {description}
-        </div>
-      )}
+      <div className={styles.caption} data-marker-left={points < Rules.MaxScore / 2}>
+        <span id="daily-run">{run}</span>
+        {selected !== undefined && <span aria-hidden="true">{description}</span>}
+      </div>
       <div className={styles.plot} aria-hidden="true">
         {counts.map((count, index) => {
           const score = index * Rules.MissCost;
@@ -50,6 +49,7 @@ export function ScoreChart({ points, counts }: Props) {
       <input
         type="range"
         aria-label="Daily score distribution"
+        aria-describedby="daily-run"
         aria-valuetext={description}
         max={Rules.MaxScore}
         step={Rules.MissCost}

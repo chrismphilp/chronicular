@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { closeBirths } from "@/game/dates";
 import type { Figure } from "@/game/figures";
-import { Rules } from "@/game/puzzle";
+import { Rules, runNumber } from "@/game/puzzle";
 import { recap } from "@/game/recap";
 import { formatShareText } from "@/game/share";
 import { score, type GameState } from "@/game/state";
@@ -24,6 +24,7 @@ type Props = {
 export function Results({ game, scores, children }: Props) {
   useRevealResults(scores.status === ScoreStatus.Loading);
   const [selected, setSelected] = useState<Figure>();
+  const run = `Run #${runNumber(game.puzzle.date)}`;
   const points = score(game);
   const comparison = closeBirths(game.timeline);
   const gapCounts = scores.status === ScoreStatus.Ready && scores.gapCounts;
@@ -55,12 +56,19 @@ export function Results({ game, scores, children }: Props) {
             {scores.status === ScoreStatus.Ready && standing(scores.counts, points)}
           </div>
         </div>
-        {scores.status === ScoreStatus.Ready && <ScoreChart points={points} counts={scores.counts} />}
-        {scores.status === ScoreStatus.Loading && <p role="status">Loading today’s scores…</p>}
-        {scores.status === ScoreStatus.Unavailable && (
-          <p role="status">
-            Daily scores unavailable. <button onClick={scores.retry}>Retry</button>
-          </p>
+        {scores.status === ScoreStatus.Ready && (
+          <ScoreChart run={run} points={points} counts={scores.counts} />
+        )}
+        {scores.status !== ScoreStatus.Ready && (
+          <div>
+            <span>{run}</span>
+            {scores.status === ScoreStatus.Loading && <p role="status">Loading today’s scores…</p>}
+            {scores.status === ScoreStatus.Unavailable && (
+              <p role="status">
+                Daily scores unavailable. <button onClick={scores.retry}>Retry</button>
+              </p>
+            )}
+          </div>
         )}
         {comparison && <div className={styles.comparison}>{comparison}</div>}
       </div>

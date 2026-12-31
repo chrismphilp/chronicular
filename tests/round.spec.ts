@@ -72,7 +72,10 @@ test("a retry counts and the final score survives going home and reloading", asy
     return dragTo(page, gap);
   }
 
+  const run = page.getByText(/^Run #\d+$/);
+
   await expect(page.getByRole("meter")).toHaveCount(0);
+  await expect(run).toHaveCount(0);
 
   for (const { person: figure, index, gap } of expectedPlacements(cast)) {
     await expect(page.getByRole("heading", { name: figure.name })).toBeVisible();
@@ -94,15 +97,18 @@ test("a retry counts and the final score survives going home and reloading", asy
 
   await expect(page.getByText("6 on the first try · 1 miss")).toBeVisible();
   await expect(page.getByText("95 / 100 points")).toBeVisible();
+  await expect(run).toBeVisible();
   await expect(page.locator("figcaption strong")).toHaveText(sorted.map(birthYear));
   await expect(page.locator("[data-gap]")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Play again" })).toHaveCount(0);
   await activate(page.getByRole("button", { name: "Chronicular home" }), isMobile);
+  await expect(run).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Play daily" })).toHaveCount(0);
   await activate(page.getByRole("button", { name: "View results" }), isMobile);
   await expect(page.getByText("95 / 100 points")).toBeVisible();
   await page.reload();
   await expect(page.getByText("6 on the first try · 1 miss")).toBeVisible();
+  await expect(run).toBeVisible();
   await expect(page.getByText("95 / 100 points")).toBeVisible();
   await expect(page.locator("figcaption strong")).toHaveText(sorted.map(birthYear));
   await expect(page.getByRole("timer", { name: "Next puzzle in" })).toBeVisible();
