@@ -1,5 +1,5 @@
 {
-  "size": 76,
+  "size": 83,
   "days": {
     "2026-12-24": [["winston-churchill","Winston Churchill"],["henry-ford","Henry Ford"],["adolf-hitler","Adolf Hitler"],["nikola-tesla","Nikola Tesla"],["florence-nightingale","Florence Nightingale"],["louis-pasteur","Louis Pasteur"],["mahatma-gandhi","Mahatma Gandhi"]],
     "2026-12-25": [["jesus-of-nazareth","Jesus of Nazareth"],["pliny-the-elder","Pliny the Elder"],["herod-the-great","Herod the Great"],["cleopatra-vii","Cleopatra"],["claudius-of-rome","Claudius"],["aristotle-of-stagira","Aristotle"],["caligula-of-rome","Caligula"]],
@@ -11,6 +11,7 @@
     "2026-12-31": [["elvis-presley","Elvis Presley"],["martin-luther-king-jr","Martin Luther King Jr."],["franklin-d-roosevelt","Franklin D. Roosevelt"],["ernest-hemingway","Ernest Hemingway"],["walt-disney","Walt Disney"],["rosa-parks","Rosa Parks"],["marilyn-monroe","Marilyn Monroe"]],
     "2027-01-02": [["ronaldo-nazario","Ronaldo Nazário"],["augusto-pinochet","Augusto Pinochet"],["che-guevara","Che Guevara"],["pablo-escobar","Pablo Escobar"],["diego-maradona","Diego Maradona"],["hugo-chavez","Hugo Chávez"],["eva-peron","Eva Perón"]],
     "2027-01-03": [["michelangelo-buonarroti","Michelangelo"],["johannes-gutenberg","Johannes Gutenberg"],["elizabeth-i-of-england","Elizabeth I"],["galileo-galilei","Galileo Galilei"],["martin-luther","Martin Luther"],["michel-de-nostredame","Nostradamus"],["catherine-of-aragon","Catherine of Aragon"]],
-    "2027-01-04": [["mao-zedong","Mao Zedong"],["malala-yousafzai","Malala Yousafzai"],["lee-kuan-yew","Lee Kuan Yew"],["jackie-chan","Jackie Chan"],["indira-gandhi","Indira Gandhi"],["hirohito-of-japan","Emperor Hirohito"],["ho-chi-minh","Ho Chi Minh"]]
+    "2027-01-04": [["mao-zedong","Mao Zedong"],["malala-yousafzai","Malala Yousafzai"],["lee-kuan-yew","Lee Kuan Yew"],["jackie-chan","Jackie Chan"],["indira-gandhi","Indira Gandhi"],["hirohito-of-japan","Emperor Hirohito"],["ho-chi-minh","Ho Chi Minh"]],
+    "2027-01-05": [["diana-princess-of-wales","Princess Diana"],["greta-thunberg","Greta Thunberg"],["angela-merkel","Angela Merkel"],["simone-biles","Simone Biles"],["jk-rowling","J.K. Rowling"],["whitney-houston","Whitney Houston"],["michelle-obama","Michelle Obama"]]
   }
 }

@@ -240,6 +240,26 @@ test("4 January features Asian history and closes with a three-year gap", async 
   assert.deepEqual(nearestBirthGaps(cast), [104, 30, 31, 6, 8, 3]);
 });
 
+test("5 January features seven women and narrows to a one-year gap", async () => {
+  const { lineup: cast } = await dailyPuzzle("2027-01-05");
+
+  assert.deepEqual(
+    cast.map(({ id }) => id),
+    [
+      "diana-princess-of-wales",
+      "greta-thunberg",
+      "angela-merkel",
+      "simone-biles",
+      "jk-rowling",
+      "whitney-houston",
+      "michelle-obama",
+    ]
+  );
+
+  assert.ok(cast.every(({ yearOfBirth }) => yearOfBirth >= 1950 && yearOfBirth <= 2025));
+  assert.deepEqual(nearestBirthGaps(cast), [42, 7, 6, 4, 2, 1]);
+});
+
 test("scheduled days use the whole JSON file in its original order, with real sprites", async () => {
   for (const { date } of puzzles) {
     const puzzle = await dailyPuzzle(date);

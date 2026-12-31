@@ -423,6 +423,10 @@ Botticelli, Machiavelli, Raphael and Copernicus remain in the [sprite library](s
 
 The [Asian history line-up](asian-history-lineup.png) shows the seven pairs in birth order. The [portrait prompts](asian-history-sprites.md) cover the original sheet and the new pairs for Lee Kuan Yew and Jackie Chan. Both poses of José Rizal and the 14th Dalai Lama remain in the [sprite library](sprites/index.html) for future rounds.
 
+### 5 January
+
+The [seven women](women-lineup.png) appear in birth order. Princess Diana keeps her original portraits and [placement animation](../public/art/figures/diana-princess-of-wales-placement.webp). The [portrait prompts](women-sprites.md) cover the original sheet and Whitney Houston. Rihanna’s portraits remain in the [sprite library](sprites/index.html).
+
 ### Ferdinand Magellan
 
 Magellan’s [standing](../public/art/figures/ferdinand-magellan-standing.png) and [seated](../public/art/figures/ferdinand-magellan-seated.png) portraits are in reserve. His [birth year is approximate](https://www.npg.org.uk/collections/search/person/mp72990/ferdinand-magellan). Use `"approximate": true` when scheduling him.

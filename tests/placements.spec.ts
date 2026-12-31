@@ -171,6 +171,7 @@ for (const day of [
   "2027-01-02",
   "2027-01-03",
   "2027-01-04",
+  "2027-01-05",
 ]) {
   test(`${day} keeps each figure's pose when inserted out of order`, async ({ page }) => {
     const { cast } = await prepareRound(page, day);
