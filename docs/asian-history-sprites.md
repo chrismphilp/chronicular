@@ -1,4 +1,4 @@
-# Asian history portraits for 4 January
+# Asian history portraits for 3 January
 
 The [line-up](asian-history-lineup.png) shows both poses in birth order. The individual sprites use the original 46-pixel grid and shared throne.
 

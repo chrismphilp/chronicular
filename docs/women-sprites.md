@@ -1,10 +1,10 @@
-# Portraits for 5 January
+# Portraits for 4 January
 
 The [line-up](women-lineup.png) shows the seven women in birth order. Princess Diana uses her existing standing and seated portraits and placement strip. Each of the six new pairs uses the original stepped throne and the same 46-pixel grid. Each indexed PNG has at most 16 colours including transparency.
 
 ## Whitney Houston
 
-The built-in image generator used the [approved portraits](sprite-reference.png), the original 5 January line-up and the [American line-up](american-lineup.png). The purple dress and drop earring come from [I Wanna Dance with Somebody](https://www.whitneyhouston.com/news/whitney-houstons-legacy-honored-with-new-barbie-doll-that-was-20-years-in-the-making-exclusive/).
+The built-in image generator used the [approved portraits](sprite-reference.png), the original 4 January line-up and the [American line-up](american-lineup.png). The purple dress and drop earring come from [I Wanna Dance with Somebody](https://www.whitneyhouston.com/news/whitney-houstons-legacy-honored-with-new-barbie-doll-that-was-20-years-in-the-making-exclusive/).
 
 ```text
 Edit the first image, a row of static Chronicular pixel portraits. Replace the four pairs with just ONE new pair of portraits of Whitney Houston, in place of the pair for Elizabeth. Remove all text. Keep the exact style, the square pixel grid, and the original throne. The second reference is the line-up of women she will join. The first two rows of the third reference show the right scale, muted colours, clothing and the size of a hand holding an object.

@@ -2,111 +2,106 @@
   "date": "2027-01-03",
   "lineup": [
     {
-      "id": "michelangelo-buonarroti",
-      "name": "Michelangelo",
-      "yearOfBirth": 1475,
-      "yearOfDeath": 1564,
+      "id": "mao-zedong",
+      "name": "Mao Zedong",
+      "yearOfBirth": 1893,
+      "yearOfDeath": 1976,
       "facts": [
-        "Carved David from a single block of marble.",
-        "His dome crowns St Peter’s Basilica in Rome.",
-        "He once carved a statue out of snow for the Medici."
+        "Led China’s Communist revolution.",
+        "Millions starved during his Great Leap Forward.",
+        "His war on sparrows let insects ravage China’s crops."
       ],
       "sprites": {
-        "seated": "/art/figures/michelangelo-seated.png",
-        "standing": "/art/figures/michelangelo-standing.png",
-        "placement": "/art/figures/michelangelo-placement.webp"
+        "seated": "/art/figures/mao-zedong-seated.png",
+        "standing": "/art/figures/mao-zedong-standing.png"
       }
     },
     {
-      "id": "johannes-gutenberg",
-      "name": "Johannes Gutenberg",
-      "yearOfBirth": 1400,
-      "approximate": true,
-      "yearOfDeath": 1468,
+      "id": "malala-yousafzai",
+      "name": "Malala Yousafzai",
+      "yearOfBirth": 1997,
       "facts": [
-        "Printed Bibles with reusable metal letters.",
-        "His press made books cheaper across Europe.",
-        "He made mirrors for pilgrims to ‘catch’ blessings."
+        "Blogged anonymously for the BBC about Taliban rule.",
+        "She and her father set up a fund for girls’ education.",
+        "At 15, she survived being shot in the head by the Taliban."
       ],
       "sprites": {
-        "seated": "/art/figures/johannes-gutenberg-seated.png",
-        "standing": "/art/figures/johannes-gutenberg-standing.png"
+        "seated": "/art/figures/malala-yousafzai-seated.png",
+        "standing": "/art/figures/malala-yousafzai-standing.png"
       }
     },
     {
-      "id": "elizabeth-i-of-england",
-      "name": "Elizabeth I",
-      "yearOfBirth": 1533,
-      "yearOfDeath": 1603,
+      "id": "lee-kuan-yew",
+      "name": "Lee Kuan Yew",
+      "yearOfBirth": 1923,
+      "yearOfDeath": 2015,
       "facts": [
-        "She was England’s last Tudor monarch.",
-        "She granted the East India Company its first charter.",
-        "In one portrait, eyes and ears cover her cloak."
+        "Served as Singapore’s first prime minister.",
+        "He helped make Singapore a global financial centre.",
+        "At 18, he escaped execution by hiding until the guards changed shifts."
       ],
       "sprites": {
-        "seated": "/art/figures/elizabeth-seated.png",
-        "standing": "/art/figures/elizabeth-standing.png",
-        "placement": "/art/figures/elizabeth-placement.webp"
+        "seated": "/art/figures/lee-kuan-yew-seated.png",
+        "standing": "/art/figures/lee-kuan-yew-standing.png"
       }
     },
     {
-      "id": "galileo-galilei",
-      "name": "Galileo Galilei",
-      "yearOfBirth": 1564,
-      "yearOfDeath": 1642,
+      "id": "jackie-chan",
+      "name": "Jackie Chan",
+      "yearOfBirth": 1954,
       "facts": [
-        "Discovered four moons orbiting Jupiter.",
-        "They showed that not everything orbits Earth.",
-        "His middle finger is on display in Florence."
+        "Mixed kung fu with slapstick in his Hong Kong films.",
+        "His film Drunken Master helped inspire Dragon Ball.",
+        "A failed stunt left him with a plastic plug in his skull."
       ],
       "sprites": {
-        "seated": "/art/figures/galileo-galilei-seated.png",
-        "standing": "/art/figures/galileo-galilei-standing.png"
+        "seated": "/art/figures/jackie-chan-seated.png",
+        "standing": "/art/figures/jackie-chan-standing.png"
       }
     },
     {
-      "id": "martin-luther",
-      "name": "Martin Luther",
-      "yearOfBirth": 1483,
-      "yearOfDeath": 1546,
+      "id": "indira-gandhi",
+      "name": "Indira Gandhi",
+      "yearOfBirth": 1917,
+      "yearOfDeath": 1984,
       "facts": [
-        "Wrote the 95 Theses challenging the Catholic Church.",
-        "His protest helped spark the Reformation.",
-        "He went into hiding as a knight called George."
+        "Became India’s first female prime minister.",
+        "She helped Bangladesh win independence from Pakistan.",
+        "Two of her own bodyguards assassinated her."
       ],
       "sprites": {
-        "seated": "/art/figures/martin-luther-seated.png",
-        "standing": "/art/figures/martin-luther-standing.png"
+        "seated": "/art/figures/indira-gandhi-seated.png",
+        "standing": "/art/figures/indira-gandhi-standing.png"
       }
     },
     {
-      "id": "michel-de-nostredame",
-      "name": "Nostradamus",
-      "yearOfBirth": 1503,
-      "yearOfDeath": 1566,
+      "id": "hirohito-of-japan",
+      "name": "Emperor Hirohito",
+      "yearOfBirth": 1901,
+      "yearOfDeath": 1989,
       "facts": [
-        "Wrote his prophecies in four-line verses.",
-        "France’s queen asked him for her children’s horoscopes.",
-        "He put recipes for cherry jam and hair dye in one book."
+        "Reigned over Japan during the Second World War.",
+        "Most of Japan first heard his voice as he announced defeat.",
+        "Rebel soldiers stormed his palace to seize the recording."
       ],
       "sprites": {
-        "seated": "/art/figures/michel-de-nostredame-seated.png",
-        "standing": "/art/figures/michel-de-nostredame-standing.png"
+        "seated": "/art/figures/hirohito-of-japan-seated.png",
+        "standing": "/art/figures/hirohito-of-japan-standing.png"
       }
     },
     {
-      "id": "catherine-of-aragon",
-      "name": "Catherine of Aragon",
-      "yearOfBirth": 1485,
-      "yearOfDeath": 1536,
+      "id": "ho-chi-minh",
+      "name": "Ho Chi Minh",
+      "yearOfBirth": 1890,
+      "yearOfDeath": 1969,
       "facts": [
-        "She was the first of Henry VIII’s six wives.",
-        "As regent, she helped repel a Scottish invasion.",
-        "She sent Henry the Scottish king’s bloodied cloak."
+        "Led Vietnam’s fight for independence from France.",
+        "Saigon was renamed in his honour.",
+        "He spied on Japan for the US under the codename “Lucius”."
       ],
       "sprites": {
-        "seated": "/art/figures/catherine-of-aragon-seated.png",
-        "standing": "/art/figures/catherine-of-aragon-standing.png"
+        "seated": "/art/figures/ho-chi-minh-seated.png",
+        "standing": "/art/figures/ho-chi-minh-standing.png"
       }
     }
   ]

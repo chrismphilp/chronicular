@@ -1,10 +1,10 @@
-# Renaissance portraits for 3 January
+# Renaissance portraits for 2 January
 
 The [line-up](renaissance-lineup.png) shows both poses in birth order. The built-in image generator used the [27 December sheet](renaissance-figures.png) and [approved portraits](sprite-reference.png) as its first two references for all three sheets. Each portrait was sampled on a 46-pixel grid before restoring the shared throne and matching the colours across poses.
 
 ## Nostradamus
 
-The third reference was the 3 January line-up with Machiavelli. The ivory quill and parchment should be visible in both poses.
+The third reference was the 2 January line-up with Machiavelli. The ivory quill and parchment should be visible in both poses.
 
 ```text
 Edit image 1, the two-row Chronicular Renaissance sprite sheet, into a single pair of static portraits for Nostradamus, the French astrologer and physician. Match the original pixel art, tiny scale and throne exactly. Image 2 is a reference for proportions and how little facial detail to show. Image 3 shows the other Renaissance figures he belongs with.
@@ -15,7 +15,7 @@ Work on the 46-pixel-high grid of image 1 with a head only 8 to 10 pixels wide. 
 
 ## Martin Luther, Catherine of Aragon and Galileo Galilei
 
-The third reference was the first 3 January line-up. At game size, check the open pages of Luther’s Bible, the gold trim on Catherine’s hood and the brass rings on Galileo’s telescope.
+The third reference was the first 2 January line-up. At game size, check the open pages of Luther’s Bible, the gold trim on Catherine’s hood and the brass rings on Galileo’s telescope.
 
 ```text
 Edit the first reference, a two-row Chronicular sprite sheet. Change the cast to exactly THREE Renaissance figures. Match the original proportions, soft blocks of flat colour, blank faces, tiny right-facing profile poses and the same throne. Image 2 shows approved head size, posture and shading. Image 3 shows the current wardrobe and scale. This is one single sheet of static pixel game portraits, with no writing or labels.

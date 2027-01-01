@@ -183,8 +183,8 @@ test("New Year’s Eve opens with Elvis and keeps all seven US births within 187
   assert.ok(cast.every(({ sprites }) => sprites.placement));
 });
 
-test("2 January features seven South Americans born between 1800 and 1980", async () => {
-  const { lineup: cast } = await dailyPuzzle("2027-01-02");
+test("1 January features seven South Americans born between 1800 and 1980", async () => {
+  const { lineup: cast } = await dailyPuzzle("2027-01-01");
 
   assert.deepEqual(
     cast.map(({ id }) => id),
@@ -201,8 +201,8 @@ test("2 January features seven South Americans born between 1800 and 1980", asyn
   assert.ok(cast.every(({ yearOfBirth }) => yearOfBirth >= 1800 && yearOfBirth <= 1980));
 });
 
-test("3 January keeps Nostradamus sixth and saves the two-year gap for Catherine", async () => {
-  const { lineup: cast } = await dailyPuzzle("2027-01-03");
+test("2 January keeps Nostradamus sixth and saves the two-year gap for Catherine", async () => {
+  const { lineup: cast } = await dailyPuzzle("2027-01-02");
 
   assert.deepEqual(
     cast.map(({ id }) => id),
@@ -220,8 +220,8 @@ test("3 January keeps Nostradamus sixth and saves the two-year gap for Catherine
   assert.deepEqual(nearestBirthGaps(cast), [75, 58, 31, 8, 20, 2]);
 });
 
-test("4 January features Asian history and closes with a three-year gap", async () => {
-  const { lineup: cast } = await dailyPuzzle("2027-01-04");
+test("3 January features Asian history and closes with a three-year gap", async () => {
+  const { lineup: cast } = await dailyPuzzle("2027-01-03");
 
   assert.deepEqual(
     cast.map(({ id }) => id),
@@ -240,8 +240,8 @@ test("4 January features Asian history and closes with a three-year gap", async 
   assert.deepEqual(nearestBirthGaps(cast), [104, 30, 31, 6, 8, 3]);
 });
 
-test("5 January features seven women and narrows to a one-year gap", async () => {
-  const { lineup: cast } = await dailyPuzzle("2027-01-05");
+test("4 January features seven women and narrows to a one-year gap", async () => {
+  const { lineup: cast } = await dailyPuzzle("2027-01-04");
 
   assert.deepEqual(
     cast.map(({ id }) => id),

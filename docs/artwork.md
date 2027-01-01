@@ -361,7 +361,7 @@ Draw only these 12 sprites, no words, no captions, no borders, no shadows on flo
 
 ### South America
 
-The [2 January line-up](south-american-lineup.png) pairs the standing and seated portraits in birth order. The built-in image generator used the [modern sheet](modern-figures.png), [approved portraits](sprite-reference.png) and [US line-up](american-lineup.png) for the original seven. The four-person sheet used the original South American line-up as its third reference. Each pose was sampled on a 46-pixel grid and indexed to at most 16 colours including transparency. The final pass restored the shared throne and refined details such as Pinochet’s dark glasses and Ronaldo’s Golden Boot.
+The [1 January line-up](south-american-lineup.png) pairs the standing and seated portraits in birth order. The built-in image generator used the [modern sheet](modern-figures.png), [approved portraits](sprite-reference.png) and [US line-up](american-lineup.png) for the original seven. The four-person sheet used the original South American line-up as its third reference. Each pose was sampled on a 46-pixel grid and indexed to at most 16 colours including transparency. The final pass restored the shared throne and refined details such as Pinochet’s dark glasses and Ronaldo’s Golden Boot.
 
 Both poses of Pedro II, Alberto Santos-Dumont, Isabel Allende, Shakira and Gabriela Mistral remain in the [sprite library](sprites/index.html).
 
@@ -413,17 +413,17 @@ Style locked to the bundled original figures. As if drawn only 46 pixels tall wi
 
 </details>
 
-### 3 January
+### 2 January
 
 The [Renaissance line-up](renaissance-lineup.png) reuses Michelangelo and Elizabeth I from [27 December](#27-december), including their placement animations. The [portrait prompts](renaissance-sprites.md) cover the other five pairs. Each pose uses the same 46-pixel grid and at most 16 colours including transparency.
 
 Botticelli, Machiavelli, Raphael and Copernicus remain in the [sprite library](sprites/index.html) for future rounds.
 
-### 4 January
+### 3 January
 
 The [Asian history line-up](asian-history-lineup.png) shows the seven pairs in birth order. The [portrait prompts](asian-history-sprites.md) cover the original sheet and the new pairs for Lee Kuan Yew and Jackie Chan. Both poses of José Rizal and the 14th Dalai Lama remain in the [sprite library](sprites/index.html) for future rounds.
 
-### 5 January
+### 4 January
 
 The [seven women](women-lineup.png) appear in birth order. Princess Diana keeps her original portraits and [placement animation](../public/art/figures/diana-princess-of-wales-placement.webp). The [portrait prompts](women-sprites.md) cover the original sheet and Whitney Houston. Rihanna’s portraits remain in the [sprite library](sprites/index.html).
 
@@ -433,7 +433,7 @@ Magellan’s [standing](../public/art/figures/ferdinand-magellan-standing.png) a
 
 In the [placement preview](ferdinand-magellan.gif), he lifts a [mariner’s astrolabe](https://exploration.marinersmuseum.org/object/astrolabe/) by its ring, adjusts the sight with his free hand and holds it at eye level. The [16-frame strip](../public/art/figures/ferdinand-magellan-placement.webp) starts with the supplied standing sprite.
 
-The built-in image generator used the [Renaissance sheet](renaissance-figures.png), [approved portraits](sprite-reference.png) and [3 January line-up](renaissance-lineup.png).
+The built-in image generator used the [Renaissance sheet](renaissance-figures.png), [approved portraits](sprite-reference.png) and [2 January line-up](renaissance-lineup.png).
 
 ```text
 Edit the first reference, the Chronicular Renaissance sheet, into one pair of static portraits of the Portuguese navigator Ferdinand Magellan. Image 2 shows the approved scale, plain profile faces, posture and original throne. Image 3 shows the colours and proportions of his Renaissance contemporaries. Copy the softly stepped pixel style and proportions of these examples exactly.

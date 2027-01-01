@@ -2,107 +2,111 @@
   "date": "2027-01-02",
   "lineup": [
     {
-      "id": "ronaldo-nazario",
-      "name": "Ronaldo Nazário",
-      "yearOfBirth": 1976,
+      "id": "michelangelo-buonarroti",
+      "name": "Michelangelo",
+      "yearOfBirth": 1475,
+      "yearOfDeath": 1564,
       "facts": [
-        "Scored 15 goals in 19 World Cup matches.",
-        "Two of those goals beat Germany in the final.",
-        "He cut his hair to distract the press from a leg injury."
+        "Carved David from a single block of marble.",
+        "His dome crowns St Peter’s Basilica in Rome.",
+        "He once carved a statue out of snow for the Medici."
       ],
       "sprites": {
-        "seated": "/art/figures/ronaldo-nazario-seated.png",
-        "standing": "/art/figures/ronaldo-nazario-standing.png"
+        "seated": "/art/figures/michelangelo-seated.png",
+        "standing": "/art/figures/michelangelo-standing.png",
+        "placement": "/art/figures/michelangelo-placement.webp"
       }
     },
     {
-      "id": "augusto-pinochet",
-      "name": "Augusto Pinochet",
-      "yearOfBirth": 1915,
-      "yearOfDeath": 2006,
+      "id": "johannes-gutenberg",
+      "name": "Johannes Gutenberg",
+      "yearOfBirth": 1400,
+      "approximate": true,
+      "yearOfDeath": 1468,
       "facts": [
-        "Led Chile’s military coup against Salvador Allende.",
-        "His regime tortured thousands of political prisoners.",
-        "He said he wore dark glasses to hide his lies."
+        "Printed Bibles with reusable metal letters.",
+        "His press made books cheaper across Europe.",
+        "He made mirrors for pilgrims to ‘catch’ blessings."
       ],
       "sprites": {
-        "seated": "/art/figures/augusto-pinochet-seated.png",
-        "standing": "/art/figures/augusto-pinochet-standing.png"
+        "seated": "/art/figures/johannes-gutenberg-seated.png",
+        "standing": "/art/figures/johannes-gutenberg-standing.png"
       }
     },
     {
-      "id": "che-guevara",
-      "name": "Che Guevara",
-      "yearOfBirth": 1928,
-      "yearOfDeath": 1967,
+      "id": "elizabeth-i-of-england",
+      "name": "Elizabeth I",
+      "yearOfBirth": 1533,
+      "yearOfDeath": 1603,
       "facts": [
-        "Joined Fidel Castro’s rebels as their doctor.",
-        "He helped overthrow Cuba’s dictator, Fulgencio Batista.",
-        "His famous T-shirt portrait was taken at a funeral."
+        "She was England’s last Tudor monarch.",
+        "She granted the East India Company its first charter.",
+        "In one portrait, eyes and ears cover her cloak."
       ],
       "sprites": {
-        "seated": "/art/figures/che-guevara-seated.png",
-        "standing": "/art/figures/che-guevara-standing.png"
+        "seated": "/art/figures/elizabeth-seated.png",
+        "standing": "/art/figures/elizabeth-standing.png",
+        "placement": "/art/figures/elizabeth-placement.webp"
       }
     },
     {
-      "id": "pablo-escobar",
-      "name": "Pablo Escobar",
-      "yearOfBirth": 1949,
-      "yearOfDeath": 1993,
+      "id": "galileo-galilei",
+      "name": "Galileo Galilei",
+      "yearOfBirth": 1564,
+      "yearOfDeath": 1642,
       "facts": [
-        "Led Colombia’s Medellín cocaine cartel.",
-        "His cartel took in an estimated $420 million a week.",
-        "Colombia’s wild hippos descend from four in his zoo."
+        "Discovered four moons orbiting Jupiter.",
+        "They showed that not everything orbits Earth.",
+        "His middle finger is on display in Florence."
       ],
       "sprites": {
-        "seated": "/art/figures/pablo-escobar-seated.png",
-        "standing": "/art/figures/pablo-escobar-standing.png"
+        "seated": "/art/figures/galileo-galilei-seated.png",
+        "standing": "/art/figures/galileo-galilei-standing.png"
       }
     },
     {
-      "id": "diego-maradona",
-      "name": "Diego Maradona",
-      "yearOfBirth": 1960,
-      "yearOfDeath": 2020,
+      "id": "martin-luther",
+      "name": "Martin Luther",
+      "yearOfBirth": 1483,
+      "yearOfDeath": 1546,
       "facts": [
-        "Captained Argentina to World Cup victory.",
-        "He led Napoli to their first Italian league title.",
-        "His “Hand of God” shirt sold for over £7 million."
+        "Wrote the 95 Theses challenging the Catholic Church.",
+        "His protest helped spark the Reformation.",
+        "He went into hiding as a knight called George."
       ],
       "sprites": {
-        "seated": "/art/figures/diego-maradona-seated.png",
-        "standing": "/art/figures/diego-maradona-standing.png"
+        "seated": "/art/figures/martin-luther-seated.png",
+        "standing": "/art/figures/martin-luther-standing.png"
       }
     },
     {
-      "id": "hugo-chavez",
-      "name": "Hugo Chávez",
-      "yearOfBirth": 1954,
-      "yearOfDeath": 2013,
+      "id": "michel-de-nostredame",
+      "name": "Nostradamus",
+      "yearOfBirth": 1503,
+      "yearOfDeath": 1566,
       "facts": [
-        "Led a failed coup before winning Venezuela’s presidency.",
-        "He regained power two days after the army ousted him.",
-        "Fidel Castro fielded professionals in wigs to beat him at baseball."
+        "Wrote his prophecies in four-line verses.",
+        "France’s queen asked him for her children’s horoscopes.",
+        "He put recipes for cherry jam and hair dye in one book."
       ],
       "sprites": {
-        "seated": "/art/figures/hugo-chavez-seated.png",
-        "standing": "/art/figures/hugo-chavez-standing.png"
+        "seated": "/art/figures/michel-de-nostredame-seated.png",
+        "standing": "/art/figures/michel-de-nostredame-standing.png"
       }
     },
     {
-      "id": "eva-peron",
-      "name": "Eva Perón",
-      "yearOfBirth": 1919,
-      "yearOfDeath": 1952,
+      "id": "catherine-of-aragon",
+      "name": "Catherine of Aragon",
+      "yearOfBirth": 1485,
+      "yearOfDeath": 1536,
       "facts": [
-        "Went from radio actress to Argentina’s first lady.",
-        "She helped win the vote for Argentine women.",
-        "Madonna changed costume 85 times to play her in Evita."
+        "She was the first of Henry VIII’s six wives.",
+        "As regent, she helped repel a Scottish invasion.",
+        "She sent Henry the Scottish king’s bloodied cloak."
       ],
       "sprites": {
-        "seated": "/art/figures/eva-peron-seated.png",
-        "standing": "/art/figures/eva-peron-standing.png"
+        "seated": "/art/figures/catherine-of-aragon-seated.png",
+        "standing": "/art/figures/catherine-of-aragon-standing.png"
       }
     }
   ]

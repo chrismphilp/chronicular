@@ -111,9 +111,9 @@ The [New Year’s Eve puzzle](../src/data/puzzles/2026-12-31.json) opens with El
 | Martin Luther King Jr. | 1929–1968 | Georgia | [National Park Service](https://www.nps.gov/mlkm/learn/historyculture/people.htm) · [The campaign in Selma](https://kinginstitute.stanford.edu/voting-rights-act-1965) · [Grammy for Best Spoken Word Recording](https://www.grammy.com/awards/categories/best-spoken-word-recording/1971/) |
 | Elvis Presley | 1935–1977 | Mississippi | [Biography and songs](https://www.biography.com/musicians/elvis-presley) · [UK number ones](https://www.officialcharts.com/chart-news/artists-with-the-most-number-1-singles-on-the-uk-chart__23765/) · [Paul McCartney on “Heartbreak Hotel”](https://www.paulmccartney.com/news/you-gave-me-the-answer-jacob-from-barcelona-asks) · [His three Grammys](https://www.graceland.com/elvis-faq) |
 
-## 2 January
+## 1 January
 
-The [South American round](../src/data/puzzles/2027-01-02.json) opens with Ronaldo Nazário and Augusto Pinochet. The table lists the seven figures in birth order.
+The [South American round](../src/data/puzzles/2027-01-01.json) opens with Ronaldo Nazário and Augusto Pinochet. The table lists the seven figures in birth order.
 
 | Figure | Years | Born in | References |
 | --- | --- | --- | --- |
@@ -125,9 +125,9 @@ The [South American round](../src/data/puzzles/2027-01-02.json) opens with Ronal
 | Diego Maradona | 1960–2020 | Argentina | [UEFA biography](https://www.uefa.com/news-media/news/01ea-0f86040f18ef-f9e5e31f14d0-1000--maradona-celebrating-50th-birthday/) · [FIFA on Argentina and Napoli](https://publications.fifa.com/en/annual-report-2020/obituaries-20/) · [Shirt auction](https://www.skysports.com/football/news/12605396/diego-maradona-s-hand-of-god-shirt-sells-for-more-than-7m-at-auction) |
 | Ronaldo Nazário | 1976 | Brazil | [FIFA profile](https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/march-30-countdown-76-days-2935205) · [Final against Germany](https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026/articles/seis-herois-das-finais-das-copas-do-mundo) · [Haircut](https://indianexpress.com/article/sports/football/ronaldo-reveals-reason-behind-his-unique-hairstyle-in-world-cup-2002-5106261/) |
 
-## 3 January
+## 2 January
 
-The [Renaissance round](../src/data/puzzles/2027-01-03.json) opens with Michelangelo. The table follows birth order. Gutenberg’s birth year is an estimate.
+The [Renaissance round](../src/data/puzzles/2027-01-02.json) opens with Michelangelo. The table follows birth order. Gutenberg’s birth year is an estimate.
 
 | Figure | Years | References |
 | --- | --- | --- |
@@ -139,9 +139,9 @@ The [Renaissance round](../src/data/puzzles/2027-01-03.json) opens with Michelan
 | Elizabeth I | 1533–1603 | [The last Tudor monarch](https://www.royal.uk/elizabeth-i) · [East India Company charter](https://searcharchives.bl.uk/catalog/036-000178601) · [The Rainbow Portrait](https://www.hrp.org.uk/hampton-court-palace/history-and-stories/elizabeth-i/) |
 | Galileo Galilei | 1564–1642 | [Royal Museums Greenwich](https://www.rmg.co.uk/collections/objects/rmgc-object-14174) · [Jupiter’s moons](https://www.nasa.gov/history/410-years-ago-galileo-discovers-jupiters-moons/) · [The finger at the Museo Galileo](https://catalogue.museogalileo.it/object/MiddleFingerGalileosRightHand.html) |
 
-## 4 January
+## 3 January
 
-The [Asian history round](../src/data/puzzles/2027-01-04.json) opens with Mao Zedong. The table follows birth order.
+The [Asian history round](../src/data/puzzles/2027-01-03.json) opens with Mao Zedong. The table follows birth order.
 
 | Figure | Years | References |
 | --- | --- | --- |
@@ -153,9 +153,9 @@ The [Asian history round](../src/data/puzzles/2027-01-04.json) opens with Mao Ze
 | Jackie Chan | 1954– | [Early life and films](https://www.acmi.net.au/creators/2911/) · [His kung fu comedies](https://www.filmarchive.gov.hk/documents/6.-Research-and-Publication/06-02-Filmmakers-Search/English/Jackie-Chan_e.pdf#page=1) · [Akira Toriyama on Drunken Master](https://comicbook.com/anime/news/dragon-ball-creation-inspiration-akira-toriyama-manga-anime/) · [Chan on his fall and surgery during Armour of God](https://www.philstar.com/entertainment/2000/06/02/92120/jackie-survivor-more-ways-one) |
 | Malala Yousafzai | 1997– | [Her story and the attack](https://malala.org/malalas-story) · [The BBC blog and Malala Fund](https://malala.org/media-kit) · [Her account at the UN](https://malala.org/news-and-voices/malala-yousafzai-speech-to-united-nations-security-council) |
 
-## 5 January
+## 4 January
 
-The [round](../src/data/puzzles/2027-01-05.json) opens with Princess Diana and ends with Michelle Obama. The gap to the nearest figure already on the timeline shrinks with every turn. The table follows birth order.
+The [round](../src/data/puzzles/2027-01-04.json) opens with Princess Diana and ends with Michelle Obama. The gap to the nearest figure already on the timeline shrinks with every turn. The table follows birth order.
 
 | Figure | Years | References |
 | --- | --- | --- |

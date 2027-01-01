@@ -82,15 +82,15 @@ The [Christmas Day puzzle](src/data/puzzles/2026-12-25.json) opens with Jesus. [
 
 [New Year’s Eve](src/data/puzzles/2026-12-31.json) opens with Elvis Presley. All seven [American figures](docs/clues.md#31-december) were born between 1875 and 1990.
 
-[2 January](src/data/puzzles/2027-01-02.json) opens with Ronaldo Nazário and ends with Eva Perón. The [seven South American figures](docs/clues.md#2-january) were born between 1915 and 1976.
+[1 January](src/data/puzzles/2027-01-01.json) opens with Ronaldo Nazário and ends with Eva Perón. The [seven South American figures](docs/clues.md#1-january) were born between 1915 and 1976.
 
-The [3 January Renaissance round](src/data/puzzles/2027-01-03.json) opens with Michelangelo. [Catherine of Aragon](docs/clues.md#3-january) closes the round between Martin Luther and Nostradamus, just two years after Luther.
+The [2 January Renaissance round](src/data/puzzles/2027-01-02.json) opens with Michelangelo. [Catherine of Aragon](docs/clues.md#2-january) closes the round between Martin Luther and Nostradamus, just two years after Luther.
 
-The [4 January Asian history round](src/data/puzzles/2027-01-04.json) opens with Mao Zedong. The [seven figures](docs/clues.md#4-january) were born between 1890 and 1997. The final turn puts Ho Chi Minh just three years before Mao.
+The [3 January Asian history round](src/data/puzzles/2027-01-03.json) opens with Mao Zedong. The [seven figures](docs/clues.md#3-january) were born between 1890 and 1997. The final turn puts Ho Chi Minh just three years before Mao.
 
-The [5 January round](src/data/puzzles/2027-01-05.json) features [seven women](docs/clues.md#5-january) born between 1954 and 2003. Princess Diana opens the round. On the final turn, Michelle Obama fits between Whitney Houston and J.K. Rowling, a year apart on either side.
+The [4 January round](src/data/puzzles/2027-01-04.json) features [seven women](docs/clues.md#4-january) born between 1954 and 2003. Princess Diana opens the round. On the final turn, Michelle Obama fits between Whitney Houston and J.K. Rowling, a year apart on either side.
 
-To prepare a particular day, run `npm run puzzle:new -- 2027-01-01`. This saves the automatic draw to `src/data/puzzles/2027-01-01.json` and refuses to overwrite an existing file. Edit the records or reorder the array, run `npm run sprites` to refresh the indexes, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
+To prepare a particular day, run `npm run puzzle:new -- 2027-01-05`. This saves the automatic draw to `src/data/puzzles/2027-01-05.json` and refuses to overwrite an existing file. Edit the records or reorder the array, run `npm run sprites` to refresh the indexes, then run `npm test` to check the data and sprite files. Keep birth years distinct and avoid repeating people on adjacent days.
 
 The server imports dated files in play order so they travel with the Cloudflare deployment. Other dates get an automatic draw in the same format. You can add a one-off person directly in a daily file with both PNGs in `public/art/figures/`. To include that person in future automatic draws too, add them to [the reusable catalogue](src/data/figures.json).
 

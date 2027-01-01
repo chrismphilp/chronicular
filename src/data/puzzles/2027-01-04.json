@@ -2,106 +2,104 @@
   "date": "2027-01-04",
   "lineup": [
     {
-      "id": "mao-zedong",
-      "name": "Mao Zedong",
-      "yearOfBirth": 1893,
-      "yearOfDeath": 1976,
+      "id": "diana-princess-of-wales",
+      "name": "Princess Diana",
+      "yearOfBirth": 1961,
+      "yearOfDeath": 1997,
       "facts": [
-        "Led China’s Communist revolution.",
-        "Millions starved during his Great Leap Forward.",
-        "His war on sparrows let insects ravage China’s crops."
+        "Walked through a minefield in Angola to campaign for a ban on landmines.",
+        "She challenged HIV stigma by shaking a patient’s hand.",
+        "She danced with John Travolta at the White House."
       ],
       "sprites": {
-        "seated": "/art/figures/mao-zedong-seated.png",
-        "standing": "/art/figures/mao-zedong-standing.png"
+        "seated": "/art/figures/diana-princess-of-wales-seated.png",
+        "standing": "/art/figures/diana-princess-of-wales-standing.png",
+        "placement": "/art/figures/diana-princess-of-wales-placement.webp"
       }
     },
     {
-      "id": "malala-yousafzai",
-      "name": "Malala Yousafzai",
-      "yearOfBirth": 1997,
+      "id": "greta-thunberg",
+      "name": "Greta Thunberg",
+      "yearOfBirth": 2003,
       "facts": [
-        "Blogged anonymously for the BBC about Taliban rule.",
-        "She and her father set up a fund for girls’ education.",
-        "At 15, she survived being shot in the head by the Taliban."
+        "Skipped school to protest outside Sweden’s parliament.",
+        "Millions joined the climate strikes she inspired.",
+        "She spent two weeks at sea to avoid flying to a UN summit."
       ],
       "sprites": {
-        "seated": "/art/figures/malala-yousafzai-seated.png",
-        "standing": "/art/figures/malala-yousafzai-standing.png"
+        "seated": "/art/figures/greta-thunberg-seated.png",
+        "standing": "/art/figures/greta-thunberg-standing.png"
       }
     },
     {
-      "id": "lee-kuan-yew",
-      "name": "Lee Kuan Yew",
-      "yearOfBirth": 1923,
-      "yearOfDeath": 2015,
-      "facts": [
-        "Served as Singapore’s first prime minister.",
-        "He helped make Singapore a global financial centre.",
-        "At 18, he escaped execution by hiding until the guards changed shifts."
-      ],
-      "sprites": {
-        "seated": "/art/figures/lee-kuan-yew-seated.png",
-        "standing": "/art/figures/lee-kuan-yew-standing.png"
-      }
-    },
-    {
-      "id": "jackie-chan",
-      "name": "Jackie Chan",
+      "id": "angela-merkel",
+      "name": "Angela Merkel",
       "yearOfBirth": 1954,
       "facts": [
-        "Mixed kung fu with slapstick in his Hong Kong films.",
-        "His film Drunken Master helped inspire Dragon Ball.",
-        "A failed stunt left him with a plastic plug in his skull."
+        "Became Germany’s first female chancellor.",
+        "Her government took in over a million refugees and asylum seekers.",
+        "She went to the sauna the night the Berlin Wall fell."
       ],
       "sprites": {
-        "seated": "/art/figures/jackie-chan-seated.png",
-        "standing": "/art/figures/jackie-chan-standing.png"
+        "seated": "/art/figures/angela-merkel-seated.png",
+        "standing": "/art/figures/angela-merkel-standing.png"
       }
     },
     {
-      "id": "indira-gandhi",
-      "name": "Indira Gandhi",
-      "yearOfBirth": 1917,
-      "yearOfDeath": 1984,
+      "id": "simone-biles",
+      "name": "Simone Biles",
+      "yearOfBirth": 1997,
       "facts": [
-        "Became India’s first female prime minister.",
-        "She helped Bangladesh win independence from Pakistan.",
-        "Two of her own bodyguards assassinated her."
+        "Won seven Olympic gold medals in gymnastics.",
+        "Five gymnastics moves bear her name.",
+        "A bee in her bouquet chased her around the podium."
       ],
       "sprites": {
-        "seated": "/art/figures/indira-gandhi-seated.png",
-        "standing": "/art/figures/indira-gandhi-standing.png"
+        "seated": "/art/figures/simone-biles-seated.png",
+        "standing": "/art/figures/simone-biles-standing.png"
       }
     },
     {
-      "id": "hirohito-of-japan",
-      "name": "Emperor Hirohito",
-      "yearOfBirth": 1901,
-      "yearOfDeath": 1989,
+      "id": "jk-rowling",
+      "name": "J.K. Rowling",
+      "yearOfBirth": 1965,
       "facts": [
-        "Reigned over Japan during the Second World War.",
-        "Most of Japan first heard his voice as he announced defeat.",
-        "Rebel soldiers stormed his palace to seize the recording."
+        "Dreamt up Harry Potter on a delayed train.",
+        "The series has sold over 600 million copies.",
+        "She wrote the Hogwarts house names on a sick bag."
       ],
       "sprites": {
-        "seated": "/art/figures/hirohito-of-japan-seated.png",
-        "standing": "/art/figures/hirohito-of-japan-standing.png"
+        "seated": "/art/figures/jk-rowling-seated.png",
+        "standing": "/art/figures/jk-rowling-standing.png"
       }
     },
     {
-      "id": "ho-chi-minh",
-      "name": "Ho Chi Minh",
-      "yearOfBirth": 1890,
-      "yearOfDeath": 1969,
+      "id": "whitney-houston",
+      "name": "Whitney Houston",
+      "yearOfBirth": 1963,
+      "yearOfDeath": 2012,
       "facts": [
-        "Led Vietnam’s fight for independence from France.",
-        "Saigon was renamed in his honour.",
-        "He spied on Japan for the US under the codename “Lucius”."
+        "Won six Grammys, including three for The Bodyguard soundtrack.",
+        "She set a record with seven US number ones in a row.",
+        "Kevin Costner carries her double on the film poster."
       ],
       "sprites": {
-        "seated": "/art/figures/ho-chi-minh-seated.png",
-        "standing": "/art/figures/ho-chi-minh-standing.png"
+        "seated": "/art/figures/whitney-houston-seated.png",
+        "standing": "/art/figures/whitney-houston-standing.png"
+      }
+    },
+    {
+      "id": "michelle-obama",
+      "name": "Michelle Obama",
+      "yearOfBirth": 1964,
+      "facts": [
+        "Became the first Black woman to serve as US First Lady.",
+        "Her campaign put more fruit and veg on school menus.",
+        "She won two Grammys for narrating her own books."
+      ],
+      "sprites": {
+        "seated": "/art/figures/michelle-obama-seated.png",
+        "standing": "/art/figures/michelle-obama-standing.png"
       }
     }
   ]

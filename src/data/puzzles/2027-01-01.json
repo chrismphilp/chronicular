@@ -1,0 +1,109 @@
+{
+  "date": "2027-01-01",
+  "lineup": [
+    {
+      "id": "ronaldo-nazario",
+      "name": "Ronaldo Nazário",
+      "yearOfBirth": 1976,
+      "facts": [
+        "Scored 15 goals in 19 World Cup matches.",
+        "Two of those goals beat Germany in the final.",
+        "He cut his hair to distract the press from a leg injury."
+      ],
+      "sprites": {
+        "seated": "/art/figures/ronaldo-nazario-seated.png",
+        "standing": "/art/figures/ronaldo-nazario-standing.png"
+      }
+    },
+    {
+      "id": "augusto-pinochet",
+      "name": "Augusto Pinochet",
+      "yearOfBirth": 1915,
+      "yearOfDeath": 2006,
+      "facts": [
+        "Led Chile’s military coup against Salvador Allende.",
+        "His regime tortured thousands of political prisoners.",
+        "He said he wore dark glasses to hide his lies."
+      ],
+      "sprites": {
+        "seated": "/art/figures/augusto-pinochet-seated.png",
+        "standing": "/art/figures/augusto-pinochet-standing.png"
+      }
+    },
+    {
+      "id": "che-guevara",
+      "name": "Che Guevara",
+      "yearOfBirth": 1928,
+      "yearOfDeath": 1967,
+      "facts": [
+        "Joined Fidel Castro’s rebels as their doctor.",
+        "He helped overthrow Cuba’s dictator, Fulgencio Batista.",
+        "His famous T-shirt portrait was taken at a funeral."
+      ],
+      "sprites": {
+        "seated": "/art/figures/che-guevara-seated.png",
+        "standing": "/art/figures/che-guevara-standing.png"
+      }
+    },
+    {
+      "id": "pablo-escobar",
+      "name": "Pablo Escobar",
+      "yearOfBirth": 1949,
+      "yearOfDeath": 1993,
+      "facts": [
+        "Led Colombia’s Medellín cocaine cartel.",
+        "His cartel took in an estimated $420 million a week.",
+        "Colombia’s wild hippos descend from four in his zoo."
+      ],
+      "sprites": {
+        "seated": "/art/figures/pablo-escobar-seated.png",
+        "standing": "/art/figures/pablo-escobar-standing.png"
+      }
+    },
+    {
+      "id": "diego-maradona",
+      "name": "Diego Maradona",
+      "yearOfBirth": 1960,
+      "yearOfDeath": 2020,
+      "facts": [
+        "Captained Argentina to World Cup victory.",
+        "He led Napoli to their first Italian league title.",
+        "His “Hand of God” shirt sold for over £7 million."
+      ],
+      "sprites": {
+        "seated": "/art/figures/diego-maradona-seated.png",
+        "standing": "/art/figures/diego-maradona-standing.png"
+      }
+    },
+    {
+      "id": "hugo-chavez",
+      "name": "Hugo Chávez",
+      "yearOfBirth": 1954,
+      "yearOfDeath": 2013,
+      "facts": [
+        "Led a failed coup before winning Venezuela’s presidency.",
+        "He regained power two days after the army ousted him.",
+        "Fidel Castro fielded professionals in wigs to beat him at baseball."
+      ],
+      "sprites": {
+        "seated": "/art/figures/hugo-chavez-seated.png",
+        "standing": "/art/figures/hugo-chavez-standing.png"
+      }
+    },
+    {
+      "id": "eva-peron",
+      "name": "Eva Perón",
+      "yearOfBirth": 1919,
+      "yearOfDeath": 1952,
+      "facts": [
+        "Went from radio actress to Argentina’s first lady.",
+        "She helped win the vote for Argentine women.",
+        "Madonna changed costume 85 times to play her in Evita."
+      ],
+      "sprites": {
+        "seated": "/art/figures/eva-peron-seated.png",
+        "standing": "/art/figures/eva-peron-standing.png"
+      }
+    }
+  ]
+}
