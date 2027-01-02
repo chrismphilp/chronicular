@@ -218,6 +218,7 @@ test("2 January keeps Nostradamus sixth and saves the two-year gap for Catherine
   );
 
   assert.deepEqual(nearestBirthGaps(cast), [75, 58, 31, 8, 20, 2]);
+  assert.ok(cast.every(({ sprites }) => sprites.placement));
 });
 
 test("3 January features Asian history and closes with a three-year gap", async () => {

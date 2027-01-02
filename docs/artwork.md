@@ -415,7 +415,7 @@ Style locked to the bundled original figures. As if drawn only 46 pixels tall wi
 
 ### 2 January
 
-The [Renaissance line-up](renaissance-lineup.png) reuses Michelangelo and Elizabeth I from [27 December](#27-december), including their placement animations. The [portrait prompts](renaissance-sprites.md) cover the other five pairs. Each pose uses the same 46-pixel grid and at most 16 colours including transparency.
+Compare the [standing, seated and final poses](renaissance-lineup.png) or [watch all seven gestures](renaissance-gestures.gif). Michelangelo and Elizabeth I keep their [27 December](#27-december) animations. The [artwork notes](renaissance-sprites.md) describe the other five gestures and their original portraits.
 
 Botticelli, Machiavelli, Raphael and Copernicus remain in the [sprite library](sprites/index.html) for future rounds.
 

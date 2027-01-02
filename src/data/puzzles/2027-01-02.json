@@ -30,7 +30,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/johannes-gutenberg-seated.png",
-        "standing": "/art/figures/johannes-gutenberg-standing.png"
+        "standing": "/art/figures/johannes-gutenberg-standing.png",
+        "placement": "/art/figures/johannes-gutenberg-placement.webp"
       }
     },
     {
@@ -61,7 +62,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/galileo-galilei-seated.png",
-        "standing": "/art/figures/galileo-galilei-standing.png"
+        "standing": "/art/figures/galileo-galilei-standing.png",
+        "placement": "/art/figures/galileo-galilei-placement.webp"
       }
     },
     {
@@ -76,7 +78,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/martin-luther-seated.png",
-        "standing": "/art/figures/martin-luther-standing.png"
+        "standing": "/art/figures/martin-luther-standing.png",
+        "placement": "/art/figures/martin-luther-placement.webp"
       }
     },
     {
@@ -91,7 +94,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/michel-de-nostredame-seated.png",
-        "standing": "/art/figures/michel-de-nostredame-standing.png"
+        "standing": "/art/figures/michel-de-nostredame-standing.png",
+        "placement": "/art/figures/michel-de-nostredame-placement.webp"
       }
     },
     {
@@ -106,7 +110,8 @@
       ],
       "sprites": {
         "seated": "/art/figures/catherine-of-aragon-seated.png",
-        "standing": "/art/figures/catherine-of-aragon-standing.png"
+        "standing": "/art/figures/catherine-of-aragon-standing.png",
+        "placement": "/art/figures/catherine-of-aragon-placement.webp"
       }
     }
   ]

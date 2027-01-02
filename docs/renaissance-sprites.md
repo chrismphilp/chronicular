@@ -1,6 +1,18 @@
 # Renaissance portraits for 2 January
 
-The [line-up](renaissance-lineup.png) shows both poses in birth order. The built-in image generator used the [27 December sheet](renaissance-figures.png) and [approved portraits](sprite-reference.png) as its first two references for all three sheets. Each portrait was sampled on a 46-pixel grid before restoring the shared throne and matching the colours across poses.
+The [line-up](renaissance-lineup.png) shows the standing, seated and final poses in birth order. The built-in image generator used the [27 December sheet](renaissance-figures.png) and [approved portraits](sprite-reference.png) as its first two references for all three sheets. Each portrait was sampled on a 46-pixel grid before restoring the shared throne and matching the colours across poses.
+
+## Placement animations
+
+[Watch the seven gestures](renaissance-gestures.gif) or replay one in the [sprite library](sprites/index.html). Michelangelo and Elizabeth I keep their original animations. Each new strip starts with the uploaded standing portrait and uses its palette throughout all 16 frames.
+
+| Figure | Gesture |
+| --- | --- |
+| [Johannes Gutenberg](../public/art/figures/johannes-gutenberg-placement.webp) | Opens a red Bible to show the printed pages. |
+| [Martin Luther](../public/art/figures/martin-luther-placement.webp) | Draws his open Bible to his chest and raises a finger as he preaches. |
+| [Catherine of Aragon](../public/art/figures/catherine-of-aragon-placement.webp) | [Kneels to appeal to Henry VIII](https://www.hrp.org.uk/hampton-court-palace/history-and-stories/katherine-of-aragon/), her train spreading behind her. |
+| [Nostradamus](../public/art/figures/michel-de-nostredame-placement.webp) | Finishes a four-line verse on parchment and lifts his quill. |
+| [Galileo Galilei](../public/art/figures/galileo-galilei-placement.webp) | Raises a brass telescope to his eye and steadies it with both hands. |
 
 ## Nostradamus
 
